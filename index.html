@@ -221,72 +221,90 @@
       <div class="comparison-grid">
         <!-- Without Trulin -->
         <div class="comparison-card flawed">
+          <div class="card-beam flawed-beam"></div>
           <span class="comparison-card-badge">Without Trulin (Traditional RAG)</span>
           <h3 class="comparison-card-title">Blind Execution & Hallucinated Action</h3>
-          <ul class="comparison-list">
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #EF4444;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>Untracked Chunk Hallucination</h4>
-                <p>Retrieval chunks have zero sentence-level proof. Agents blend outdated 2024 policies with 2026 guidelines, giving false answers to customers.</p>
-              </div>
-            </li>
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #EF4444;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>Runaway Tool Execution</h4>
-                <p>Autonomous agents directly issue financial refunds, write DB updates, and open ports with zero pre-execution deterministic verification.</p>
-              </div>
-            </li>
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #EF4444;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>Impossible Compliance Audits</h4>
-                <p>When an agent leaks PII or violates SEC/EU rules, engineers spend 6+ weeks manually digging through gigabytes of unformatted chat logs.</p>
-              </div>
-            </li>
-          </ul>
+          
+          <div class="process-flow-container">
+            <div class="process-track flawed-track">
+              <div class="stream-line"></div>
+              <div class="traversing-pulse flawed-pulse"></div>
+            </div>
+
+            <ul class="comparison-list">
+              <li class="comparison-item step-1">
+                <span class="comparison-icon icon-flawed">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>Untracked Chunk Hallucination</h4>
+                  <p>Retrieval chunks have zero sentence-level proof. Agents blend outdated 2024 policies with 2026 guidelines, giving false answers to customers.</p>
+                </div>
+              </li>
+              <li class="comparison-item step-2">
+                <span class="comparison-icon icon-flawed">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>Runaway Tool Execution</h4>
+                  <p>Autonomous agents directly issue financial refunds, write DB updates, and open ports with zero pre-execution deterministic verification.</p>
+                </div>
+              </li>
+              <li class="comparison-item step-3">
+                <span class="comparison-icon icon-flawed">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>Impossible Compliance Audits</h4>
+                  <p>When an agent leaks PII or violates SEC/EU rules, engineers spend 6+ weeks manually digging through gigabytes of unformatted chat logs.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- With Trulin -->
         <div class="comparison-card solution">
+          <div class="card-beam solution-beam"></div>
           <span class="comparison-card-badge">With Trulin Context Trust Layer</span>
           <h3 class="comparison-card-title">Deterministic Interception & Verifiable Truth</h3>
-          <ul class="comparison-list">
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #10B981;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>Atomic Claim Decomposition (S-P-O)</h4>
-                <p>Every document is atomized into Subject-Predicate-Object triplets with exact character offsets and SHA-256 evidence hashing.</p>
-              </div>
-            </li>
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #10B981;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>Sub-15ms Pre-Execution Gate</h4>
-                <p>Agent actions are intercepted in-flight. Spending ceilings, RBAC constraints, and data leakage rules are deterministically enforced.</p>
-              </div>
-            </li>
-            <li class="comparison-item">
-              <span class="comparison-icon" style="color: #10B981;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </span>
-              <div class="comparison-text">
-                <h4>1-Click Cryptographic Dossiers</h4>
-                <p>Generate certified NIST, EU AI Act, and ISO 42001 compliance audit dossiers in HTML, Markdown, and JSON with cryptographic signatures.</p>
-              </div>
-            </li>
-          </ul>
+          
+          <div class="process-flow-container">
+            <div class="process-track solution-track">
+              <div class="stream-line"></div>
+              <div class="traversing-pulse solution-pulse"></div>
+            </div>
+
+            <ul class="comparison-list">
+              <li class="comparison-item step-1">
+                <span class="comparison-icon icon-solution">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>Atomic Claim Decomposition (S-P-O)</h4>
+                  <p>Every document is atomized into Subject-Predicate-Object triplets with exact character offsets and SHA-256 evidence hashing.</p>
+                </div>
+              </li>
+              <li class="comparison-item step-2">
+                <span class="comparison-icon icon-solution">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>Sub-15ms Pre-Execution Gate</h4>
+                  <p>Agent actions are intercepted in-flight. Spending ceilings, RBAC constraints, and data leakage rules are deterministically enforced.</p>
+                </div>
+              </li>
+              <li class="comparison-item step-3">
+                <span class="comparison-icon icon-solution">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </span>
+                <div class="comparison-text">
+                  <h4>1-Click Cryptographic Dossiers</h4>
+                  <p>Generate certified NIST, EU AI Act, and ISO 42001 compliance audit dossiers in HTML, Markdown, and JSON with cryptographic signatures.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
