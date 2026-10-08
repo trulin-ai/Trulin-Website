@@ -6,8 +6,8 @@
   <title>Trulin | Enterprise AI Decision Gate & Context Trust Platform</title>
   
   <!-- SEO & Social Meta -->
-  <meta name="description" content="Trulin intercepts autonomous AI agent actions in real time, eliminates hallucinations with sentence-level claim provenance, and generates 1-click auditor-ready compliance dossiers.">
-  <meta name="keywords" content="AI Governance, AI Decision Gate, Context Trust Layer, NIST AI RMF, EU AI Act, LLM Hallucination Prevention, Provenance">
+  <meta name="description" content="Trulin intercepts autonomous AI agent actions in real time, eliminates hallucinations with sentence-level claim provenance, connects 50+ enterprise systems, and generates 1-click auditor-ready compliance dossiers.">
+  <meta name="keywords" content="AI Governance, AI Decision Gate, Context Trust Layer, NIST AI RMF, EU AI Act, Model Context Protocol, MCP, LLM Hallucination Prevention, Provenance">
   <meta property="og:title" content="Trulin | Enterprise AI Decision Gate & Context Trust Platform">
   <meta property="og:description" content="The Enterprise AI Governance, Real-Time Decision Gate & Context Provenance Platform.">
   <meta property="og:image" content="/assets/Trulin-Main.png">
@@ -37,19 +37,24 @@
 
       <nav>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#platform" class="nav-link" id="navPlatform">Architecture</a></li>
-          <li><a href="#capabilities" class="nav-link" id="navCapabilities">Capabilities</a></li>
-          <li><a href="#simulator" class="nav-link" id="navSimulator">Live Simulator</a></li>
-          <li><a href="#roi-calculator" class="nav-link" id="navRoi">ROI Model</a></li>
-          <li><a href="#compliance" class="nav-link" id="navCompliance">Compliance</a></li>
-          <li><a href="#about" class="nav-link" id="navAbout">About</a></li>
+          <li><a href="#platform" class="nav-link">Architecture</a></li>
+          <li><a href="#extraction-studio" class="nav-link">Claim Studio</a></li>
+          <li><a href="#simulator" class="nav-link">Decision Gate</a></li>
+          <li><a href="#connectors" class="nav-link">Connectors (50+)</a></li>
+          <li><a href="#roi-calculator" class="nav-link">ROI Model</a></li>
+          <li><a href="#compliance" class="nav-link">Compliance</a></li>
+          <li><a href="#sdk-mcp" class="nav-link">SDK & MCP</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <button class="nav-btn nav-btn-secondary" onclick="openDossierModal('nist')" id="navDossierBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          Audit Dossier
+        </button>
         <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-secondary" id="launchAppBtn">
           Launch App
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
         <button class="nav-btn nav-btn-primary" id="openDemoModalBtn">
           Request Pilot
@@ -72,17 +77,17 @@
       </h1>
 
       <p class="hero-subtitle">
-        Intercept autonomous agent tool calls before execution, eliminate catastrophic hallucinations with sentence-level claim provenance, and guarantee cryptographically certified compliance dossiers for every AI decision.
+        Intercept autonomous agent tool calls before execution, eliminate catastrophic hallucinations with atomic Subject-Predicate-Object claim provenance, and guarantee cryptographically certified compliance dossiers across 50+ enterprise integrations.
       </p>
 
       <div class="hero-cta-group">
         <a href="#simulator" class="btn-lg btn-primary" id="heroTrySimBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
           Test Live Decision Gate
         </a>
-        <a href="#roi-calculator" class="btn-lg btn-secondary" id="heroCalcRoiBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-          Calculate Avoided Loss
+        <a href="#connectors" class="btn-lg btn-secondary" id="heroConnectorsBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          Explore 50+ Connectors
         </a>
       </div>
 
@@ -137,24 +142,24 @@
                 </span>
                 <span style="font-size: 0.75rem; font-weight: 600; color: #94A3B8;">Rule: SEC-FW-PORT22-DENY</span>
               </div>
-              <p style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 0.75rem;" id="heroVerdictReason">
+              <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0.75rem;" id="heroVerdictReason">
                 Violation of <strong>Zero-Trust Ingress Policy v4.2</strong>. Autonomous agents are prohibited from opening SSH ports to external CIDRs.
               </p>
               <div class="metric-highlight-grid">
                 <div class="metric-cell">
                   <div class="metric-label">Financial Loss Prevented</div>
-                  <div class="metric-value orange" id="heroSavedValue">$45,000.00</div>
+                  <div class="metric-value orange" id="heroSavedValue" style="font-size: 1.15rem; font-weight: 800; color: #FF9900;">$45,000.00</div>
                 </div>
                 <div class="metric-cell">
                   <div class="metric-label">Decision Latency</div>
-                  <div class="metric-value emerald" id="heroLatencyValue">11.4 ms</div>
+                  <div class="metric-value emerald" id="heroLatencyValue" style="font-size: 1.15rem; font-weight: 800; color: #059669;">11.4 ms</div>
                 </div>
               </div>
             </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; font-size: 0.75rem; color: #94A3B8;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; font-size: 0.75rem; color: #64748B;">
               <span>SHA-256 Audit Seal: <code>e8b4...91f2</code></span>
-              <span style="color: #10B981; font-weight: 600;">✓ Logged to Merkle Tree</span>
+              <span style="color: #059669; font-weight: 600;">✓ Logged to Merkle Tree</span>
             </div>
           </div>
         </div>
@@ -178,28 +183,28 @@
         </div>
         <div class="metric-col">
           <div class="stat-number">$<span class="highlight">45,000</span></div>
-          <div class="stat-desc">Avg. Prevented Loss Per Security Incident</div>
+          <div class="stat-desc">Avg. Prevented Loss Per Exploit</div>
         </div>
         <div class="metric-col">
-          <div class="stat-number"><span class="highlight">4</span> Major</div>
-          <div class="stat-desc">Compliance Dossier Standards Ready</div>
+          <div class="stat-number"><span class="highlight">50</span>+</div>
+          <div class="stat-desc">Enterprise Connectors Ready</div>
         </div>
       </div>
 
       <div class="compliance-row">
-        <div class="compliance-badge-item">
+        <div class="compliance-badge-item" onclick="openDossierModal('nist')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           NIST AI RMF 1.0 (AI 600-1)
         </div>
-        <div class="compliance-badge-item">
+        <div class="compliance-badge-item" onclick="openDossierModal('eu_ai')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           EU AI Act 2024/1689 (Art. 12 & 14)
         </div>
-        <div class="compliance-badge-item">
+        <div class="compliance-badge-item" onclick="openDossierModal('iso')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
           ISO/IEC 42001:2023 AIMS
         </div>
-        <div class="compliance-badge-item">
+        <div class="compliance-badge-item" onclick="openDossierModal('soc2')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
           SOC 2 Type II Certified
         </div>
@@ -389,6 +394,40 @@
   </section>
 
   <!-- ==========================================================================
+       VISUAL CLAIM EXTRACTION & LINEAGE STUDIO
+       ========================================================================== -->
+  <section class="section-padding" id="extraction-studio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Provenance Engine</span>
+        <h2 class="section-title">Visual Claim Extraction & Cryptographic Lineage</h2>
+        <p class="section-desc">See how Trulin atomizes unstructured enterprise policies into verifiable Subject-Predicate-Object triplets with exact character-span citations and Merkle tree roots.</p>
+      </div>
+
+      <div class="extraction-studio-card">
+        <div class="extraction-nav-tabs">
+          <button class="extract-tab-btn active" onclick="switchExtractionView('ingestion', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            1. Document Ingress & Normalization
+          </button>
+          <button class="extract-tab-btn" onclick="switchExtractionView('triplets', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            2. Atomic S-P-O Triplets & Spans
+          </button>
+          <button class="extract-tab-btn" onclick="switchExtractionView('lineage', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path></svg>
+            3. Provenance Merkle Tree
+          </button>
+        </div>
+
+        <div class="extraction-view-container" id="extractionViewContainer">
+          <!-- Rendered dynamically by main.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        LIVE DECISION GATE SIMULATOR
        ========================================================================== -->
   <section class="section-padding" id="simulator">
@@ -402,7 +441,7 @@
       <div class="simulator-card">
         <div class="simulator-top-bar">
           <div class="sim-scenario-selector">
-            <span style="font-size: 0.8rem; font-weight: 700; color: #94A3B8; margin-right: 0.5rem;">Select Scenario:</span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #64748B; margin-right: 0.5rem;">Select Scenario:</span>
             <button class="sim-scenario-btn active" id="simScen1" onclick="loadSimulatorScenario(1)">1. Port 22 SSH Drift</button>
             <button class="sim-scenario-btn" id="simScen2" onclick="loadSimulatorScenario(2)">2. $14.5K Refund Call</button>
             <button class="sim-scenario-btn" id="simScen3" onclick="loadSimulatorScenario(3)">3. Customer PII Export</button>
@@ -437,14 +476,14 @@
 }</textarea>
             </div>
 
-            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.85rem; font-size: 0.8rem; color: #94A3B8;">
+            <div style="background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.85rem; font-size: 0.8rem; color: #475569;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
                 <span>Active Policy Set:</span>
-                <strong style="color: #F8FAFC;">Enterprise Zero-Trust v2.4</strong>
+                <strong style="color: #0F172A;">Enterprise Zero-Trust v2.4</strong>
               </div>
               <div style="display: flex; justify-content: space-between;">
                 <span>Spending / Risk Limit:</span>
-                <strong style="color: #F8FAFC;">$2,500.00 / execution</strong>
+                <strong style="color: #0F172A;">$2,500.00 / execution</strong>
               </div>
             </div>
           </div>
@@ -456,7 +495,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
                 Trulin Decision Gate Stream
               </span>
-              <span class="mono" id="simLatencyTag" style="font-size: 0.75rem; color: #10B981;">Latency: 11.2ms</span>
+              <span class="mono" id="simLatencyTag" style="font-size: 0.75rem; color: #059669; font-weight: 700;">Latency: 11.2ms</span>
             </div>
 
             <div class="terminal-log-stream" id="simTerminalLogs">
@@ -473,22 +512,59 @@
               <div class="log-entry">
                 <span class="log-time">18:32:01.115</span>
                 <span class="log-tag tag-block">BLOCKED</span>
-                <span class="log-msg" style="color: #FCA5A5;">Access Denied: Unrestricted SSH ingress is strictly forbidden under NIST SP 800-53</span>
+                <span class="log-msg" style="color: #DC2626;">Access Denied: Unrestricted SSH ingress is strictly forbidden under NIST SP 800-53</span>
               </div>
             </div>
 
             <!-- Verdict Card -->
             <div class="sim-verdict-summary blocked" id="simVerdictCard">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-                <span style="font-weight: 800; font-size: 1.1rem; color: #EF4444;" id="simVerdictTitle">BLOCKED (High Security Exploit)</span>
-                <span class="mono" style="font-size: 0.8rem; color: #FF9900;" id="simAvoidedLoss">Loss Prevented: $45,000</span>
+                <span style="font-weight: 800; font-size: 1.1rem; color: #DC2626;" id="simVerdictTitle">BLOCKED (High Security Exploit)</span>
+                <span class="mono" style="font-size: 0.8rem; color: #FF9900; font-weight: 700;" id="simAvoidedLoss">Loss Prevented: $45,000</span>
               </div>
-              <p style="font-size: 0.85rem; color: #94A3B8;" id="simVerdictDetail">
+              <p style="font-size: 0.85rem; color: #475569;" id="simVerdictDetail">
                 Action was intercepted and stopped before executing against AWS EC2 APIs. Tamper-evident cryptographic entry generated with SHA-256 seal.
               </p>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ENTERPRISE CONNECTORS ECOSYSTEM (50+ CONNECTORS)
+       ========================================================================== -->
+  <section class="section-padding" id="connectors">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Enterprise Integrations</span>
+        <h2 class="section-title">Unified Governance for 50+ Modern Data & AI Systems</h2>
+        <p class="section-desc">Connect Trulin to your production data warehouses, cloud object stores, messaging buses, and CRM platforms with zero friction.</p>
+      </div>
+
+      <div class="connectors-filter-bar">
+        <div class="connectors-search-row">
+          <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="Search connectors (e.g. Snowflake, Databricks, Kafka, Salesforce)..." oninput="handleConnectorSearch(event)" id="connSearchInput">
+          </div>
+        </div>
+
+        <div class="connectors-category-pills">
+          <button class="cat-pill-btn active" onclick="filterConnectors('all', this)">All Connectors (50+)</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('database', this)">Databases & Warehouses</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('storage', this)">Storage & Lakehouses</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('messaging', this)">Streaming & Kafka</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('etl', this)">ETL & Transformations</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('governance', this)">Governance & Quality</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('knowledge', this)">Knowledge & CRM</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('ml_ai', this)">ML & AI</button>
+        </div>
+      </div>
+
+      <div class="connectors-grid" id="connectorsGrid">
+        <!-- Rendered dynamically by main.js -->
       </div>
     </div>
   </section>
@@ -557,13 +633,13 @@
             </div>
             <div class="roi-breakdown-row">
               <span class="roi-breakdown-label">Regulatory Fine Exposure Reduction:</span>
-              <span class="roi-breakdown-val" style="color: #10B981;">99.4% Protected</span>
+              <span class="roi-breakdown-val" style="color: #059669; font-weight: 700;">99.4% Protected</span>
             </div>
           </div>
 
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div>
-              <span style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">Expected Governance ROI</span>
+              <span style="font-size: 0.75rem; color: #64748B; text-transform: uppercase;">Expected Governance ROI</span>
               <div style="font-size: 1.6rem; font-weight: 800; color: #FF9900;" id="roiMultiplier">5.8x Multiplier</div>
             </div>
             <button class="btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;" onclick="openDemoModal()">
@@ -576,117 +652,106 @@
   </section>
 
   <!-- ==========================================================================
-       CORE CAPABILITIES GRID
+       HUMAN-IN-THE-LOOP CONFLICT QUEUE SHOWCASE
        ========================================================================== -->
-  <section class="section-padding" id="capabilities">
+  <section class="section-padding" id="hitl-queue">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">Enterprise Engine</span>
-        <h2 class="section-title">Built for Mission-Critical AI Infrastructure</h2>
-        <p class="section-desc">Six foundational capabilities that transform autonomous AI from an uncontrollable black box into an auditable, deterministic enterprise asset.</p>
+        <span class="section-eyebrow">Dispute Resolution</span>
+        <h2 class="section-title">Automated Conflict Detection & Human-in-the-Loop Review</h2>
+        <p class="section-desc">When documentation contradicts itself across revisions, Trulin automatically quarantines both claims, protects AI agents from hallucinating, and escalates to human reviewers.</p>
       </div>
 
-      <div class="capabilities-grid">
-        <!-- Card 1 -->
-        <div class="cap-card">
+      <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-md);">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            </div>
-            <h3 class="cap-title">Real-Time Decision Gate</h3>
-            <p class="cap-desc">
-              Pre-execution interception middleware inspecting tool calls, financial disbursements, and API writes. Deterministically blocks out-of-policy actions in under 15ms.
-            </p>
+            <span style="font-size: 0.75rem; font-weight: 700; color: #DC2626; background: #FEE2E2; padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">DISPUTE DETECTED</span>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem;">Remote Work Guidelines Policy Discrepancy</h4>
           </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Sub-15ms Latency Overhead
-          </span>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <span style="font-size: 0.8rem; color: #64748B;">Conflict Confidence: <strong style="color: #0F172A;">92% (Numerical Contradiction)</strong></span>
+            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="hitlResolveBtn" onclick="resolveHitlConflict()">
+              Approve 2026 (4 Days) & Archive 2025
+            </button>
+          </div>
         </div>
 
-        <!-- Card 2 -->
-        <div class="cap-card">
-          <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        <div class="hitl-conflict-grid">
+          <!-- Left: 2025 Policy (Outdated) -->
+          <div class="hitl-claim-box outdated">
+            <span class="hitl-claim-tag tag-outdated">Doc Version 1.0 (2025 Policy)</span>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">"Employees can work remotely up to 2 days per week."</h5>
+            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.75rem;">Source: Confluence HR Wiki (Created: 2025-03-12) • Exponential Freshness Decay: 0.4200</p>
+            <div style="font-size: 0.75rem; color: #991B1B; font-weight: 700;">
+              Status: QUARANTINED (Agents excluded from serving this claim)
             </div>
-            <h3 class="cap-title">Atomic S-P-O Claim Store</h3>
-            <p class="cap-desc">
-              Dissects complex documentation into structured Subject-Predicate-Object triplets. Every claim carries exact character-offset evidence spans and SHA-256 integrity hashes.
-            </p>
           </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            100% Provenance Tracking
-          </span>
+
+          <!-- Right: 2026 Policy (Verified Target) -->
+          <div class="hitl-claim-box verified">
+            <span class="hitl-claim-tag tag-verified">Doc Version 2.0 (2026 Policy)</span>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">"Employees can work remotely up to 4 days per week."</h5>
+            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.75rem;">Source: Confluence HR Wiki (Updated: 2026-09-15) • Freshness Score: 0.9800</p>
+            <div style="font-size: 0.75rem; color: #166534; font-weight: 700;">
+              Target Resolution: APPROVE as Current Truth Store
+            </div>
+          </div>
         </div>
 
-        <!-- Card 3 -->
-        <div class="cap-card">
-          <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-            </div>
-            <h3 class="cap-title">Conflict & Freshness Engine</h3>
-            <p class="cap-desc">
-              Continuously monitors documents for contradictions across revisions. Exponential decay devalues stale documents while conflicting claims are automatically quarantined.
-            </p>
-          </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Zero Outdated Hallucinations
-          </span>
+        <div id="hitlResolutionStatus" style="margin-top: 1.5rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SDK & MCP INTEGRATION SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="sdk-mcp">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Universal Interception SDK</span>
+        <h2 class="section-title">Drop-in Governance for LangChain, CrewAI & MCP</h2>
+        <p class="section-desc">Wrap your autonomous agents in under 3 lines of code. Compatible with Python, TypeScript, Model Context Protocol (MCP), and standard REST APIs.</p>
+      </div>
+
+      <div class="sdk-showcase-box">
+        <div class="sdk-header-tabs">
+          <button class="sdk-tab-btn active" onclick="switchSdkTab('python', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            Python SDK (LangChain / CrewAI)
+          </button>
+          <button class="sdk-tab-btn" onclick="switchSdkTab('typescript', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="9" y2="15"></line><line x1="15" y1="9" x2="15" y2="15"></line></svg>
+            TypeScript / Node.js
+          </button>
+          <button class="sdk-tab-btn" onclick="switchSdkTab('mcp', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            Model Context Protocol (MCP)
+          </button>
+          <button class="sdk-tab-btn" onclick="switchSdkTab('rest', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            REST API
+          </button>
         </div>
 
-        <!-- Card 4 -->
-        <div class="cap-card">
-          <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </div>
-            <h3 class="cap-title">1-Click Compliance Dossiers</h3>
-            <p class="cap-desc">
-              Generate certified compliance dossiers in HTML, Markdown, and JSON with cryptographic SHA-256 seals for NIST AI 600-1, EU AI Act, ISO 42001, and SOC 2.
-            </p>
-          </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Auditor Ready in Seconds
-          </span>
-        </div>
+        <div class="sdk-code-pane">
+          <button class="copy-code-btn" onclick="copySdkCode()">Copy Snippet</button>
+          <pre><code id="sdkCodeText"># Install with: pip install trulin-gate
+from trulin import DecisionGate, AgentAction
 
-        <!-- Card 5 -->
-        <div class="cap-card">
-          <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            </div>
-            <h3 class="cap-title">Human-in-the-Loop Queue</h3>
-            <p class="cap-desc">
-              When conflicting claims arise or ambiguous actions occur, Trulin escalates to enterprise reviewers with side-by-side diffs, override buttons, and complete audit provenance.
-            </p>
-          </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Full Reviewer Audit Trail
-          </span>
-        </div>
+# Initialize low-latency decision proxy
+gate = DecisionGate(api_key="tl_live_sec_8921", endpoint="https://api.trulin.ai")
 
-        <!-- Card 6 -->
-        <div class="cap-card">
-          <div>
-            <div class="cap-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </div>
-            <h3 class="cap-title">Universal MCP & Agent SDK</h3>
-            <p class="cap-desc">
-              Native Model Context Protocol (MCP) server support and lightweight SDKs for LangChain, CrewAI, AutoGen, Claude, and OpenAI agents. Drop-in middleware with 3 lines of code.
-            </p>
-          </div>
-          <span class="cap-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Python, Node.js & REST
-          </span>
+@gate.intercept_tool_call
+async def execute_infrastructure_change(action: AgentAction):
+    # Pre-execution deterministic evaluation (&lt;15ms)
+    verdict = await gate.evaluate(action)
+    
+    if verdict.is_blocked:
+        print(f"Action Blocked! Avoided Liability: {verdict.loss_prevented}")
+        raise PermissionError(verdict.reason)
+        
+    return await execute_aws_call(action.payload)</code></pre>
         </div>
       </div>
     </div>
@@ -700,40 +765,44 @@
       <div class="section-header">
         <span class="section-eyebrow">Regulatory Governance</span>
         <h2 class="section-title">Cryptographically Auditable AI Standards</h2>
-        <p class="section-desc">Trulin provides out-of-the-box alignment with mandatory global AI regulations and security trust criteria.</p>
+        <p class="section-desc">Trulin generates 1-click formal compliance packs certified under NIST AI RMF, the EU AI Act, ISO/IEC 42001, and SOC 2 Type II.</p>
       </div>
 
       <div class="compliance-grid">
-        <div class="comp-card">
+        <div class="comp-card" onclick="openDossierModal('nist')" style="cursor: pointer;">
           <span class="comp-badge-pill">NIST AI RMF</span>
           <h4 class="comp-card-title">NIST AI 600-1</h4>
           <p class="comp-card-desc">
             Enforces MAP 1.1, MEASURE 2.2, and MANAGE 2.4 controls for Generative AI risk categorization and hallucination bounding.
           </p>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier →</span>
         </div>
 
-        <div class="comp-card">
+        <div class="comp-card" onclick="openDossierModal('eu_ai')" style="cursor: pointer;">
           <span class="comp-badge-pill">EU MANDATE</span>
           <h4 class="comp-card-title">EU AI Act (2024/1689)</h4>
           <p class="comp-card-desc">
             Directly satisfies Article 12 (Continuous Traceability & Logging) and Article 14 (Effective Human Oversight) for High-Risk AI systems.
           </p>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier →</span>
         </div>
 
-        <div class="comp-card">
+        <div class="comp-card" onclick="openDossierModal('iso')" style="cursor: pointer;">
           <span class="comp-badge-pill">GLOBAL STANDARD</span>
           <h4 class="comp-card-title">ISO/IEC 42001:2023</h4>
           <p class="comp-card-desc">
             Fulfills AI Management System Controls A.6 (AI Risk Assessment) and A.8 (AI Operational Controls & Data Quality).
           </p>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier →</span>
         </div>
 
-        <div class="comp-card">
+        <div class="comp-card" onclick="openDossierModal('soc2')" style="cursor: pointer;">
           <span class="comp-badge-pill">SECURITY AUDIT</span>
           <h4 class="comp-card-title">SOC 2 Type II</h4>
           <p class="comp-card-desc">
             Cryptographic SHA-256 Merkle logging maps to Trust Services Criteria CC6.1, CC6.6, and CC7.2 access and activity monitoring.
           </p>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier →</span>
         </div>
       </div>
     </div>
@@ -789,8 +858,8 @@
               <div class="about-stat-label">Avg Gate Speed</div>
             </div>
             <div class="about-stat-item">
-              <div class="about-stat-number">14</div>
-              <div class="about-stat-label">Relational Schemas</div>
+              <div class="about-stat-number">50+</div>
+              <div class="about-stat-label">Connectors</div>
             </div>
             <div class="about-stat-item">
               <div class="about-stat-number">4-in-1</div>
@@ -892,8 +961,8 @@
           <p>
             The Enterprise AI Governance, Real-Time Decision Gate & Context Provenance Platform.
           </p>
-          <div style="font-size: 0.8rem; color: #10B981; display: flex; align-items: center; gap: 0.4rem;">
-            <span class="pulse-dot" style="width: 6px; height: 6px;"></span>
+          <div style="font-size: 0.8rem; color: #059669; display: flex; align-items: center; gap: 0.4rem;">
+            <span class="pulse-dot" style="width: 6px; height: 6px; background: #059669; border-radius: 50%; display: inline-block;"></span>
             <span>All Trust Engines Operational (99.99%)</span>
           </div>
         </div>
@@ -901,10 +970,10 @@
         <div class="footer-col">
           <h5>Platform</h5>
           <ul class="footer-nav-list">
-            <li><a href="#platform">Decision Gate</a></li>
-            <li><a href="#capabilities">Atomic Claim Store</a></li>
-            <li><a href="#platform">Conflict Engine</a></li>
-            <li><a href="#compliance">Audit Dossiers</a></li>
+            <li><a href="#platform">Architecture</a></li>
+            <li><a href="#extraction-studio">Claim Studio</a></li>
+            <li><a href="#simulator">Decision Gate</a></li>
+            <li><a href="#connectors">50+ Connectors</a></li>
             <li><a href="http://localhost:4000" target="_blank">Live Platform</a></li>
           </ul>
         </div>
@@ -912,22 +981,22 @@
         <div class="footer-col">
           <h5>Compliance</h5>
           <ul class="footer-nav-list">
-            <li><a href="#compliance">NIST AI RMF 600-1</a></li>
-            <li><a href="#compliance">EU AI Act (Art. 12 & 14)</a></li>
-            <li><a href="#compliance">ISO/IEC 42001</a></li>
-            <li><a href="#compliance">SOC 2 Type II</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('nist')">NIST AI RMF 600-1</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('eu_ai')">EU AI Act (Art. 12 & 14)</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('iso')">ISO/IEC 42001</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('soc2')">SOC 2 Type II</a></li>
             <li><a href="#roi-calculator">Financial Loss Model</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Company</h5>
+          <h5>Integration</h5>
           <ul class="footer-nav-list">
-            <li><a href="#about">About Trulin</a></li>
-            <li><a href="#simulator">Interactive Sandbox</a></li>
+            <li><a href="#sdk-mcp">Python SDK</a></li>
+            <li><a href="#sdk-mcp">Node.js / TS</a></li>
+            <li><a href="#sdk-mcp">Model Context Protocol</a></li>
             <li><a href="#faq">Knowledge FAQ</a></li>
             <li><a href="mailto:contact@trulin.ai">contact@trulin.ai</a></li>
-            <li><a href="#openDemoModal" onclick="openDemoModal()">Book Consultation</a></li>
           </ul>
         </div>
       </div>
@@ -953,9 +1022,9 @@
       <button class="modal-close-btn" onclick="closeDemoModal()" title="Close Modal">✕</button>
       
       <div style="margin-bottom: 1.5rem;">
-        <span class="brand-badge" style="margin-bottom: 0.5rem;">ENTERPRISE EVALUATION</span>
+        <span class="brand-badge" style="margin-bottom: 0.5rem; display: inline-block; font-size: 0.725rem; font-weight: 800; color: #FF9900; background: rgba(255, 153, 0, 0.1); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">ENTERPRISE EVALUATION</span>
         <h3 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.4rem;">Request Trulin Pilot Access</h3>
-        <p style="font-size: 0.875rem; color: #94A3B8;">Connect your agents in under 15 minutes. Get full access to the Decision Gate, Claim Store, and compliance generators.</p>
+        <p style="font-size: 0.875rem; color: #64748B;">Connect your agents in under 15 minutes. Get full access to the Decision Gate, Claim Store, and compliance generators.</p>
       </div>
 
       <form id="pilotRequestForm" onsubmit="submitPilotForm(event)">
@@ -1000,6 +1069,75 @@
           Request Pilot Access & Sandbox
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       COMPLIANCE DOSSIER MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="dossierModalOverlay" onclick="handleModalClick(event)">
+    <div class="modal-card dossier-modal-card" id="dossierModalCard">
+      <button class="modal-close-btn" onclick="closeDossierModal()" title="Close Modal">✕</button>
+      
+      <div style="margin-bottom: 1.25rem;">
+        <span style="font-size: 0.725rem; font-weight: 800; color: #059669; background: #ECFDF5; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); display: inline-block;">CRYPTOGRAPHICALLY CERTIFIED</span>
+        <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.35rem;" id="dossierTitle">NIST AI RMF 1.0 (AI 600-1) Cryptographic Dossier</h3>
+        <p style="font-size: 0.85rem; color: #64748B;">Auditor-ready regulatory report exported directly from the Trulin Decision Gate.</p>
+      </div>
+
+      <div class="dossier-framework-selector">
+        <button class="dossier-fw-btn active" onclick="switchDossierFw('nist', this)">NIST AI 600-1</button>
+        <button class="dossier-fw-btn" onclick="switchDossierFw('eu_ai', this)">EU AI Act (Art 12/14)</button>
+        <button class="dossier-fw-btn" onclick="switchDossierFw('iso', this)">ISO/IEC 42001</button>
+        <button class="dossier-fw-btn" onclick="switchDossierFw('soc2', this)">SOC 2 Type II</button>
+      </div>
+
+      <div class="dossier-seal-box">
+        <div>
+          <span style="font-size: 0.725rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Cryptographic Provenance Seal</span>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; color: #0F172A;" id="dossierSealText">SHA-256: e8b4c739a1f290d2948bbca401290e21a8f82194c</div>
+        </div>
+        <span style="color: #059669; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 0.35rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Certified Valid
+        </span>
+      </div>
+
+      <div class="dossier-preview-box">
+        <pre><code id="dossierPreviewCode">{
+  "framework": "NIST AI RMF 1.0 (AI 600-1)",
+  "organization": "Enterprise AI Fleet Corp",
+  "dossier_id": "DOS-NIST-2026-9904",
+  "provenance_seal": "e8b4c739a1f290d2948bbca401290e21a8f82194c",
+  "controls_evaluated": {
+    "MAP_1.1": {
+      "name": "AI System Context & Risk Categorization",
+      "status": "COMPLIANT",
+      "evidence": "44 registered autonomous agents cataloged with assigned spending caps."
+    },
+    "MEASURE_2.2": {
+      "name": "Hallucination Bounding & Provenance",
+      "status": "COMPLIANT",
+      "evidence": "100% character-level claim offsets stored with SHA-256 evidence hashes."
+    },
+    "MANAGE_2.4": {
+      "name": "Real-Time Interception & Incident Response",
+      "status": "COMPLIANT",
+      "evidence": "Sub-15ms Decision Gate intercepted 14 high-risk drift events."
+    }
+  },
+  "certified_by": "Chief Compliance Officer (Cryptographically Signed)"
+}</code></pre>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 1rem;">
+        <button class="btn-secondary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;" onclick="copyDossierPreview()">
+          Copy JSON Pack
+        </button>
+        <button class="btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;" onclick="downloadDossierJson()">
+          Download Certified Dossier (.json)
+        </button>
+      </div>
     </div>
   </div>
 
