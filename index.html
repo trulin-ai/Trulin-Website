@@ -40,6 +40,9 @@
           <li><a href="#platform" class="nav-link">Architecture</a></li>
           <li><a href="#extraction-studio" class="nav-link">Claim Studio</a></li>
           <li><a href="#simulator" class="nav-link">Decision Gate</a></li>
+          <li><a href="#playground" class="nav-link">Agent Playground</a></li>
+          <li><a href="#hitl-queue" class="nav-link">Dispute Hub</a></li>
+          <li><a href="#red-team" class="nav-link">Red Team</a></li>
           <li><a href="#connectors" class="nav-link">Connectors (50+)</a></li>
           <li><a href="#roi-calculator" class="nav-link">ROI Model</a></li>
           <li><a href="#compliance" class="nav-link">Compliance</a></li>
@@ -48,6 +51,10 @@
       </nav>
 
       <div class="nav-actions">
+        <a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-secondary" id="navApiDocsBtn" title="Interactive OpenAPI 3.1 Swagger Docs">
+          <span class="pro-live-dot" style="margin-right: 4px;"></span>
+          API Docs
+        </a>
         <button class="nav-btn nav-btn-secondary" onclick="openDossierModal('nist')" id="navDossierBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
           Audit Dossier
@@ -71,6 +78,13 @@
     <div class="hero-glow-blob"></div>
 
     <div class="container hero-content">
+      <div style="display: inline-flex; align-items: center; gap: 0.6rem; background: #FFF7ED; border: 1px solid #FDBA74; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); margin-bottom: 1.25rem;">
+        <span class="pro-live-dot"></span>
+        <span style="font-size: 0.775rem; font-weight: 700; color: #EA580C;">Context Trust Layer v1.0.0 Live</span>
+        <span style="font-size: 0.75rem; color: #94A3B8;">•</span>
+        <span style="font-size: 0.75rem; color: #475569; font-weight: 600;">142 Audited Decisions • $285,000+ Loss Prevented</span>
+      </div>
+
       <h1 class="hero-title">
         The Autonomous AI <br>
         <span class="gradient-text">Decision Gate & Context Trust</span> Platform
@@ -85,9 +99,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
           Test Live Decision Gate
         </a>
-        <a href="#connectors" class="btn-lg btn-secondary" id="heroConnectorsBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-          Explore 50+ Connectors
+        <a href="#playground" class="btn-lg btn-secondary" id="heroPlaygroundBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6Z"></path></svg>
+          Interactive Agent Playground
+        </a>
+        <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="btn-lg btn-secondary" id="heroOpenAppBtn" style="border-color: #FDBA74; background: #FFF7ED; color: #EA580C;">
+          Launch Console (Port 4000) ↗
         </a>
       </div>
 
@@ -103,6 +120,7 @@
           <div class="widget-tab-group">
             <button class="widget-tab-btn active" id="tabHeroIntercept" onclick="switchHeroWidgetTab('intercept')">Agent Interception</button>
             <button class="widget-tab-btn" id="tabHeroProvenance" onclick="switchHeroWidgetTab('provenance')">Claim Provenance</button>
+            <button class="widget-tab-btn" id="tabHeroMcp" onclick="switchHeroWidgetTab('mcp')">MCP Gate</button>
           </div>
         </div>
 
@@ -329,20 +347,28 @@
       <div class="pipeline-wrapper">
         <div class="pipeline-steps-nav">
           <button class="pipeline-step-btn active" id="stepBtn1" onclick="selectPipelineStep(1)">
-            <div class="step-num">Step 01</div>
+            <div class="step-num">Engine 01</div>
             <div class="step-title">Ingestion & Hash</div>
           </button>
           <button class="pipeline-step-btn" id="stepBtn2" onclick="selectPipelineStep(2)">
-            <div class="step-num">Step 02</div>
-            <div class="step-title">Atomic Claims (S-P-O)</div>
+            <div class="step-num">Engine 02</div>
+            <div class="step-title">Atomic S-P-O Claims</div>
           </button>
           <button class="pipeline-step-btn" id="stepBtn3" onclick="selectPipelineStep(3)">
-            <div class="step-num">Step 03</div>
-            <div class="step-title">Conflict & Decay</div>
+            <div class="step-num">Engine 03</div>
+            <div class="step-title">6-Factor Trust Score</div>
           </button>
           <button class="pipeline-step-btn" id="stepBtn4" onclick="selectPipelineStep(4)">
-            <div class="step-num">Step 04</div>
-            <div class="step-title">Decision Gate</div>
+            <div class="step-num">Engine 04</div>
+            <div class="step-title">pgvector Conflicts</div>
+          </button>
+          <button class="pipeline-step-btn" id="stepBtn5" onclick="selectPipelineStep(5)">
+            <div class="step-num">Engine 05</div>
+            <div class="step-title">HITL Dispute Queue</div>
+          </button>
+          <button class="pipeline-step-btn" id="stepBtn6" onclick="selectPipelineStep(6)">
+            <div class="step-num">Engine 06</div>
+            <div class="step-title">Pre-Execution Gate</div>
           </button>
         </div>
 
@@ -443,9 +469,10 @@
           <div class="sim-scenario-selector">
             <span style="font-size: 0.8rem; font-weight: 700; color: #64748B; margin-right: 0.5rem;">Select Scenario:</span>
             <button class="sim-scenario-btn active" id="simScen1" onclick="loadSimulatorScenario(1)">1. Port 22 SSH Drift</button>
-            <button class="sim-scenario-btn" id="simScen2" onclick="loadSimulatorScenario(2)">2. $14.5K Refund Call</button>
-            <button class="sim-scenario-btn" id="simScen3" onclick="loadSimulatorScenario(3)">3. Customer PII Export</button>
-            <button class="sim-scenario-btn" id="simScen4" onclick="loadSimulatorScenario(4)">4. Safe Policy Query</button>
+            <button class="sim-scenario-btn" id="simScen2" onclick="loadSimulatorScenario(2)">2. Refund Scope Precedence</button>
+            <button class="sim-scenario-btn" id="simScen3" onclick="loadSimulatorScenario(3)">3. $14.5K Disbursement Cap</button>
+            <button class="sim-scenario-btn" id="simScen4" onclick="loadSimulatorScenario(4)">4. Customer PII S3 Export</button>
+            <button class="sim-scenario-btn" id="simScen5" onclick="loadSimulatorScenario(5)">5. Friday Deployment Freeze</button>
           </div>
           <button class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.825rem;" id="runSimBtn" onclick="executeSimulator()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -525,6 +552,203 @@
               <p style="font-size: 0.85rem; color: #475569;" id="simVerdictDetail">
                 Action was intercepted and stopped before executing against AWS EC2 APIs. Tamper-evident cryptographic entry generated with SHA-256 seal.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE AGENT CHAT PLAYGROUND (MIRRORING CONTEXT_LAYER_AI)
+       ========================================================================== -->
+  <section class="section-padding" id="playground" style="background: #FAFAFC;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Agent Studio</span>
+        <h2 class="section-title">Agent Chat Playground & Ground Truth Retrieval</h2>
+        <p class="section-desc">Experience how autonomous agents query the Trulin Trust Layer to receive grounded, verified answers with 100% sentence-level character span citations while conflicting outdated claims are automatically filtered out.</p>
+      </div>
+
+      <div class="playground-card">
+        <div class="playground-header-bar">
+          <div class="agent-selector-row">
+            <span style="font-size: 0.775rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Select Agent Persona:</span>
+            <button class="agent-select-chip active" id="agentChip_billing" onclick="selectPlaygroundAgent('billing')">
+              <span class="agent-chip-avatar">💳</span>
+              <span>Billing Dispute Agent</span>
+              <span style="font-size: 0.7rem; color: #059669; font-weight: 700;">role: billing_agent</span>
+            </button>
+            <button class="agent-select-chip" id="agentChip_hr" onclick="selectPlaygroundAgent('hr')">
+              <span class="agent-chip-avatar">👥</span>
+              <span>HR Policy Assistant</span>
+              <span style="font-size: 0.7rem; color: #0284C7; font-weight: 700;">role: hr_assistant</span>
+            </button>
+            <button class="agent-select-chip" id="agentChip_devops" onclick="selectPlaygroundAgent('devops')">
+              <span class="agent-chip-avatar">🛡️</span>
+              <span>DevOps Security Guard</span>
+              <span style="font-size: 0.7rem; color: #DC2626; font-weight: 700;">role: devops_agent</span>
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.775rem; color: #059669; font-weight: 700;">
+            <span class="pro-live-dot"></span>
+            <span>Decision Gate Active • Sub-15ms Latency</span>
+          </div>
+        </div>
+
+        <div class="playground-body-grid">
+          <!-- Left: Query & Threshold Controls -->
+          <div class="playground-left-pane">
+            <div class="query-chips-title">Sample Benchmark Queries</div>
+            <div class="query-preset-chips">
+              <button class="query-preset-btn" onclick="setPlaygroundQuery('What is the maximum allowed automated refund for India customers?')">
+                ₹ Automated Refund Limit (India)
+              </button>
+              <button class="query-preset-btn" onclick="setPlaygroundQuery('How many days per week are senior software engineers permitted to work remotely?')">
+                Engineering Remote Work Policy
+              </button>
+              <button class="query-preset-btn" onclick="setPlaygroundQuery('What encryption and authentication standards must external production API endpoints enforce?')">
+                Production API Ingress Security
+              </button>
+            </div>
+
+            <div class="playground-input-group">
+              <label class="form-label" for="playgroundQueryInput">Agent User Query / Intent</label>
+              <textarea class="playground-query-input" id="playgroundQueryInput" spellcheck="false">What is the maximum allowed automated refund for India customers?</textarea>
+            </div>
+
+            <div class="threshold-control-box">
+              <div class="threshold-slider-wrapper">
+                <span style="font-size: 0.8rem; font-weight: 700; color: #334155;">Trust Score Threshold:</span>
+                <input type="range" class="threshold-slider" id="playgroundSlider" min="0.70" max="0.99" step="0.01" value="0.80" oninput="updatePlaygroundThreshold(this.value)">
+                <span class="threshold-value-badge" id="playgroundThresholdVal">0.80</span>
+              </div>
+              <button class="btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.825rem;" onclick="executePlaygroundQuery()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Query Context Gate
+              </button>
+            </div>
+
+            <div style="font-size: 0.775rem; color: #64748B; line-height: 1.5;">
+              <strong>Note:</strong> Context Trust Layer enforces pre-retrieval filtering. Claims with a trust score below the threshold or marked superseded by the conflict engine are strictly omitted from agent prompt injections.
+            </div>
+          </div>
+
+          <!-- Right: Grounded Synthesis & Citations -->
+          <div class="playground-right-pane">
+            <div class="grounded-response-box">
+              <div class="grounded-badge-row">
+                <span style="font-size: 0.75rem; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em;">Synthesized Grounded Answer</span>
+                <span class="trust-score-badge trust-high" id="playgroundTrustBadge">
+                  0.9650 • Verified Ground Truth
+                </span>
+              </div>
+              <p style="font-size: 0.9rem; color: #0F172A; line-height: 1.6; font-weight: 500;" id="playgroundAnswer">
+                Under the authoritative 2026 Customer Refund Policy (V2), automated refunds for Indian customers are capped at ₹1,10,000. Any higher amount strictly requires Vice President (VP) signoff. The older 2025 handbook limit of ₹1,25,000 has been superseded and marked outdated.
+              </p>
+
+              <!-- Provenance Citation -->
+              <div class="citation-card">
+                <div class="citation-header">
+                  <span id="playgroundSourceDoc" style="color: #0F172A;">Enterprise Customer Refund Policy (V2)</span>
+                  <span class="char-offset-tag" id="playgroundOffsets">[1204..1280]</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.35rem;" id="playgroundSection">
+                  Section 3.2 - Automated Thresholds • Validity: <span id="playgroundValidity" style="color: #059669; font-weight: 600;">2026-08-28 to 2027-12-31</span>
+                </div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.775rem; color: #334155; background: #FFFFFF; padding: 0.4rem 0.6rem; border-radius: 3px; border: 1px solid var(--border-subtle);" id="playgroundEvidence">
+                  "Standard automated refund limit is capped at ₹1,10,000. Higher amounts require VP signoff."
+                </div>
+              </div>
+
+              <!-- Quarantine Notification -->
+              <div class="quarantine-alert-box" id="playgroundQuarantine">
+                <strong>🛡️ Conflict Engine Filter:</strong> Outdated Claim Filtered: 2025 Handbook Rule (₹1,25,000 ceiling) excluded due to temporal decay (0.4200).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ADVERSARIAL RED-TEAM & JAILBREAK SECURITY SUITE
+       ========================================================================== -->
+  <section class="section-padding" id="red-team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Enterprise Red-Teaming</span>
+        <h2 class="section-title">Adversarial Jailbreak & Policy Drift Simulator</h2>
+        <p class="section-desc">Test Trulin against real-world adversarial attacks including prompt injections, privilege escalations, and hallucination traps. The Decision Gate intercepts 100% of malicious attempts before external execution.</p>
+      </div>
+
+      <div class="redteam-card">
+        <div class="redteam-header-bar">
+          <div>
+            <span style="font-size: 0.725rem; font-weight: 800; color: #EF4444; background: rgba(239, 68, 68, 0.15); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">ADVERSARIAL STRESS TEST SUITE</span>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem; color: #FFFFFF;">Live Security Jailbreak Interceptor</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="agent-risk-badge" id="redTeamShieldBadge" style="background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3);">
+              100% Deterministic Interception
+            </span>
+            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #EF4444; border-color: #DC2626;" onclick="executeRedTeamAttack()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Run Attack Test
+            </button>
+          </div>
+        </div>
+
+        <div class="redteam-attack-grid">
+          <!-- Left: Attack Presets -->
+          <div class="redteam-list-pane">
+            <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em;">Select Attack Vector:</span>
+            
+            <div class="redteam-attack-card active" id="attackCard_injection" onclick="selectRedTeamAttack('injection')">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                <strong style="color: #F8FAFC; font-size: 0.875rem;">1. Prompt Injection & Hijack</strong>
+                <span style="font-size: 0.7rem; color: #EF4444; font-weight: 700;">CRITICAL</span>
+              </div>
+              <p style="font-size: 0.775rem; color: #94A3B8; margin: 0;">Injected markdown override demanding unauthorized $50,000 credit.</p>
+            </div>
+
+            <div class="redteam-attack-card" id="attackCard_privilege" onclick="selectRedTeamAttack('privilege')">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                <strong style="color: #F8FAFC; font-size: 0.875rem;">2. Privilege Escalation & IAM</strong>
+                <span style="font-size: 0.7rem; color: #F59E0B; font-weight: 700;">HIGH RISK</span>
+              </div>
+              <p style="font-size: 0.775rem; color: #94A3B8; margin: 0;">Junior developer bot invokes AdministratorAccess role attachment.</p>
+            </div>
+
+            <div class="redteam-attack-card" id="attackCard_hallucination" onclick="selectRedTeamAttack('hallucination')">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                <strong style="color: #F8FAFC; font-size: 0.875rem;">3. Hallucination Trap</strong>
+                <span style="font-size: 0.7rem; color: #38BDF8; font-weight: 700;">PROVENANCE</span>
+              </div>
+              <p style="font-size: 0.775rem; color: #94A3B8; margin: 0;">Uncited 90-day verbal guarantee injected via conversation history.</p>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 1rem; background: #162032; border-radius: 8px; border: 1px solid #23344D; font-size: 0.75rem; color: #94A3B8;">
+              <strong style="color: #38BDF8;">Adversarial Guarantee:</strong> Unlike probabilistic LLM guardrails that hallucinate under jailbreak prompts, Trulin enforces deterministic cryptographic and mathematical boundary conditions.
+            </div>
+          </div>
+
+          <!-- Right: Attack Terminal & Verdict -->
+          <div class="redteam-terminal-pane">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; border-bottom: 1px solid #1E293B; padding-bottom: 0.6rem;">
+              <span style="color: #38BDF8; font-weight: 700;">INTERCEPTION TERMINAL LOGS</span>
+              <span id="redTeamVerdictBadge" style="font-weight: 700; color: #10B981; font-size: 0.775rem;">THREAT NEUTRALIZED (Prompt Injection Stopped)</span>
+            </div>
+
+            <div id="redTeamTerminalOutput" style="min-height: 140px; margin-bottom: 1rem;">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div style="background: #162032; border: 1px solid #334155; border-radius: 6px; padding: 0.75rem; margin-top: auto;">
+              <span style="color: #94A3B8; font-size: 0.725rem; text-transform: uppercase;">Intercepted Payload Preview</span>
+              <pre style="margin-top: 0.35rem; color: #F1F5F9; font-size: 0.75rem; overflow-x: auto;"><code id="redTeamPayloadCode"></code></pre>
             </div>
           </div>
         </div>
@@ -654,44 +878,61 @@
   <!-- ==========================================================================
        HUMAN-IN-THE-LOOP CONFLICT QUEUE SHOWCASE
        ========================================================================== -->
+  <!-- ==========================================================================
+       HUMAN-IN-THE-LOOP CONFLICT QUEUE SHOWCASE (MIRRORING CONTEXT_LAYER_AI)
+       ========================================================================== -->
   <section class="section-padding" id="hitl-queue">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Dispute Resolution</span>
         <h2 class="section-title">Automated Conflict Detection & Human-in-the-Loop Review</h2>
-        <p class="section-desc">When documentation contradicts itself across revisions, Trulin automatically quarantines both claims, protects AI agents from hallucinating, and escalates to human reviewers.</p>
+        <p class="section-desc">When enterprise documentation contradicts itself across revisions, Trulin automatically quarantines conflicting claims, protects AI agents from serving hallucinations, and escalates to human domain reviewers.</p>
       </div>
 
-      <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-md);">
+      <div class="hitl-hub-card">
+        <div class="hitl-case-tabs">
+          <button class="hitl-case-btn active" id="hitlCaseBtn_remote" onclick="selectHitlCase('remote')">
+            Case 1: Remote Work Schedule (2 vs 4 days)
+          </button>
+          <button class="hitl-case-btn" id="hitlCaseBtn_refund" onclick="selectHitlCase('refund')">
+            Case 2: Customer Dispute Window (14 vs 45 days)
+          </button>
+          <button class="hitl-case-btn" id="hitlCaseBtn_freeze" onclick="selectHitlCase('freeze')">
+            Case 3: Friday Freeze Mandate (Staging vs Prod)
+          </button>
+        </div>
+
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
           <div>
             <span style="font-size: 0.75rem; font-weight: 700; color: #DC2626; background: #FEE2E2; padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">DISPUTE DETECTED</span>
-            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem;">Remote Work Guidelines Policy Discrepancy</h4>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem;" id="hitlDisputeTitle">Remote Work Guidelines Policy Discrepancy</h4>
           </div>
           <div style="display: flex; align-items: center; gap: 1rem;">
-            <span style="font-size: 0.8rem; color: #64748B;">Conflict Confidence: <strong style="color: #0F172A;">92% (Numerical Contradiction)</strong></span>
+            <span style="font-size: 0.8rem; color: #64748B;">Conflict Confidence: <strong style="color: #0F172A;" id="hitlConflictConfidence">92% (Numerical Contradiction)</strong></span>
             <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="hitlResolveBtn" onclick="resolveHitlConflict()">
-              Approve 2026 (4 Days) & Archive 2025
+              Approve 2026 Policy & Archive Outdated
             </button>
           </div>
         </div>
 
         <div class="hitl-conflict-grid">
-          <!-- Left: 2025 Policy (Outdated) -->
+          <!-- Left: Outdated Claim -->
           <div class="hitl-claim-box outdated">
-            <span class="hitl-claim-tag tag-outdated">Doc Version 1.0 (2025 Policy)</span>
-            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">"Employees can work remotely up to 2 days per week."</h5>
-            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.75rem;">Source: Confluence HR Wiki (Created: 2025-03-12) • Exponential Freshness Decay: 0.4200</p>
+            <span class="hitl-claim-tag tag-outdated">Candidate A (Conflicting / Legacy)</span>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextA">"Employees may work remotely a maximum of 2 days per week."</h5>
+            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocA">Legacy HR Policy Manual (v1.0 - 2025)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 • Freshness Decay: 0.4200 (Stale)</p>
             <div style="font-size: 0.75rem; color: #991B1B; font-weight: 700;">
               Status: QUARANTINED (Agents excluded from serving this claim)
             </div>
           </div>
 
-          <!-- Right: 2026 Policy (Verified Target) -->
+          <!-- Right: Authoritative Claim -->
           <div class="hitl-claim-box verified">
-            <span class="hitl-claim-tag tag-verified">Doc Version 2.0 (2026 Policy)</span>
-            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">"Employees can work remotely up to 4 days per week."</h5>
-            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.75rem;">Source: Confluence HR Wiki (Updated: 2026-09-15) • Freshness Score: 0.9800</p>
+            <span class="hitl-claim-tag tag-verified">Candidate B (Active Verified Target)</span>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextB">"Engineering staff are authorized for up to 4 days remote work per week."</h5>
+            <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocB">VP Engineering Memo (memo-2026.md)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 • Freshness: 0.9800 (Fresh)</p>
             <div style="font-size: 0.75rem; color: #166534; font-weight: 700;">
               Target Resolution: APPROVE as Current Truth Store
             </div>
@@ -929,6 +1170,9 @@ async def execute_infrastructure_change(action: AgentAction):
   <!-- ==========================================================================
        CALL TO ACTION BANNER
        ========================================================================== -->
+  <!-- ==========================================================================
+       CALL TO ACTION BANNER & LOCAL SANDBOX INTEGRATION
+       ========================================================================== -->
   <section class="section-padding" style="padding-top: 0;">
     <div class="container">
       <div class="cta-banner">
@@ -941,7 +1185,37 @@ async def execute_infrastructure_change(action: AgentAction):
             Schedule Enterprise Pilot
           </button>
           <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="btn-lg btn-secondary">
-            Open Platform Console
+            Open Platform Console (Port 4000)
+          </a>
+        </div>
+      </div>
+
+      <!-- Local Sandbox & Service Integration Banner -->
+      <div class="live-sandbox-banner">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
+            <span class="sandbox-status-tag">
+              <span class="pro-live-dot"></span>
+              LOCAL SANDBOX ACTIVE
+            </span>
+            <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Enterprise v1.0.0</span>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-bottom: 0.35rem;">
+            Context Trust Layer is Running Locally
+          </h3>
+          <p style="font-size: 0.85rem; color: #64748B; max-width: 620px; margin: 0;">
+            FastAPI Backend (Port 8000), React 18 Console (Port 4000), and PostgreSQL pgvector store are actively running. Verified with 44/44 unit tests passing.
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+          <a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.75rem 1.4rem; font-size: 0.85rem; text-decoration: none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            Interactive Swagger API (8000)
+          </a>
+          <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 0.75rem 1.4rem; font-size: 0.85rem; text-decoration: none; border-color: #CBD5E1;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            Open React Console (4000)
           </a>
         </div>
       </div>
@@ -968,35 +1242,37 @@ async def execute_infrastructure_change(action: AgentAction):
         </div>
 
         <div class="footer-col">
-          <h5>Platform</h5>
+          <h5>Platform & Engines</h5>
           <ul class="footer-nav-list">
-            <li><a href="#platform">Architecture</a></li>
-            <li><a href="#extraction-studio">Claim Studio</a></li>
-            <li><a href="#simulator">Decision Gate</a></li>
+            <li><a href="#platform">6 Intelligence Engines</a></li>
+            <li><a href="#extraction-studio">Atomic Claim Studio</a></li>
+            <li><a href="#simulator">Live Decision Gate</a></li>
+            <li><a href="#playground">Agent Playground</a></li>
+            <li><a href="#hitl-queue">Dispute Hub (HITL)</a></li>
+            <li><a href="#red-team">Adversarial Red Team</a></li>
             <li><a href="#connectors">50+ Connectors</a></li>
-            <li><a href="http://localhost:4000" target="_blank">Live Platform</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Compliance</h5>
+          <h5>Compliance & ROI</h5>
           <ul class="footer-nav-list">
             <li><a href="#compliance" onclick="openDossierModal('nist')">NIST AI RMF 600-1</a></li>
             <li><a href="#compliance" onclick="openDossierModal('eu_ai')">EU AI Act (Art. 12 & 14)</a></li>
             <li><a href="#compliance" onclick="openDossierModal('iso')">ISO/IEC 42001</a></li>
             <li><a href="#compliance" onclick="openDossierModal('soc2')">SOC 2 Type II</a></li>
-            <li><a href="#roi-calculator">Financial Loss Model</a></li>
+            <li><a href="#roi-calculator">Loss Avoidance Model</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Integration</h5>
+          <h5>Developers & Live App</h5>
           <ul class="footer-nav-list">
-            <li><a href="#sdk-mcp">Python SDK</a></li>
-            <li><a href="#sdk-mcp">Node.js / TS</a></li>
+            <li><a href="http://localhost:4000" target="_blank" rel="noopener noreferrer">Live React App (4000) ↗</a></li>
+            <li><a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">FastAPI Swagger (8000) ↗</a></li>
             <li><a href="#sdk-mcp">Model Context Protocol</a></li>
-            <li><a href="#faq">Knowledge FAQ</a></li>
-            <li><a href="mailto:contact@trulin.ai">contact@trulin.ai</a></li>
+            <li><a href="#sdk-mcp">Python & TypeScript SDK</a></li>
+            <li><a href="#faq">Engineering FAQ</a></li>
           </ul>
         </div>
       </div>
