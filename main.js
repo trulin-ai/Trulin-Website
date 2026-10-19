@@ -3,6 +3,8 @@
    Enterprise AI Decision Gate & Context Trust Platform
    ========================================================================== */
 
+import { initHeatWave } from './heat-wave.js';
+
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
   // 1. Databases & Data Warehouses
@@ -1318,7 +1320,7 @@ function showToast(msg) {
 }
 
 
-// --- 12. HEADER SCROLL EFFECT ---
+// --- 12. HEADER SCROLL & NAVIGATION INTERACTIONS ---
 window.addEventListener('scroll', () => {
   const header = document.getElementById('siteHeader');
   if (!header) return;
@@ -1329,9 +1331,98 @@ window.addEventListener('scroll', () => {
   }
 });
 
+function initHeaderNav() {
+  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+  const mainNav = document.getElementById('mainNav');
+  const navItems = document.querySelectorAll('.nav-item.has-dropdown');
+  const dropdownItems = document.querySelectorAll('.dropdown-item');
+
+  // Mobile drawer toggle
+  if (mobileToggleBtn && mainNav) {
+    mobileToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mainNav.classList.toggle('mobile-open');
+      mobileToggleBtn.classList.toggle('active', isOpen);
+      mobileToggleBtn.setAttribute('aria-expanded', isOpen);
+    });
+  }
+
+  // Dropdown toggle on click (for mobile and touch devices)
+  navItems.forEach(item => {
+    const toggleBtn = item.querySelector('.dropdown-toggle');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', (e) => {
+      if (window.innerWidth <= 960) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wasExpanded = item.classList.contains('mobile-expanded');
+        // Close other items
+        navItems.forEach(other => {
+          if (other !== item) other.classList.remove('mobile-expanded');
+        });
+        item.classList.toggle('mobile-expanded', !wasExpanded);
+        toggleBtn.setAttribute('aria-expanded', !wasExpanded);
+      }
+    });
+  });
+
+  // Smooth scroll and auto-close on dropdown item click
+  dropdownItems.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      // If linking to hash anchor on this page
+      if (href && href.startsWith('#')) {
+        const targetEl = document.querySelector(href);
+        if (targetEl) {
+          e.preventDefault();
+          const headerHeight = 80;
+          const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      // Close mobile navigation & expanded items
+      if (mainNav) mainNav.classList.remove('mobile-open');
+      if (mobileToggleBtn) {
+        mobileToggleBtn.classList.remove('active');
+        mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+      navItems.forEach(item => item.classList.remove('mobile-expanded'));
+    });
+  });
+
+  // Close menus when clicking outside
+  document.addEventListener('click', (e) => {
+    if (mainNav && !mainNav.contains(e.target) && mobileToggleBtn && !mobileToggleBtn.contains(e.target)) {
+      mainNav.classList.remove('mobile-open');
+      mobileToggleBtn.classList.remove('active');
+      mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      navItems.forEach(item => item.classList.remove('mobile-expanded'));
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mainNav) mainNav.classList.remove('mobile-open');
+      if (mobileToggleBtn) {
+        mobileToggleBtn.classList.remove('active');
+        mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+      navItems.forEach(item => item.classList.remove('mobile-expanded'));
+    }
+  });
+}
+
 
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
+  initHeaderNav();
+  initHeatWave();
   calculateROI();
   renderConnectors();
 
@@ -1360,3 +1451,4 @@ document.addEventListener('DOMContentLoaded', () => {
     modalBtn.addEventListener('click', openDemoModal);
   }
 });
+
