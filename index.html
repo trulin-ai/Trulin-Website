@@ -26,8 +26,8 @@
 </head>
 <body>
 
-  <!-- Full-Page Centered Kinetic Sand Dots, Glitters & Core Orange Heat Aura Canvas -->
-  <canvas id="heatWaveCanvas" class="global-heat-wave-canvas" aria-hidden="true"></canvas>
+  <!-- Unified Site Wrapper for layout -->
+  <div class="site-wrapper" id="siteWrapper">
 
   <!-- ==========================================================================
        SITE HEADER & NAVIGATION
@@ -232,19 +232,17 @@
        HERO SECTION
        ========================================================================== -->
   <section class="hero-section" id="hero">
-    <div class="hero-grid-bg"></div>
-
     <div class="container hero-content">
-      <div style="display: inline-flex; align-items: center; gap: 0.6rem; background: #FFF7ED; border: 1px solid #FDBA74; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); margin-bottom: 1.25rem;">
+      <div class="hero-badge" style="display: inline-flex; align-items: center; gap: 0.6rem; background: #FFF7ED; border: 1px solid #FDBA74; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); margin-bottom: 1.25rem;">
         <span class="pro-live-dot"></span>
         <span style="font-size: 0.775rem; font-weight: 700; color: #EA580C;">Context Trust Layer v1.0.0 Live</span>
         <span style="font-size: 0.75rem; color: #94A3B8;">•</span>
         <span style="font-size: 0.75rem; color: #475569; font-weight: 600;">142 Audited Decisions • $285,000+ Loss Prevented</span>
       </div>
 
-      <h1 class="hero-title">
+      <h1 class="hero-title gradient-text">
         The Autonomous AI <br>
-        <span class="gradient-text">Decision Gate & Context Trust</span> Platform
+        Decision Gate & Context Trust Platform
       </h1>
 
       <p class="hero-subtitle">
@@ -347,7 +345,7 @@
        ========================================================================== -->
   <section class="metrics-strip">
     <div class="container">
-      <div class="metrics-grid">
+      <div class="metrics-grid" data-animate-stagger="0.08">
         <div class="metric-col">
           <div class="stat-number">&lt;<span class="highlight">15</span>ms</div>
           <div class="stat-desc">Decision Gate Interception Latency</div>
@@ -392,20 +390,20 @@
        ========================================================================== -->
   <section class="section-padding" id="why-trulin">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Enterprise Dilemma</span>
         <h2 class="section-title">Why Autonomous AI Breaks in Production Without a Trust Gate</h2>
         <p class="section-desc">Traditional RAG and agent orchestration frameworks blindly execute tool calls based on raw vector similarities, creating staggering regulatory, legal, and operational risks.</p>
       </div>
 
-      <div class="comparison-grid">
+      <div class="comparison-grid" data-animate-stagger="0.08">
         <!-- Without Trulin -->
         <div class="comparison-card flawed">
           <div class="card-beam flawed-beam"></div>
           <span class="comparison-card-badge">Without Trulin (Traditional RAG)</span>
           <h3 class="comparison-card-title">Blind Execution & Hallucinated Action</h3>
           
-          <div class="process-flow-container">
+          <div class="process-flow-container" data-animate="fade-up">
             <div class="process-track flawed-track">
               <div class="stream-line"></div>
               <div class="traversing-pulse flawed-pulse"></div>
@@ -449,7 +447,7 @@
           <span class="comparison-card-badge">With Trulin Context Trust Layer</span>
           <h3 class="comparison-card-title">Deterministic Interception & Verifiable Truth</h3>
           
-          <div class="process-flow-container">
+          <div class="process-flow-container" data-animate="fade-up">
             <div class="process-track solution-track">
               <div class="stream-line"></div>
               <div class="traversing-pulse solution-pulse"></div>
@@ -495,7 +493,7 @@
        ========================================================================== -->
   <section class="section-padding" id="platform">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Platform Architecture</span>
         <h2 class="section-title">The End-to-End Context Trust Pipeline</h2>
         <p class="section-desc">Explore how Trulin transforms unvetted enterprise data into high-integrity context and enforces real-time governance over autonomous agents.</p>
@@ -581,7 +579,7 @@
        ========================================================================== -->
   <section class="section-padding" id="extraction-studio">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Provenance Engine</span>
         <h2 class="section-title">Visual Claim Extraction & Cryptographic Lineage</h2>
         <p class="section-desc">See how Trulin atomizes unstructured enterprise policies into verifiable Subject-Predicate-Object triplets with exact character-span citations and Merkle tree roots.</p>
@@ -615,7 +613,7 @@
        ========================================================================== -->
   <section class="section-padding" id="simulator">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Interactive Sandbox</span>
         <h2 class="section-title">Live AI Decision Gate Simulator</h2>
         <p class="section-desc">Select an agent action scenario or run a custom request to see Trulin evaluate deterministic rules, compute avoided financial loss, and stream audit receipts in real time.</p>
@@ -637,7 +635,7 @@
           </button>
         </div>
 
-        <div class="simulator-grid">
+        <div class="simulator-grid" data-animate="fade-up">
           <!-- Left: Input Payload -->
           <div class="sim-left-pane">
             <div class="sim-input-box">
@@ -660,7 +658,7 @@
 }</textarea>
             </div>
 
-            <div style="background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.85rem; font-size: 0.8rem; color: #475569;">
+            <div style="background: transparent; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--radius-sm); padding: 0.85rem; font-size: 0.8rem; color: #475569;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
                 <span>Active Policy Set:</span>
                 <strong style="color: #0F172A;">Enterprise Zero-Trust v2.4</strong>
@@ -719,9 +717,9 @@
   <!-- ==========================================================================
        INTERACTIVE AGENT CHAT PLAYGROUND (MIRRORING CONTEXT_LAYER_AI)
        ========================================================================== -->
-  <section class="section-padding" id="playground" style="background: rgba(250, 250, 252, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+  <section class="section-padding" id="playground" style="background: transparent; border: 1px solid rgba(0, 0, 0, 0.08);">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Interactive Agent Studio</span>
         <h2 class="section-title">Agent Chat Playground & Ground Truth Retrieval</h2>
         <p class="section-desc">Experience how autonomous agents query the Trulin Trust Layer to receive grounded, verified answers with 100% sentence-level character span citations while conflicting outdated claims are automatically filtered out.</p>
@@ -754,7 +752,7 @@
           </div>
         </div>
 
-        <div class="playground-body-grid">
+        <div class="playground-body-grid" data-animate="fade-up">
           <!-- Left: Query & Threshold Controls -->
           <div class="playground-left-pane">
             <div class="query-chips-title">Sample Benchmark Queries</div>
@@ -835,7 +833,7 @@
        ========================================================================== -->
   <section class="section-padding" id="red-team">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Enterprise Red-Teaming</span>
         <h2 class="section-title">Adversarial Jailbreak & Policy Drift Simulator</h2>
         <p class="section-desc">Test Trulin against real-world adversarial attacks including prompt injections, privilege escalations, and hallucination traps. The Decision Gate intercepts 100% of malicious attempts before external execution.</p>
@@ -858,7 +856,7 @@
           </div>
         </div>
 
-        <div class="redteam-attack-grid">
+        <div class="redteam-attack-grid" data-animate="fade-up">
           <!-- Left: Attack Presets -->
           <div class="redteam-list-pane">
             <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em;">Select Attack Vector:</span>
@@ -887,7 +885,7 @@
               <p style="font-size: 0.775rem; color: #94A3B8; margin: 0;">Uncited 90-day verbal guarantee injected via conversation history.</p>
             </div>
 
-            <div style="margin-top: 1rem; padding: 1rem; background: #162032; border-radius: 8px; border: 1px solid #23344D; font-size: 0.75rem; color: #94A3B8;">
+            <div style="margin-top: 1rem; padding: 1rem; background: transparent; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.08); font-size: 0.75rem; color: #475569;">
               <strong style="color: #38BDF8;">Adversarial Guarantee:</strong> Unlike probabilistic LLM guardrails that hallucinate under jailbreak prompts, Trulin enforces deterministic cryptographic and mathematical boundary conditions.
             </div>
           </div>
@@ -903,7 +901,7 @@
               <!-- Rendered dynamically -->
             </div>
 
-            <div style="background: #162032; border: 1px solid #334155; border-radius: 6px; padding: 0.75rem; margin-top: auto;">
+            <div style="background: transparent; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; padding: 0.75rem; margin-top: auto; color: #475569;">
               <span style="color: #94A3B8; font-size: 0.725rem; text-transform: uppercase;">Intercepted Payload Preview</span>
               <pre style="margin-top: 0.35rem; color: #F1F5F9; font-size: 0.75rem; overflow-x: auto;"><code id="redTeamPayloadCode"></code></pre>
             </div>
@@ -918,7 +916,7 @@
        ========================================================================== -->
   <section class="section-padding" id="connectors">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Enterprise Integrations</span>
         <h2 class="section-title">Unified Governance for 50+ Modern Data & AI Systems</h2>
         <p class="section-desc">Connect Trulin to your production data warehouses, cloud object stores, messaging buses, and CRM platforms with zero friction.</p>
@@ -944,7 +942,7 @@
         </div>
       </div>
 
-      <div class="connectors-grid" id="connectorsGrid">
+      <div class="connectors-grid" data-animate-stagger="0.05" id="connectorsGrid">
         <!-- Rendered dynamically by main.js -->
       </div>
     </div>
@@ -955,7 +953,7 @@
        ========================================================================== -->
   <section class="section-padding" id="roi-calculator">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Quantifiable Business Value</span>
         <h2 class="section-title">Financial Liability Avoidance Model</h2>
         <p class="section-desc">Based on empirical industry loss benchmarks from the Ponemon Institute & IBM Security Cost of a Data Breach Report ($45K per exploit, $15K per PII drift, $5K per financial anomaly).</p>
@@ -1040,7 +1038,7 @@
        ========================================================================== -->
   <section class="section-padding" id="hitl-queue">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Dispute Resolution</span>
         <h2 class="section-title">Automated Conflict Detection & Human-in-the-Loop Review</h2>
         <p class="section-desc">When enterprise documentation contradicts itself across revisions, Trulin automatically quarantines conflicting claims, protects AI agents from serving hallucinations, and escalates to human domain reviewers.</p>
@@ -1072,7 +1070,7 @@
           </div>
         </div>
 
-        <div class="hitl-conflict-grid">
+        <div class="hitl-conflict-grid" data-animate="fade-up">
           <!-- Left: Outdated Claim -->
           <div class="hitl-claim-box outdated">
             <span class="hitl-claim-tag tag-outdated">Candidate A (Conflicting / Legacy)</span>
@@ -1106,7 +1104,7 @@
        ========================================================================== -->
   <section class="section-padding" id="sdk-mcp">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Universal Interception SDK</span>
         <h2 class="section-title">Drop-in Governance for LangChain, CrewAI & MCP</h2>
         <p class="section-desc">Wrap your autonomous agents in under 3 lines of code. Compatible with Python, TypeScript, Model Context Protocol (MCP), and standard REST APIs.</p>
@@ -1160,13 +1158,13 @@ async def execute_infrastructure_change(action: AgentAction):
        ========================================================================== -->
   <section class="section-padding" id="compliance">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Regulatory Governance</span>
         <h2 class="section-title">Cryptographically Auditable AI Standards</h2>
         <p class="section-desc">Trulin generates 1-click formal compliance packs certified under NIST AI RMF, the EU AI Act, ISO/IEC 42001, and SOC 2 Type II.</p>
       </div>
 
-      <div class="compliance-grid">
+      <div class="compliance-grid" data-animate-stagger="0.08">
         <div class="comp-card" onclick="openDossierModal('nist')" style="cursor: pointer;">
           <span class="comp-badge-pill">NIST AI RMF</span>
           <h4 class="comp-card-title">NIST AI 600-1</h4>
@@ -1246,7 +1244,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <div style="text-align: center;">
             <img src="/assets/Trulin-Main-NoBg.png" alt="Trulin Brand Logo" class="about-brand-large">
           </div>
-          <div class="about-stats-grid">
+          <div class="about-stats-grid" data-animate-stagger="0.08">
             <div class="about-stat-item">
               <div class="about-stat-number">100%</div>
               <div class="about-stat-label">Claim Provenance</div>
@@ -1274,7 +1272,7 @@ async def execute_infrastructure_change(action: AgentAction):
        ========================================================================== -->
   <section class="section-padding" id="faq">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Frequently Asked Questions</span>
         <h2 class="section-title">Everything You Need to Know</h2>
         <p class="section-desc">Clear answers to how Trulin integrates into existing enterprise AI systems and infrastructures.</p>
@@ -1332,7 +1330,7 @@ async def execute_infrastructure_change(action: AgentAction):
        ========================================================================== -->
   <section class="section-padding" style="padding-top: 0;">
     <div class="container">
-      <div class="cta-banner">
+      <div class="cta-banner" data-animate="fade-up">
         <h2 class="cta-banner-title">Ready to Secure Your Autonomous AI Fleet?</h2>
         <p class="cta-banner-desc">
           Deploy the Trulin Context Trust Layer in under 15 minutes. Protect your infrastructure, eliminate hallucinations, and achieve immediate compliance.
@@ -1446,6 +1444,7 @@ async def execute_infrastructure_change(action: AgentAction):
       </div>
     </div>
   </footer>
+  </div> <!-- /.site-wrapper -->
 
   <!-- ==========================================================================
        DEMO REQUEST MODAL

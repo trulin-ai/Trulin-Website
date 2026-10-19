@@ -3,7 +3,7 @@
    Enterprise AI Decision Gate & Context Trust Platform
    ========================================================================== */
 
-import { initHeatWave } from './heat-wave.js';
+import { initAnimations } from './animations.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -1422,7 +1422,7 @@ function initHeaderNav() {
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderNav();
-  initHeatWave();
+  initAnimations();
   calculateROI();
   renderConnectors();
 
