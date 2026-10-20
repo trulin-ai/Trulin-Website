@@ -120,8 +120,8 @@ export function animateIn(target, options = {}) {
       paused: true,
       delay,
       onComplete: () => {
-        // Clear filter and transform to prevent stacking-context and sticky header issues
-        gsap.set(animTargets, { clearProps: 'filter,transform' });
+        // Clear transform, filter and will-change to prevent stacking-context and sticky header issues
+        gsap.set(animTargets, { clearProps: 'transform,filter,willChange' });
       }
     });
 
@@ -187,7 +187,7 @@ export function initHeroSequence() {
   const heroTl = gsap.timeline({
     delay: 0.1,
     onComplete: () => {
-      gsap.set(allHeroTargets, { clearProps: 'filter,transform' });
+      gsap.set(allHeroTargets, { clearProps: 'transform,filter,willChange' });
     }
   });
 

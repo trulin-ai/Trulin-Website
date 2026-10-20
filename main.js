@@ -1189,6 +1189,7 @@ window.openDossierModal = function(framework = 'nist') {
   const modal = document.getElementById('dossierModalOverlay');
   if (!modal) return;
   modal.classList.add('active');
+  document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
   renderDossierView();
 };
@@ -1197,6 +1198,7 @@ window.closeDossierModal = function() {
   const modal = document.getElementById('dossierModalOverlay');
   if (!modal) return;
   modal.classList.remove('active');
+  document.body.classList.remove('modal-open');
   document.body.style.overflow = '';
 };
 
@@ -1278,6 +1280,7 @@ window.openDemoModal = function() {
   const modal = document.getElementById('demoModalOverlay');
   if (!modal) return;
   modal.classList.add('active');
+  document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
 };
 
@@ -1285,6 +1288,7 @@ window.closeDemoModal = function() {
   const modal = document.getElementById('demoModalOverlay');
   if (!modal) return;
   modal.classList.remove('active');
+  document.body.classList.remove('modal-open');
   document.body.style.overflow = '';
 };
 
@@ -1408,6 +1412,8 @@ function initHeaderNav() {
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (typeof closeDemoModal === 'function') closeDemoModal();
+      if (typeof closeDossierModal === 'function') closeDossierModal();
       if (mainNav) mainNav.classList.remove('mobile-open');
       if (mobileToggleBtn) {
         mobileToggleBtn.classList.remove('active');
