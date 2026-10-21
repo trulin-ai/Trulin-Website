@@ -4,6 +4,7 @@
    ========================================================================== */
 
 import { initAnimations } from './animations.js';
+import { createLightfall } from './lightfall.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -1455,6 +1456,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBtn = document.getElementById('openDemoModalBtn');
   if (modalBtn) {
     modalBtn.addEventListener('click', openDemoModal);
+  }
+
+  // Initialize subtle Lightfall background
+  try {
+    const bgContainer = document.getElementById('lightfall-bg');
+    if (bgContainer) {
+      createLightfall(bgContainer);
+    }
+  } catch (err) {
+    // Silently fall back to plain page if WebGL2 or shader compilation fails
+    console.warn('Lightfall background skipped:', err);
   }
 });
 
