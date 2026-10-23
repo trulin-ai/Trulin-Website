@@ -1458,14 +1458,13 @@ document.addEventListener('DOMContentLoaded', () => {
     modalBtn.addEventListener('click', openDemoModal);
   }
 
-  // Initialize React Bits Galaxy starfield scoped to hero section
+  // Initialize full-page Galaxy disco particles background
   try {
-    const heroGalaxy = document.querySelector('.hero-galaxy');
-    if (heroGalaxy) {
-      createGalaxy(heroGalaxy);
+    const galaxyCanvas = document.getElementById('galaxyCanvas');
+    if (galaxyCanvas) {
+      createGalaxy(galaxyCanvas);
     }
   } catch (err) {
-    // Silently fall back to plain page if WebGL2 or shader compilation fails
     console.warn('Galaxy background skipped:', err);
   }
 });

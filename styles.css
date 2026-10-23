@@ -92,6 +92,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--page-bg);
   color: var(--text-primary);
@@ -102,49 +103,27 @@ body {
 }
 
 /* ==========================================================================
-   REACT BITS GALAXY EFFECT (HERO SECTION ONLY)
+   HEADER & HERO BACKGROUND PARTICLES (DISCO GALAXY)
    ========================================================================== */
-
-.galaxy-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
 
 .galaxy-canvas {
   position: absolute;
-  inset: 0;
-  display: block;
+  top: 0;
+  left: 0;
+  right: 0;
   width: 100%;
-  height: 100%;
-}
-
-.hero-galaxy {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  height: auto;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000000 8%, #000000 88%, transparent 100%),
-    radial-gradient(ellipse 55% 55% at 50% 45%, rgba(0, 0, 0, 0.70) 0%, #000000 100%);
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, #000000 8%, #000000 88%, transparent 100%),
-    radial-gradient(ellipse 55% 55% at 50% 45%, rgba(0, 0, 0, 0.70) 0%, #000000 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 75%, transparent 100%);
 }
 
-.hero-galaxy canvas,
-.hero-galaxy .galaxy-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+.galaxy-canvas.is-hidden {
+  opacity: 0;
 }
 
 /* Page Content Wrapper for fixed canvas layering */
@@ -190,17 +169,21 @@ img {
   left: 0;
   right: 0;
   height: var(--header-height);
-  background: var(--page-bg);
-  border-bottom: none;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: none;
   z-index: 100;
   transition: all var(--transition-normal);
 }
 
 .site-header.scrolled {
-  background: var(--page-bg);
-  border-bottom: none;
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
 }
 
 .nav-container {
