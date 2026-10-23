@@ -4,7 +4,7 @@
    ========================================================================== */
 
 import { initAnimations } from './animations.js';
-import { createLightfall } from './lightfall.js';
+import { createGalaxy } from './galaxy.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -1458,15 +1458,15 @@ document.addEventListener('DOMContentLoaded', () => {
     modalBtn.addEventListener('click', openDemoModal);
   }
 
-  // Initialize subtle Lightfall background
+  // Initialize React Bits Galaxy starfield scoped to hero section
   try {
-    const bgContainer = document.getElementById('lightfall-bg');
-    if (bgContainer) {
-      createLightfall(bgContainer);
+    const heroGalaxy = document.querySelector('.hero-galaxy');
+    if (heroGalaxy) {
+      createGalaxy(heroGalaxy);
     }
   } catch (err) {
     // Silently fall back to plain page if WebGL2 or shader compilation fails
-    console.warn('Lightfall background skipped:', err);
+    console.warn('Galaxy background skipped:', err);
   }
 });
 
