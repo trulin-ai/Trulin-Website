@@ -3,7 +3,8 @@
    Enterprise AI Decision Gate & Context Trust Platform
    ========================================================================== */
 
-import { initHeatWave } from './heat-wave.js';
+import { initAnimations } from './animations.js';
+import { createGalaxy } from './galaxy.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -1189,6 +1190,7 @@ window.openDossierModal = function(framework = 'nist') {
   const modal = document.getElementById('dossierModalOverlay');
   if (!modal) return;
   modal.classList.add('active');
+  document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
   renderDossierView();
 };
@@ -1197,6 +1199,7 @@ window.closeDossierModal = function() {
   const modal = document.getElementById('dossierModalOverlay');
   if (!modal) return;
   modal.classList.remove('active');
+  document.body.classList.remove('modal-open');
   document.body.style.overflow = '';
 };
 
@@ -1278,6 +1281,7 @@ window.openDemoModal = function() {
   const modal = document.getElementById('demoModalOverlay');
   if (!modal) return;
   modal.classList.add('active');
+  document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
 };
 
@@ -1285,6 +1289,7 @@ window.closeDemoModal = function() {
   const modal = document.getElementById('demoModalOverlay');
   if (!modal) return;
   modal.classList.remove('active');
+  document.body.classList.remove('modal-open');
   document.body.style.overflow = '';
 };
 
@@ -1408,6 +1413,8 @@ function initHeaderNav() {
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (typeof closeDemoModal === 'function') closeDemoModal();
+      if (typeof closeDossierModal === 'function') closeDossierModal();
       if (mainNav) mainNav.classList.remove('mobile-open');
       if (mobileToggleBtn) {
         mobileToggleBtn.classList.remove('active');
@@ -1422,7 +1429,7 @@ function initHeaderNav() {
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderNav();
-  initHeatWave();
+  initAnimations();
   calculateROI();
   renderConnectors();
 
@@ -1449,6 +1456,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBtn = document.getElementById('openDemoModalBtn');
   if (modalBtn) {
     modalBtn.addEventListener('click', openDemoModal);
+  }
+
+  // Initialize full-page Galaxy disco particles background
+  try {
+    const galaxyCanvas = document.getElementById('galaxyCanvas');
+    if (galaxyCanvas) {
+      createGalaxy(galaxyCanvas);
+    }
+  } catch (err) {
+    console.warn('Galaxy background skipped:', err);
   }
 });
 
