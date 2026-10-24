@@ -1325,16 +1325,7 @@ function showToast(msg) {
 }
 
 
-// --- 12. HEADER SCROLL & NAVIGATION INTERACTIONS ---
-window.addEventListener('scroll', () => {
-  const header = document.getElementById('siteHeader');
-  if (!header) return;
-  if (window.scrollY > 40) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-});
+// --- 12. HEADER NAVIGATION INTERACTIONS ---
 
 function initHeaderNav() {
   const mobileToggleBtn = document.getElementById('mobileToggleBtn');
@@ -1458,11 +1449,75 @@ document.addEventListener('DOMContentLoaded', () => {
     modalBtn.addEventListener('click', openDemoModal);
   }
 
-  // Initialize full-page Galaxy disco particles background
+  // Header scroll separation: zero separation over hero section, blurred glass separation once scrolled past hero
+  const siteHeader = document.getElementById('siteHeader');
+  const heroSection = document.getElementById('hero');
+  let cachedHeroBottom = 750;
+
+  function measureHeroMetrics() {
+    if (heroSection) {
+      cachedHeroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+    }
+  }
+  measureHeroMetrics();
+
+  let isScrollTicking = false;
+  function updateHeaderScrollState() {
+    if (!siteHeader) return;
+    // As soon as the user starts scrolling down (>20px), smoothly transition background to show items clearly
+    if (window.scrollY > 20) {
+      siteHeader.classList.add('scrolled');
+    } else {
+      siteHeader.classList.remove('scrolled');
+    }
+    isScrollTicking = false;
+  }
+
+  function onWindowScroll() {
+    if (!isScrollTicking) {
+      isScrollTicking = true;
+      requestAnimationFrame(updateHeaderScrollState);
+    }
+  }
+
+  window.addEventListener('scroll', onWindowScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    measureHeroMetrics();
+    updateHeaderScrollState();
+  }, { passive: true });
+  updateHeaderScrollState();
+
+  // Initialize Galaxy starfield background covering Header + Hero section
   try {
     const galaxyCanvas = document.getElementById('galaxyCanvas');
     if (galaxyCanvas) {
-      createGalaxy(galaxyCanvas);
+      createGalaxy(galaxyCanvas, {
+        density: 1.1,
+        glowIntensity: 0.55,
+        flareIntensity: 1.2,
+        starSpeed: 0.5,
+        mouseRepulsion: true,
+        clickWarp: true,
+        starColors: [
+          '#FFFFFF',
+          '#FFFFFF',
+          '#FFFFFF',
+          '#FFFFFF'
+        ],
+        hueShift: 140,
+        saturation: 0,
+        starSize: 1.35,
+        twinkleIntensity: 0.45,
+        speed: 1,
+        rotationSpeed: 0.1,
+        layers: 4,
+        direction: 'forward',
+        repulsionStrength: 2,
+        mouseInteraction: true,
+        intro: true,
+        lightMode: false,
+        opacity: 0.95
+      });
     }
   } catch (err) {
     console.warn('Galaxy background skipped:', err);

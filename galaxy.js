@@ -1,371 +1,626 @@
 /* ==========================================================================
-   DISCO-STYLE BACKGROUND PARTICLES ENGINE (HEADER & HERO SCOPED)
-   Vanilla JS Canvas 2D implementation with pre-rendered glow sprites,
-   dynamic hue drift, constant steady-state population, soft bottom fade,
-   and automatic IntersectionObserver scroll-fade / RAF pause.
+   REACT BITS GALAXY BACKGROUND ENGINE (EXACT SHADER + ZERO-FREEZE RUNTIME)
+   Ported directly from @react-bits/Galaxy-JS-CSS with critical mobile & performance optimizations:
+   - Exact WebGL2 Starfield Shader with rays, flares, warp squash, and twinkle
+   - All 4 shader variants (normal, repel, warp, repel+warp) pre-compiled & linked upfront
+   - Zero synchronous shader compilation during clicks or pointer moves
+   - Safe division against zero in Star function to prevent GPU pipeline traps
+   - Viewport-aware scroll coordinate tracking (canvasY = clientY + scrollY)
+   - Calibrated 1:1 DPR resolution for silky smooth 60-120 FPS across all GPUs
+   - Seamless Header + Hero continuous coverage with zero separation at top
    ========================================================================== */
 
-export const GALAXY_DEFAULTS = {
-  desktopCount: 44,            // Calibrated density for header + hero section
-  mobileCount: 22,             // Calibrated for mobile (<768px)
-  minSize: 2.5,                // 2-8px bubble radius
-  maxSize: 7.5,
-  minAlpha: 0.38,              // 0.35 - 0.65 visibility range
-  maxAlpha: 0.62,
-  minLifetime: 8,              // seconds
-  maxLifetime: 16,
-  floatSpeedMin: 12,           // upward float (px/s)
-  floatSpeedMax: 26,
-  swayAmp: 16,                 // gentle sinusoidal horizontal drift
-  hueDriftSpeedMin: 8,         // degrees per second
-  hueDriftSpeedMax: 18,
-  repelRadius: 130,            // gentle mouse repulsion distance
-  repelStrength: 35
-};
+const MAX_LAYERS = 8;
+const MAX_COLORS = 8;
+const INTRO_SECONDS = 2.2;
 
-const HUE_STEPS = 24;          // 24 pre-rendered glow sprites around the 360° color wheel
-const SPRITE_SIZE = 128;       // offscreen sprite canvas size (128x128)
-const SPRITE_RADIUS = SPRITE_SIZE / 2;
+const VERTEX_SHADER = `#version 300 es
+in vec2 aPosition;
+void main() {
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}
+`;
 
-/**
- * Pre-renders soft radial-gradient glow sprites for 24 hue steps around the disco wheel.
- * Avoids shadowBlur and heavy canvas filters for pure 60fps / 120fps drawImage performance.
- */
-function createGlowSprites() {
-  const sprites = [];
-  for (let i = 0; i < HUE_STEPS; i++) {
-    const hue = Math.round((i / HUE_STEPS) * 360);
-    const canvas = document.createElement('canvas');
-    canvas.width = SPRITE_SIZE;
-    canvas.height = SPRITE_SIZE;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) continue;
+const FRAGMENT_SHADER = `#version 300 es
+precision highp float;
+precision highp int;
 
-    const grad = ctx.createRadialGradient(
-      SPRITE_RADIUS, SPRITE_RADIUS, 0,
-      SPRITE_RADIUS, SPRITE_RADIUS, SPRITE_RADIUS
-    );
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec2 uFocal;
+uniform vec2 uRotation;
+uniform float uGloss;
+uniform float uDepth;
+uniform float uDensity;
+uniform float uHueShift;
+uniform float uSpeed;
+uniform vec2 uMouse;
+uniform float uStarGlow;
+uniform float uFlareGain;
+uniform float uSquash;
+uniform float uSaturation;
+uniform float uMouseRepulsion;
+uniform float uTwinkleIntensity;
+uniform float uRotationAngle;
+uniform float uRepulsionStrength;
+uniform float uMouseActiveFactor;
+uniform float uAutoCenterRepulsion;
+uniform int uLayers;
+uniform vec3 uColors[${MAX_COLORS}];
+uniform int uColorCount;
+uniform float uWarp;
+uniform float uReveal;
+uniform float uMode;
+uniform vec3 uBackground;
+uniform float uOpacity;
 
-    // Rich disco gradient: vibrant bubble core + soft radial glowing aura
-    grad.addColorStop(0.0,  `hsla(${hue}, 95%, 58%, 1.0)`);
-    grad.addColorStop(0.24, `hsla(${hue}, 95%, 58%, 0.82)`);
-    grad.addColorStop(0.52, `hsla(${hue}, 90%, 55%, 0.36)`);
-    grad.addColorStop(0.80, `hsla(${hue}, 90%, 55%, 0.10)`);
-    grad.addColorStop(1.0,  `hsla(${hue}, 90%, 55%, 0.0)`);
+out vec4 outColor;
 
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(SPRITE_RADIUS, SPRITE_RADIUS, SPRITE_RADIUS, 0, Math.PI * 2);
-    ctx.fill();
+#define STAR_COLOR_CUTOFF 0.2
+#define MAT45 mat2(0.7071, -0.7071, 0.7071, 0.7071)
+#define PERIOD 3.0
 
-    sprites.push(canvas);
-  }
-  return sprites;
+float Hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
 }
 
+float tri(float x) {
+  return abs(fract(x) * 2.0 - 1.0);
+}
+
+float tris(float x) {
+  float t = fract(x);
+  return 1.0 - smoothstep(0.0, 1.0, abs(2.0 * t - 1.0));
+}
+
+float trisn(float x) {
+  float t = fract(x);
+  return 2.0 * (1.0 - smoothstep(0.0, 1.0, abs(2.0 * t - 1.0))) - 1.0;
+}
+
+vec3 hsv2rgb(vec3 c) {
+  vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+  vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+  return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+float Star(vec2 uv, float flare, vec2 radial, float invReach) {
+#ifdef WARP
+  float along = dot(uv, radial);
+  float d = sqrt(max(dot(uv, uv) - uSquash * along * along, 0.00001));
+#else
+  float d = length(uv);
+#endif
+  float m = uStarGlow / max(d, 0.0001);
+  float rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
+  m += rays * flare * uFlareGain;
+  uv *= MAT45;
+  rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
+  m += rays * 0.3 * flare * uFlareGain;
+  m *= smoothstep(1.0, 0.2, d * invReach);
+#ifdef WARP
+  m *= mix(1.0, smoothstep(1.0, 0.55, length(uv) * invReach), min(uWarp * 4.0, 1.0));
+#endif
+  return m;
+}
+
+vec3 StarLayer(vec2 uv, vec2 radial, vec2 repelAt, float pushCells, float spread) {
+  vec3 col = vec3(0.0);
+  vec2 gv = fract(uv) - 0.5;
+  vec2 id = floor(uv);
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 offset = vec2(float(x), float(y));
+      vec2 si = id + offset;
+      float seed = Hash21(si);
+      float size = fract(seed * 345.32);
+      float glossLocal = tri(uGloss / (PERIOD * seed + 1.0));
+      float flareSize = smoothstep(0.9, 1.0, size) * glossLocal;
+
+#ifdef PALETTE
+      float pick = Hash21(si + 7.0) * float(uColorCount);
+      vec3 base = uColors[int(min(floor(pick), float(uColorCount - 1)))];
+#else
+      float red = smoothstep(STAR_COLOR_CUTOFF, 1.0, Hash21(si + 1.0)) + STAR_COLOR_CUTOFF;
+      float blu = smoothstep(STAR_COLOR_CUTOFF, 1.0, Hash21(si + 3.0)) + STAR_COLOR_CUTOFF;
+      float grn = min(red, blu) * seed;
+      vec3 base = vec3(red, grn, blu);
+      float hue = atan(base.g - base.r, base.b - base.r) / (2.0 * 3.14159) + 0.5;
+      hue = fract(hue + uHueShift / 360.0);
+      float sat = length(base - vec3(dot(base, vec3(0.299, 0.587, 0.114)))) * uSaturation;
+      float val = max(max(base.r, base.g), base.b);
+      base = hsv2rgb(vec3(hue, sat, val));
+#endif
+
+      vec2 pad = vec2(tris(seed * 34.0 + uTime * uSpeed / 10.0), tris(seed * 38.0 + uTime * uSpeed / 30.0)) - 0.5;
+      vec2 shift = vec2(0.0);
+      float invReach = 1.0;
+#ifdef REPEL
+      vec2 away = si + 0.5 + pad - repelAt;
+      float dist = length(away);
+      float q = dist * spread;
+      float cells = pushCells * exp(-q * q);
+      float moved = cells * inversesqrt(1.0 + cells * cells * 2.78);
+      shift = away * (moved / max(dist, 0.0001));
+      invReach = 1.0 / (1.0 - moved);
+#endif
+      float star = Star(gv - offset - pad - shift, flareSize, radial, invReach);
+      float twinkle = trisn(uTime * uSpeed + seed * 6.2831) * 0.5 + 1.0;
+      twinkle = mix(1.0, twinkle, uTwinkleIntensity);
+      col += star * twinkle * size * base;
+    }
+  }
+  return col;
+}
+
+void main() {
+  vec2 focalPx = uFocal * uResolution;
+  vec2 uv = (gl_FragCoord.xy - focalPx) / uResolution.y;
+  vec2 mouseNorm = uMouse - vec2(0.5);
+
+  vec2 repelAt = vec2(0.0);
+  float strength = 0.0;
+  float push = 0.0;
+  if (uAutoCenterRepulsion > 0.0) {
+    strength = uAutoCenterRepulsion;
+    push = strength * 0.05;
+  } else if (uMouseRepulsion > 0.5) {
+    repelAt = (uMouse * uResolution - focalPx) / uResolution.y;
+    strength = max(uRepulsionStrength, 0.0);
+    push = strength * 0.05 * uMouseActiveFactor;
+  } else {
+    uv += mouseNorm * 0.1 * uMouseActiveFactor;
+  }
+  float radius = 0.16 + 0.04 * strength;
+
+  vec2 radial = length(uv) > 0.0001 ? normalize(uv) : vec2(1.0, 0.0);
+  float angle = uRotationAngle;
+  uv = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * uv;
+  uv = mat2(uRotation.x, -uRotation.y, uRotation.y, uRotation.x) * uv;
+  radial = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * radial;
+  radial = mat2(uRotation.x, -uRotation.y, uRotation.y, uRotation.x) * radial;
+  repelAt = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * repelAt;
+  repelAt = mat2(uRotation.x, -uRotation.y, uRotation.y, uRotation.x) * repelAt;
+
+  vec3 col = vec3(0.0);
+  float layers = float(uLayers);
+  for (int k = 0; k < ${MAX_LAYERS}; k++) {
+    if (k >= uLayers) break;
+    float i = float(k) / layers;
+    float depth = fract(i + uDepth);
+    float scale = mix(20.0 * uDensity, 0.5 * uDensity, depth);
+    float fade = depth * smoothstep(1.0, 0.9, depth);
+    vec2 offset = vec2(i * 453.32);
+    col += StarLayer(uv * scale + offset, radial, repelAt * scale + offset, push * scale, 1.0 / (scale * radius)) * fade;
+  }
+  col *= uReveal;
+
+  if (uMode > 1.5) {
+    vec3 lit = col * smoothstep(0.0, 0.25, length(col));
+    float energy = max(max(lit.r, lit.g), lit.b);
+    vec3 tint = lit / max(energy, 0.0001);
+    
+    // Rich VIBGYOR spectrum colors with vivid ink intensity on light background
+    vec3 ink = tint * (0.36 / max(dot(tint, vec3(0.2126, 0.7152, 0.0722)), 0.18));
+    
+    float coverage = pow(min(energy * 1.35, 1.0), 1.20) * 0.95 * uOpacity;
+    outColor = uMode > 2.5 ? vec4(ink * coverage, coverage) : vec4(mix(uBackground, ink, coverage), 1.0);
+  } else if (uMode > 0.5) {
+    float intensity = length(col);
+    vec3 tint = intensity > 0.0001 ? (col / intensity) : vec3(1.0);
+    float alpha = clamp(pow(intensity, 0.8) * uOpacity, 0.0, 1.0);
+    vec3 premulRgb = tint * alpha + max(vec3(0.0), col - vec3(1.0)) * 0.6;
+    outColor = vec4(premulRgb, alpha);
+  } else {
+    outColor = vec4(mix(uBackground, col, uOpacity), 1.0);
+  }
+}
+`;
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const keyOf = (palette, repel, warp) => (palette ? 4 : 0) + (repel ? 2 : 0) + (warp ? 1 : 0);
+
+const startShader = (gl, palette, repel, warp) => {
+  const defines = `${palette ? '#define PALETTE\n' : ''}${repel ? '#define REPEL\n' : ''}${warp ? '#define WARP\n' : ''}`;
+  const program = gl.createProgram();
+  const vertex = gl.createShader(gl.VERTEX_SHADER);
+  const fragment = gl.createShader(gl.FRAGMENT_SHADER);
+  if (!program || !vertex || !fragment) return null;
+
+  gl.shaderSource(vertex, VERTEX_SHADER);
+  gl.shaderSource(fragment, FRAGMENT_SHADER.replace('\n', `\n${defines}`));
+  gl.compileShader(vertex);
+  gl.compileShader(fragment);
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
+  gl.bindAttribLocation(program, 0, 'aPosition');
+  gl.linkProgram(program);
+  gl.deleteShader(vertex);
+  gl.deleteShader(fragment);
+  return program;
+};
+
+const finishShader = (gl, program) => {
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  const uniforms = {};
+  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < count; i++) {
+    const info = gl.getActiveUniform(program, i);
+    if (info) uniforms[info.name.replace('[0]', '')] = gl.getUniformLocation(program, info.name);
+  }
+  return { program, uniforms };
+};
+
+export const DEFAULT_GALAXY_PROPS = {
+  focal: [0.5, 0.5],
+  rotation: [1.0, 0.0],
+  starSpeed: 0.5,
+  density: 1.1,
+  hueShift: 140,
+  disableAnimation: false,
+  speed: 1.0,
+  mouseInteraction: true,
+  glowIntensity: 0.55,
+  saturation: 0.0,
+  mouseRepulsion: true,
+  repulsionStrength: 2,
+  twinkleIntensity: 0.45,
+  rotationSpeed: 0.1,
+  autoCenterRepulsion: 0,
+  transparent: true,
+  lightMode: false,
+  starColors: [
+    '#FFFFFF',
+    '#FFFFFF',
+    '#FFFFFF',
+    '#FFFFFF'
+  ],
+  starSize: 1.35,
+  flareIntensity: 1.2,
+  layers: 4,
+  direction: 'forward',
+  clickWarp: true,
+  intro: true,
+  backgroundColor: '#FFFFFF',
+  opacity: 0.95
+};
+
 /**
- * Creates and starts the Header + Hero scoped Disco-style particles effect.
- * @param {HTMLCanvasElement|HTMLElement|string} target - Canvas element or selector
- * @param {Object} options - Override options
- * @returns {Object} { update(options), pause(), resume(), destroy() }
+ * Creates and initializes the exact React Bits Galaxy effect.
+ * @param {HTMLCanvasElement|string} target - Canvas element or query selector
+ * @param {Object} options - Override props
+ * @returns {Object} Controller { update, pause, resume, destroy }
  */
 export function createGalaxy(target, options = {}) {
-  let canvas = typeof target === 'string' ? document.querySelector(target) : target;
-
+  const canvas = typeof target === 'string' ? document.querySelector(target) : target;
   if (!canvas) {
     return { update() {}, pause() {}, resume() {}, destroy() {} };
   }
 
-  // If container was passed instead of canvas, find or create canvas
-  if (canvas.tagName !== 'CANVAS') {
-    let existing = canvas.querySelector('canvas');
-    if (!existing) {
-      existing = document.createElement('canvas');
-      existing.className = 'galaxy-canvas';
-      existing.setAttribute('aria-hidden', 'true');
-      canvas.appendChild(existing);
-    }
-    canvas = existing;
-  }
+  const heroElement = document.getElementById('hero') || document.querySelector('.hero-section');
+  const settings = { ...DEFAULT_GALAXY_PROPS, ...options };
 
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) {
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    powerPreference: 'high-performance'
+  });
+
+  if (!gl) {
+    console.warn('WebGL2 not supported, skipping Galaxy starfield');
     return { update() {}, pause() {}, resume() {}, destroy() {} };
   }
 
-  const settings = { ...GALAXY_DEFAULTS, ...options };
-  const sprites = createGlowSprites();
-  const heroElement = document.getElementById('hero') || document.querySelector('.hero-section');
+  const palette = Array.isArray(settings.starColors)
+    ? settings.starColors.filter(Boolean).slice(0, MAX_COLORS)
+    : [];
 
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let particles = [];
-  let rafId = null;
-  let isPaused = false;
-  let isDestroyed = false;
-  let isHeroVisible = true;
-  let rafStopTimeout = null;
-  let lastTime = performance.now();
-  const startTime = performance.now();
+  const programs = new Map();
 
-  const isReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-  const pointer = {
-    x: -9999,
-    y: -9999,
-    active: false
+  const entry = (hasPalette, repel, warp) => {
+    const key = keyOf(hasPalette, repel, warp);
+    let found = programs.get(key);
+    if (!found) {
+      found = { program: startShader(gl, hasPalette, repel, warp), linked: null, done: false };
+      programs.set(key, found);
+    }
+    return found;
   };
 
-  function getTargetCount() {
-    const isMobile = window.innerWidth < 768;
-    return isMobile ? settings.mobileCount : settings.desktopCount;
-  }
-
-  function spawnParticle(w, h, isInitial = false) {
-    const lifetime = settings.minLifetime + Math.random() * (settings.maxLifetime - settings.minLifetime);
-    // Steady state from t=0: randomize initial age across lifetime so particles don't burst together
-    const age = isInitial ? Math.random() * lifetime : 0;
-    const y = isInitial ? Math.random() * h : h + 15 + Math.random() * 25;
-
-    return {
-      x: Math.random() * w,
-      y,
-      size: settings.minSize + Math.random() * (settings.maxSize - settings.minSize),
-      baseAlpha: settings.minAlpha + Math.random() * (settings.maxAlpha - settings.minAlpha),
-      vx: (Math.random() - 0.5) * 8, // gentle horizontal drift (-4 to +4 px/s)
-      vy: -(settings.floatSpeedMin + Math.random() * (settings.floatSpeedMax - settings.floatSpeedMin)),
-      swayAmp: settings.swayAmp * (0.7 + Math.random() * 0.6),
-      swaySpeed: 0.45 + Math.random() * 0.55,
-      swayPhase: Math.random() * Math.PI * 2,
-      lifetime,
-      age,
-      hue: Math.random() * 360,
-      hueSpeed: settings.hueDriftSpeedMin + Math.random() * (settings.hueDriftSpeedMax - settings.hueDriftSpeedMin),
-      twinkleSpeed: 1.2 + Math.random() * 1.6,
-      twinklePhase: Math.random() * Math.PI * 2
-    };
-  }
-
-  function initParticles() {
-    const count = getTargetCount();
-    particles = [];
-    for (let i = 0; i < count; i++) {
-      particles.push(spawnParticle(width, height, true));
+  const variant = (hasPalette, repel, warp) => {
+    const found = entry(hasPalette, repel, warp);
+    if (!found.done && found.program) {
+      found.linked = finishShader(gl, found.program);
+      found.done = true;
     }
+    return found.linked;
+  };
+
+  // Pre-compile and link all variants upfront so clicking or mouse moving NEVER triggers synchronous compilation!
+  const hasPalette = palette.length > 0;
+  variant(hasPalette, false, false);
+  variant(hasPalette, true, false);
+  variant(hasPalette, false, true);
+  variant(hasPalette, true, true);
+
+  const initialBase = variant(hasPalette, false, false);
+  if (!initialBase) {
+    programs.forEach(found => found.program && gl.deleteProgram(found.program));
+    return { update() {}, pause() {}, resume() {}, destroy() {} };
   }
 
-  function resize() {
-    width = window.innerWidth;
+  // Fullscreen quad buffer
+  const buffer = gl.createBuffer();
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    // Anchor canvas height exactly to the bottom of the hero section
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const isReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const colorCache = new Map();
+
+  const parseColor = (value, fallback) => {
+    if (!value) return fallback;
+    const key = String(value);
+    if (colorCache.has(key)) return colorCache.get(key);
+    let rgb = fallback;
+    if (probe) {
+      probe.clearRect(0, 0, 1, 1);
+      probe.fillStyle = '#000000';
+      probe.fillStyle = key;
+      probe.fillRect(0, 0, 1, 1);
+      const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+      rgb = [r / 255, g / 255, b / 255];
+    }
+    colorCache.set(key, rgb);
+    return rgb;
+  };
+
+  const colors = new Float32Array(MAX_COLORS * 3);
+  const pointer = { x: 0.5, y: 0.5, inside: false };
+  const state = {
+    time: 0,
+    gloss: 0,
+    depth: 0,
+    angle: 0,
+    mx: 0.5,
+    my: 0.5,
+    active: 0,
+    boost: 0,
+    reveal: settings.intro && !isReducedMotion ? 0 : 1
+  };
+
+  let raf = 0;
+  let last = 0;
+  let visible = true;
+  let isPaused = false;
+  let isDestroyed = false;
+
+  // Cached canvas bounds to prevent layout reflows during pointermove
+  let cachedRect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+  const updateCachedBounds = () => {
     let heroBottom = window.innerHeight;
     if (heroElement) {
       heroBottom = Math.max(window.innerHeight, Math.round(heroElement.offsetTop + heroElement.offsetHeight));
     }
-    height = heroBottom;
+    cachedRect = {
+      left: 0,
+      top: 0,
+      width: window.innerWidth,
+      height: heroBottom
+    };
+  };
 
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const render = () => {
+    if (isDestroyed) return;
+    palette.forEach((value, index) => colors.set(parseColor(value, [1, 1, 1]), index * 3));
+    const mode = settings.lightMode ? (settings.transparent ? 3 : 2) : settings.transparent ? 1 : 0;
+    const background = parseColor(settings.backgroundColor, settings.lightMode ? [1, 1, 1] : [0, 0, 0]);
+    const reveal = state.reveal;
+    const activePalette = palette.length > 0;
+    const repel = settings.autoCenterRepulsion > 0 || (settings.mouseRepulsion && settings.repulsionStrength > 0 && state.active > 0);
+    const warp = state.boost > 0;
 
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const base = variant(activePalette, false, false);
+    if (!base) return;
+
+    // Direct O(1) lookup since all variants are already pre-linked upfront!
+    const program = (repel || warp ? variant(activePalette, repel, warp) : null) ?? base;
+    const u = program.uniforms;
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(program.program);
+    gl.bindVertexArray(vao);
+
+    gl.uniform1f(u.uTime, state.time);
+    gl.uniform2f(u.uResolution, canvas.width, canvas.height);
+    gl.uniform2f(u.uFocal, settings.focal[0], settings.focal[1]);
+    gl.uniform2f(u.uRotation, settings.rotation[0], settings.rotation[1]);
+    gl.uniform1f(u.uGloss, state.gloss);
+    gl.uniform1f(u.uDepth, state.depth);
+    gl.uniform1f(u.uDensity, settings.density);
+    gl.uniform1f(u.uHueShift, settings.hueShift);
+    gl.uniform1f(u.uSpeed, settings.speed);
+    gl.uniform2f(u.uMouse, state.mx, state.my);
+
+    const stretch = 1 + state.boost * 5;
+    gl.uniform1f(u.uStarGlow, (0.05 * settings.glowIntensity * settings.starSize) / Math.pow(stretch, 0.6));
+    gl.uniform1f(u.uFlareGain, settings.glowIntensity * settings.flareIntensity);
+    gl.uniform1f(u.uSquash, 1 - 1 / (stretch * stretch));
+    gl.uniform1f(u.uSaturation, settings.saturation);
+    gl.uniform1f(u.uMouseRepulsion, settings.mouseRepulsion ? 1 : 0);
+    gl.uniform1f(u.uTwinkleIntensity, settings.twinkleIntensity);
+    gl.uniform1f(u.uRotationAngle, state.angle);
+    gl.uniform1f(u.uRepulsionStrength, settings.repulsionStrength);
+    gl.uniform1f(u.uMouseActiveFactor, state.active);
+    gl.uniform1f(u.uAutoCenterRepulsion, settings.autoCenterRepulsion);
+    gl.uniform1i(u.uLayers, clamp(Math.round(settings.layers), 2, MAX_LAYERS));
+    gl.uniform3fv(u.uColors, colors);
+    gl.uniform1i(u.uColorCount, palette.length);
+    gl.uniform1f(u.uWarp, state.boost);
+
+    const fade = Math.min(1, reveal / 0.35);
+    gl.uniform1f(u.uReveal, fade * fade * (3 - 2 * fade));
+    gl.uniform1f(u.uMode, mode);
+    gl.uniform3fv(u.uBackground, background);
+    gl.uniform1f(u.uOpacity, clamp(settings.opacity, 0, 1));
+
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const frame = (now) => {
+    raf = 0;
+    if (!visible || document.hidden || isPaused || isDestroyed) return;
+
+    const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
+    last = now;
+
+    const motion = settings.disableAnimation || isReducedMotion ? 0 : 1;
+    if (settings.intro && !isReducedMotion && state.reveal < 1) {
+      state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
+      state.boost = Math.max(state.boost, Math.pow(1 - state.reveal, 2) * 1.4);
+    } else if (!settings.intro || isReducedMotion) {
+      state.reveal = 1;
+    }
+
+    const flight = (settings.starSpeed / 10) * (settings.direction === 'backward' ? -1 : 1);
+    state.time += dt * motion;
+    state.gloss += dt * flight * motion;
+    state.depth += dt * flight * settings.speed * motion * (1 + state.boost * 14);
+    state.angle += dt * settings.rotationSpeed * motion;
+    state.boost *= Math.exp(-dt * 2.2);
+    if (state.boost < 0.001) state.boost = 0;
+
+    const follow = 1 - Math.exp(-dt / 0.325);
+    const engaged = settings.mouseInteraction && pointer.inside && !isReducedMotion;
+    if (engaged) {
+      state.mx += (pointer.x - state.mx) * follow;
+      state.my += (pointer.y - state.my) * follow;
+    }
+    const target = engaged ? 1 : 0;
+    state.active += (target - state.active) * follow;
+    if (Math.abs(target - state.active) < 0.001) state.active = target;
+
+    render();
+
+    const busy = motion > 0 || state.boost > 0 || state.active !== target || state.reveal < 1;
+    if (busy) {
+      raf = requestAnimationFrame(frame);
+    } else {
+      last = 0;
+    }
+  };
+
+  const wake = () => {
+    if (!raf && visible && !document.hidden && !isPaused && !isDestroyed) {
+      raf = requestAnimationFrame(frame);
+    }
+  };
+
+  const resize = () => {
+    if (isDestroyed) return;
+    updateCachedBounds();
+    const width = cachedRect.width;
+    const height = cachedRect.height;
+
+    // 1:1 pixel mapping for ultra-smooth 60/120 FPS on all GPUs
+    const ratio = 1.0;
+
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
-    // Maintain target particle count on resize
-    const targetCount = getTargetCount();
-    if (particles.length === 0) {
-      initParticles();
-    } else if (particles.length < targetCount) {
-      while (particles.length < targetCount) {
-        particles.push(spawnParticle(width, height, true));
-      }
-    } else if (particles.length > targetCount) {
-      particles.length = targetCount;
+    render();
+    wake();
+  };
+
+  const locate = (event) => {
+    const x = event.clientX - cachedRect.left;
+    const canvasY = event.clientY + window.scrollY;
+    pointer.inside = x >= 0 && x <= cachedRect.width && canvasY >= 0 && canvasY <= cachedRect.height;
+    pointer.x = x / Math.max(1, cachedRect.width);
+    pointer.y = 1.0 - (canvasY / Math.max(1, cachedRect.height));
+  };
+
+  const onPointerMove = (event) => {
+    locate(event);
+    wake();
+  };
+
+  const onPointerDown = (event) => {
+    // If the click is on an interactive element (button, link, input), let the element handle it cleanly
+    if (event.target && event.target.closest('a, button, input, select, textarea, .dropdown-menu, .nav-item')) {
+      return;
     }
-  }
+    locate(event);
+    if (!pointer.inside || !settings.clickWarp || isReducedMotion) return;
+    state.boost = Math.min(1.2, state.boost + 0.8);
+    wake();
+  };
 
-  function onPointerMove(e) {
-    pointer.x = e.pageX ?? (e.clientX + window.scrollX);
-    pointer.y = e.pageY ?? (e.clientY + window.scrollY);
-    pointer.active = pointer.y <= height + 40;
-  }
+  const onPointerUp = (event) => {
+    if (event.pointerType !== 'mouse') pointer.inside = false;
+  };
 
-  function onPointerLeave() {
-    pointer.active = false;
-  }
+  const onPointerLeave = () => {
+    pointer.inside = false;
+  };
 
+  const onVisibility = () => {
+    last = 0;
+    wake();
+  };
+
+  // Observers
   let resizeTimer = null;
-  function onWindowResize() {
+  const onWindowResize = () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (isDestroyed) return;
-      resize();
-      if (isReducedMotion) renderFrame();
-    }, 120);
-  }
+    resizeTimer = setTimeout(resize, 100);
+  };
 
-  function onVisibilityChange() {
-    if (document.hidden) {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    } else {
-      lastTime = performance.now();
-      if (!rafId && !isPaused && isHeroVisible && !isReducedMotion && !isDestroyed) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-  }
-
-  function renderFrame() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(dpr, dpr);
-
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    // Smooth master fade in over 1.5 seconds on mount
-    const elapsedSec = (now - startTime) / 1000;
-    const masterFade = Math.min(1, elapsedSec / 1.5);
-
-    const len = particles.length;
-    for (let i = 0; i < len; i++) {
-      const p = particles[i];
-
-      if (!isReducedMotion) {
-        p.age += dt;
-
-        // Recycle particle once expired or drifted off top
-        if (p.age >= p.lifetime || p.y < -40 || p.x < -40 || p.x > width + 40) {
-          p.age = 0;
-          p.lifetime = settings.minLifetime + Math.random() * (settings.maxLifetime - settings.minLifetime);
-          p.x = Math.random() * width;
-          p.y = height + 10 + Math.random() * 25;
-          p.size = settings.minSize + Math.random() * (settings.maxSize - settings.minSize);
-          p.baseAlpha = settings.minAlpha + Math.random() * (settings.maxAlpha - settings.minAlpha);
-          p.vx = (Math.random() - 0.5) * 8;
-          p.vy = -(settings.floatSpeedMin + Math.random() * (settings.floatSpeedMax - settings.floatSpeedMin));
-          p.hue = Math.random() * 360;
-        }
-
-        // Motion update: upward drift + gentle sine wave horizontal sway
-        p.x += p.vx * dt + Math.cos(p.age * p.swaySpeed + p.swayPhase) * (p.swayAmp * dt * 0.45);
-        p.y += p.vy * dt;
-
-        // Gentle cursor push
-        if (pointer.active) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const distSq = dx * dx + dy * dy;
-          const repelDist = settings.repelRadius;
-          if (distSq < repelDist * repelDist && distSq > 4) {
-            const dist = Math.sqrt(distSq);
-            const force = (1 - dist / repelDist) * settings.repelStrength * dt;
-            p.x += (dx / dist) * force * 15;
-            p.y += (dy / dist) * force * 15;
-          }
-        }
-
-        // Slow disco hue drift
-        p.hue = (p.hue + p.hueSpeed * dt) % 360;
-      }
-
-      // Smooth fade envelope: sin(progress * PI) guarantees 0 alpha at birth and death (never pops)
-      const progress = Math.min(1, p.age / p.lifetime);
-      const fadeEnvelope = Math.sin(progress * Math.PI);
-      const twinkle = 0.88 + 0.12 * Math.sin(p.age * p.twinkleSpeed + p.twinklePhase);
-      const finalAlpha = p.baseAlpha * fadeEnvelope * twinkle * masterFade;
-
-      if (finalAlpha <= 0.005) continue;
-
-      // Select pre-rendered sprite
-      const spriteIdx = Math.floor((p.hue / 360) * HUE_STEPS) % HUE_STEPS;
-      const sprite = sprites[spriteIdx];
-      if (!sprite) continue;
-
-      // Draw particle with soft halo: diameter scales with bubble size
-      const drawDiameter = p.size * 4.6;
-      ctx.globalAlpha = Math.max(0, Math.min(1, finalAlpha));
-      ctx.drawImage(
-        sprite,
-        p.x - drawDiameter / 2,
-        p.y - drawDiameter / 2,
-        drawDiameter,
-        drawDiameter
-      );
-    }
-  }
-
-  function loop() {
-    if (isPaused || isDestroyed || !isHeroVisible) return;
-    renderFrame();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  // Initial sizing and particle generation
-  resize();
-
-  // IntersectionObserver watching the hero section for scroll fade & RAF pause
   let heroObserver = null;
   if (heroElement && typeof IntersectionObserver !== 'undefined') {
     heroObserver = new IntersectionObserver((entries) => {
       const entry = entries[0];
-      isHeroVisible = entry.isIntersecting;
-      if (isHeroVisible) {
-        clearTimeout(rafStopTimeout);
+      visible = entry.isIntersecting;
+      if (visible) {
         canvas.classList.remove('is-hidden');
-        lastTime = performance.now();
-        if (!rafId && !isPaused && !isReducedMotion && !isDestroyed) {
-          rafId = requestAnimationFrame(loop);
-        }
+        last = 0;
+        wake();
       } else {
         canvas.classList.add('is-hidden');
-        // Allow the 400ms CSS fade-out transition to complete before cancelling RAF
-        clearTimeout(rafStopTimeout);
-        rafStopTimeout = setTimeout(() => {
-          if (!isHeroVisible && rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-        }, 450);
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
       }
-    }, {
-      rootMargin: '80px 0px 80px 0px',
-      threshold: 0
-    });
+    }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
     heroObserver.observe(heroElement);
   }
 
-  // ResizeObserver on hero section to auto-adjust if fonts/images/tabs change height
-  let heroResizeObserver = null;
-  if (heroElement && typeof ResizeObserver !== 'undefined') {
-    heroResizeObserver = new ResizeObserver(() => {
-      onWindowResize();
-    });
-    heroResizeObserver.observe(heroElement);
-  }
-
-  // Event Listeners
   window.addEventListener('resize', onWindowResize, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
-  window.addEventListener('load', onWindowResize, { passive: true });
-  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  window.addEventListener('pointerup', onPointerUp, { passive: true });
+  window.addEventListener('pointercancel', onPointerUp, { passive: true });
+  document.documentElement.addEventListener('pointerleave', onPointerLeave);
+  document.addEventListener('visibilitychange', onVisibility);
 
   if (document.fonts?.ready) {
-    document.fonts.ready.then(onWindowResize);
+    document.fonts.ready.then(resize);
   }
 
-  // If user requests reduced motion, draw once and do not start animation loop
-  if (isReducedMotion) {
-    renderFrame();
-  } else {
-    rafId = requestAnimationFrame(loop);
-  }
+  resize();
+  wake();
 
   return {
     update(newOptions) {
@@ -376,39 +631,40 @@ export function createGalaxy(target, options = {}) {
     pause() {
       if (isDestroyed || isPaused) return;
       isPaused = true;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
     },
     resume() {
       if (isDestroyed || !isPaused) return;
       isPaused = false;
-      lastTime = performance.now();
-      if (!rafId && isHeroVisible && !isReducedMotion) {
-        rafId = requestAnimationFrame(loop);
-      }
+      last = performance.now();
+      wake();
     },
     destroy() {
       if (isDestroyed) return;
       isDestroyed = true;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
       clearTimeout(resizeTimer);
-      clearTimeout(rafStopTimeout);
       heroObserver?.disconnect();
-      heroResizeObserver?.disconnect();
       window.removeEventListener('resize', onWindowResize);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
-      window.removeEventListener('load', onWindowResize);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = [];
-      sprites.length = 0;
+      programs.forEach(found => found.program && gl.deleteProgram(found.program));
+      gl.deleteBuffer(buffer);
+      gl.deleteVertexArray(vao);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
   };
 }
+
+export default createGalaxy;
