@@ -102,6 +102,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Subtle, attractive atmospheric fade for header & hero area (smoothly fades into pure white on scroll) */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  min-height: 720px;
+  max-height: 1020px;
+  background: 
+    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(90, 90, 90, 0.08) 0%, transparent 68%),
+    radial-gradient(ellipse 65% 45% at 85% 15%, rgba(99, 102, 241, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 15% 25%, rgba(14, 165, 233, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 50% 35%, rgba(245, 158, 11, 0.04) 0%, transparent 60%),
+    linear-gradient(180deg, #646363 0%, #b1ab9f 50%, #faf3e9 100%);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+}
+
 /* ==========================================================================
    HEADER & HERO BACKGROUND PARTICLES (DISCO GALAXY)
    ========================================================================== */
@@ -117,9 +139,11 @@ body {
   pointer-events: none;
   display: block;
   opacity: 1;
+  contain: paint layout;
+  will-change: transform, opacity;
   transition: opacity 0.4s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 75%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000000 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
 }
 
 .galaxy-canvas.is-hidden {
@@ -169,21 +193,33 @@ img {
   left: 0;
   right: 0;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: none;
+  background: transparent;
   z-index: 100;
-  transition: all var(--transition-normal);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.site-header.scrolled {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Smooth GPU-accelerated background fade when scrolling */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header.scrolled::before {
+  opacity: 1;
 }
 
 .nav-container {
@@ -222,6 +258,23 @@ img {
   transform: scale(1.02);
 }
 
+/* Brand Logo Adaptive Contrast (White on dark top hero, dark when scrolled) */
+.brand-logo-white {
+  display: block;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+.site-header.scrolled .brand-logo-white {
+  display: none;
+}
+
+.site-header.scrolled .brand-logo-dark {
+  display: block;
+}
+
 /* Main Navigation (4 Items) */
 .main-nav {
   display: flex;
@@ -241,7 +294,7 @@ img {
   position: relative;
 }
 
-/* Dropdown Toggle Button */
+/* Dropdown Toggle Button (Crisp White at Top) */
 .dropdown-toggle {
   display: inline-flex;
   align-items: center;
@@ -249,7 +302,7 @@ img {
   padding: 0.55rem 0.95rem;
   font-size: 0.935rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #FFFFFF !important;
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -257,26 +310,54 @@ img {
   transition: all var(--transition-fast);
   white-space: nowrap;
   font-family: inherit;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .dropdown-toggle:hover,
 .nav-item:hover .dropdown-toggle,
 .nav-item.open .dropdown-toggle {
-  color: var(--trulin-orange);
-  background: var(--trulin-orange-subtle);
-  border-color: rgba(255, 153, 0, 0.18);
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .dropdown-chevron {
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  color: var(--text-muted);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color var(--transition-fast);
+  color: #FFFFFF !important;
+  opacity: 0.95;
 }
 
 .dropdown-toggle:hover .dropdown-chevron,
 .nav-item:hover .dropdown-chevron,
 .nav-item.open .dropdown-chevron {
   transform: rotate(180deg);
-  color: var(--trulin-orange);
+  color: #FFFFFF !important;
+  opacity: 1;
+}
+
+/* Scrolled Header State: switch text to dark slate on light frosted header */
+.site-header.scrolled .dropdown-toggle {
+  color: var(--text-secondary) !important;
+  text-shadow: none;
+}
+
+.site-header.scrolled .dropdown-toggle:hover,
+.site-header.scrolled .nav-item:hover .dropdown-toggle,
+.site-header.scrolled .nav-item.open .dropdown-toggle {
+  color: var(--trulin-orange) !important;
+  background: var(--trulin-orange-subtle);
+  border-color: rgba(255, 153, 0, 0.18);
+}
+
+.site-header.scrolled .dropdown-chevron {
+  color: var(--text-muted) !important;
+  opacity: 1;
+}
+
+.site-header.scrolled .dropdown-toggle:hover .dropdown-chevron,
+.site-header.scrolled .nav-item:hover .dropdown-chevron,
+.site-header.scrolled .nav-item.open .dropdown-chevron {
+  color: var(--trulin-orange) !important;
 }
 
 /* Dropdown Menus */
@@ -422,17 +503,40 @@ img {
 }
 
 .nav-btn-secondary {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--card-border);
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn-secondary svg {
+  stroke: #FFFFFF !important;
 }
 
 .nav-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: #FFFFFF;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+.site-header.scrolled .nav-btn-secondary {
+  background: transparent;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.site-header.scrolled .nav-btn-secondary svg {
+  stroke: currentColor !important;
+}
+
+.site-header.scrolled .nav-btn-secondary:hover {
   background: transparent;
   border-color: rgba(0, 0, 0, 0.15);
-  color: var(--trulin-orange);
-  transform: translateY(-1px);
+  color: var(--trulin-orange) !important;
 }
 
 .nav-btn-primary {
@@ -457,19 +561,28 @@ img {
   width: 38px;
   height: 38px;
   background: transparent;
-  border: 1px solid var(--border-medium);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-sm);
   cursor: pointer;
   padding: 0;
+  transition: all var(--transition-fast);
 }
 
 .hamburger-line {
   display: block;
   width: 20px;
   height: 2px;
-  background: var(--text-primary);
+  background: #FFFFFF;
   border-radius: 2px;
   transition: all 0.25s ease;
+}
+
+.site-header.scrolled .mobile-toggle-btn {
+  border-color: var(--border-medium);
+}
+
+.site-header.scrolled .hamburger-line {
+  background: var(--text-primary);
 }
 
 .mobile-toggle-btn.active .hamburger-line:nth-child(1) {
@@ -556,6 +669,19 @@ img {
   padding-top: calc(var(--header-height) + 3.5rem);
   padding-bottom: 5rem;
   z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.hero-section input,
+.hero-section textarea,
+.hero-section pre,
+.hero-section code {
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
 }
 
 
