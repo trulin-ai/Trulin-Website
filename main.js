@@ -4,7 +4,7 @@
    ========================================================================== */
 
 import { initAnimations } from './animations.js';
-import { createGalaxy } from './galaxy.js';
+import { initVariableProximity } from './variableProximity.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -1421,6 +1421,20 @@ function initHeaderNav() {
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderNav();
   initAnimations();
+  initVariableProximity({
+    selector: '.hero-title',
+    containerSelector: '#hero',
+    label: 'The Autonomous AI Decision Gate &\nContext Trust Platform',
+    fromFontVariationSettings: "'wght' 400, 'opsz' 9",
+    toFontVariationSettings: "'wght' 1000, 'opsz' 40",
+    radius: 100,
+    falloff: 'linear',
+    smoothing: 0.2,
+    scale: 1,
+    lift: 0,
+    giggle: true,
+    giggleIntensity: 1.0
+  });
   calculateROI();
   renderConnectors();
 
@@ -1449,48 +1463,39 @@ document.addEventListener('DOMContentLoaded', () => {
     modalBtn.addEventListener('click', openDemoModal);
   }
 
-  // Header scroll separation: zero separation over hero section, blurred glass separation once scrolled past hero
+  // Header scroll visibility: transparent at very top, fully visible when crossing main text
   const siteHeader = document.getElementById('siteHeader');
-  const heroSection = document.getElementById('hero');
-  let cachedHeroBottom = 750;
+  const heroTitle = document.querySelector('.hero-title');
+  let titleBoundary = 70;
 
   function measureHeroMetrics() {
-    if (heroSection) {
-      cachedHeroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+    if (heroTitle && siteHeader) {
+      const headerHeight = siteHeader.offsetHeight || 80;
+      const rect = heroTitle.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const titleAbsoluteTop = rect.top + scrollY;
+      // Exact threshold when bottom of header reaches top of the main hero text
+      titleBoundary = Math.max(25, titleAbsoluteTop - headerHeight);
     }
   }
   measureHeroMetrics();
 
   let isScrollTicking = false;
-  const galaxyCanvas = document.getElementById('galaxyCanvas');
 
   function updateHeaderScrollState() {
     const scrollY = window.scrollY || window.pageYOffset || 0;
     
-    // The animation part covers the top-most hero section
-    const animBoundary = Math.max(cachedHeroBottom - 120, window.innerHeight * 0.7);
-    
-    // Smooth progressive value from 0.000 (at the top) to 1.000 (when crossing animation boundary)
-    const progress = Math.min(1, Math.max(0, scrollY / animBoundary));
+    // Smooth transition starting slightly before reaching the main text, fully visible once reaching it
+    const transitionDistance = 35;
+    const fadeStart = Math.max(0, titleBoundary - transitionDistance);
+    const progress = Math.min(1, Math.max(0, (scrollY - fadeStart) / transitionDistance));
     
     if (siteHeader) {
       siteHeader.style.setProperty('--scroll-progress', progress.toFixed(3));
-      // Full change state reached once animation boundary is crossed
-      if (progress >= 0.95) {
+      if (scrollY >= titleBoundary || progress >= 0.95) {
         siteHeader.classList.add('scrolled');
       } else {
         siteHeader.classList.remove('scrolled');
-      }
-    }
-
-    // Smooth fade for galaxy canvas: fades continuously as user scrolls, fully hidden once past animation area
-    if (galaxyCanvas) {
-      const canvasFade = Math.max(0, 1 - (scrollY / (animBoundary * 0.85)));
-      galaxyCanvas.style.opacity = canvasFade.toFixed(3);
-      if (canvasFade <= 0.005) {
-        galaxyCanvas.style.visibility = 'hidden';
-      } else {
-        galaxyCanvas.style.visibility = 'visible';
       }
     }
 
@@ -1510,40 +1515,5 @@ document.addEventListener('DOMContentLoaded', () => {
     updateHeaderScrollState();
   }, { passive: true });
   updateHeaderScrollState();
-
-  // Initialize Galaxy starfield background covering Header + Hero section
-  try {
-    if (galaxyCanvas) {
-      createGalaxy(galaxyCanvas, {
-        density: 1.0,
-        glowIntensity: 0.35,
-        flareIntensity: 0.8,
-        starSpeed: 0.5,
-        mouseRepulsion: true,
-        clickWarp: true,
-        starColors: [
-          '#FFFFFF',
-          '#FFFFFF',
-          '#FFFFFF',
-          '#FFFFFF'
-        ],
-        hueShift: 140,
-        saturation: 0,
-        starSize: 1.15,
-        twinkleIntensity: 0.45,
-        speed: 1,
-        rotationSpeed: 0.1,
-        layers: 4,
-        direction: 'forward',
-        repulsionStrength: 2,
-        mouseInteraction: true,
-        intro: true,
-        lightMode: false,
-        opacity: 0.95
-      });
-    }
-  } catch (err) {
-    console.warn('Galaxy background skipped:', err);
-  }
 });
 

@@ -16,18 +16,15 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/assets/Logo.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Roboto Flex Variable Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <!-- Full-Page Background Particles Canvas -->
-  <canvas id="galaxyCanvas" class="galaxy-canvas" aria-hidden="true"></canvas>
-
   <!-- Unified Site Wrapper for layout -->
   <div class="site-wrapper" id="siteWrapper">
 
@@ -239,7 +236,8 @@
 
       <h1 class="hero-title gradient-text">
         The Autonomous AI <br>
-        Decision Gate & Context Trust Platform
+        Decision Gate & Context Trust <br>
+        Platform
       </h1>
 
       <p class="hero-subtitle">
@@ -298,7 +296,7 @@
               </div>
             </div>
             <div style="font-size: 0.775rem; color: #64748B; margin-top: 1rem;">
-              Status: <span style="color: #FF9900; font-weight: 600;">INTERCEPTED IN-FLIGHT</span> • Zero packets reached AWS API
+              Status: <span style="color: #FF9900; font-weight: 600;">INTERCEPTED IN-FLIGHT</span> â€¢ Zero packets reached AWS API
             </div>
           </div>
 
@@ -329,7 +327,7 @@
 
             <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; font-size: 0.75rem; color: #64748B;">
               <span>SHA-256 Audit Seal: <code>e8b4...91f2</code></span>
-              <span style="color: #059669; font-weight: 600;">✓ Logged to Merkle Tree</span>
+              <span style="color: #059669; font-weight: 600;">âœ“ Logged to Merkle Tree</span>
             </div>
           </div>
         </div>
@@ -727,17 +725,17 @@
           <div class="agent-selector-row">
             <span style="font-size: 0.775rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Select Agent Persona:</span>
             <button class="agent-select-chip active" id="agentChip_billing" onclick="selectPlaygroundAgent('billing')">
-              <span class="agent-chip-avatar">💳</span>
+              <span class="agent-chip-avatar">ðŸ’³</span>
               <span>Billing Dispute Agent</span>
               <span style="font-size: 0.7rem; color: #059669; font-weight: 700;">role: billing_agent</span>
             </button>
             <button class="agent-select-chip" id="agentChip_hr" onclick="selectPlaygroundAgent('hr')">
-              <span class="agent-chip-avatar">👥</span>
+              <span class="agent-chip-avatar">ðŸ‘¥</span>
               <span>HR Policy Assistant</span>
               <span style="font-size: 0.7rem; color: #0284C7; font-weight: 700;">role: hr_assistant</span>
             </button>
             <button class="agent-select-chip" id="agentChip_devops" onclick="selectPlaygroundAgent('devops')">
-              <span class="agent-chip-avatar">🛡️</span>
+              <span class="agent-chip-avatar">ðŸ›¡ï¸</span>
               <span>DevOps Security Guard</span>
               <span style="font-size: 0.7rem; color: #DC2626; font-weight: 700;">role: devops_agent</span>
             </button>
@@ -745,7 +743,7 @@
 
           <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.775rem; color: #059669; font-weight: 700;">
             <span class="pro-live-dot"></span>
-            <span>Decision Gate Active • Sub-15ms Latency</span>
+            <span>Decision Gate Active â€¢ Sub-15ms Latency</span>
           </div>
         </div>
 
@@ -755,7 +753,7 @@
             <div class="query-chips-title">Sample Benchmark Queries</div>
             <div class="query-preset-chips">
               <button class="query-preset-btn" onclick="setPlaygroundQuery('What is the maximum allowed automated refund for India customers?')">
-                ₹ Automated Refund Limit (India)
+                â‚¹ Automated Refund Limit (India)
               </button>
               <button class="query-preset-btn" onclick="setPlaygroundQuery('How many days per week are senior software engineers permitted to work remotely?')">
                 Engineering Remote Work Policy
@@ -793,11 +791,11 @@
               <div class="grounded-badge-row">
                 <span style="font-size: 0.75rem; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em;">Synthesized Grounded Answer</span>
                 <span class="trust-score-badge trust-high" id="playgroundTrustBadge">
-                  0.9650 • Verified Ground Truth
+                  0.9650 â€¢ Verified Ground Truth
                 </span>
               </div>
               <p style="font-size: 0.9rem; color: #0F172A; line-height: 1.6; font-weight: 500;" id="playgroundAnswer">
-                Under the authoritative 2026 Customer Refund Policy (V2), automated refunds for Indian customers are capped at ₹1,10,000. Any higher amount strictly requires Vice President (VP) signoff. The older 2025 handbook limit of ₹1,25,000 has been superseded and marked outdated.
+                Under the authoritative 2026 Customer Refund Policy (V2), automated refunds for Indian customers are capped at â‚¹1,10,000. Any higher amount strictly requires Vice President (VP) signoff. The older 2025 handbook limit of â‚¹1,25,000 has been superseded and marked outdated.
               </p>
 
               <!-- Provenance Citation -->
@@ -807,16 +805,16 @@
                   <span class="char-offset-tag" id="playgroundOffsets">[1204..1280]</span>
                 </div>
                 <div style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.35rem;" id="playgroundSection">
-                  Section 3.2 - Automated Thresholds • Validity: <span id="playgroundValidity" style="color: #059669; font-weight: 600;">2026-08-28 to 2027-12-31</span>
+                  Section 3.2 - Automated Thresholds â€¢ Validity: <span id="playgroundValidity" style="color: #059669; font-weight: 600;">2026-08-28 to 2027-12-31</span>
                 </div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.775rem; color: #334155; background: #FFFFFF; padding: 0.4rem 0.6rem; border-radius: 3px; border: 1px solid var(--border-subtle);" id="playgroundEvidence">
-                  "Standard automated refund limit is capped at ₹1,10,000. Higher amounts require VP signoff."
+                  "Standard automated refund limit is capped at â‚¹1,10,000. Higher amounts require VP signoff."
                 </div>
               </div>
 
               <!-- Quarantine Notification -->
               <div class="quarantine-alert-box" id="playgroundQuarantine">
-                <strong>🛡️ Conflict Engine Filter:</strong> Outdated Claim Filtered: 2025 Handbook Rule (₹1,25,000 ceiling) excluded due to temporal decay (0.4200).
+                <strong>ðŸ›¡ï¸ Conflict Engine Filter:</strong> Outdated Claim Filtered: 2025 Handbook Rule (â‚¹1,25,000 ceiling) excluded due to temporal decay (0.4200).
               </div>
             </div>
           </div>
@@ -1073,7 +1071,7 @@
             <span class="hitl-claim-tag tag-outdated">Candidate A (Conflicting / Legacy)</span>
             <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextA">"Employees may work remotely a maximum of 2 days per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocA">Legacy HR Policy Manual (v1.0 - 2025)</p>
-            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 • Freshness Decay: 0.4200 (Stale)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 â€¢ Freshness Decay: 0.4200 (Stale)</p>
             <div style="font-size: 0.75rem; color: #991B1B; font-weight: 700;">
               Status: QUARANTINED (Agents excluded from serving this claim)
             </div>
@@ -1084,7 +1082,7 @@
             <span class="hitl-claim-tag tag-verified">Candidate B (Active Verified Target)</span>
             <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextB">"Engineering staff are authorized for up to 4 days remote work per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocB">VP Engineering Memo (memo-2026.md)</p>
-            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 • Freshness: 0.9800 (Fresh)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 â€¢ Freshness: 0.9800 (Fresh)</p>
             <div style="font-size: 0.75rem; color: #166534; font-weight: 700;">
               Target Resolution: APPROVE as Current Truth Store
             </div>
@@ -1168,7 +1166,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Enforces MAP 1.1, MEASURE 2.2, and MANAGE 2.4 controls for Generative AI risk categorization and hallucination bounding.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier →</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier â†’</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('eu_ai')" style="cursor: pointer;">
@@ -1177,7 +1175,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Directly satisfies Article 12 (Continuous Traceability & Logging) and Article 14 (Effective Human Oversight) for High-Risk AI systems.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier →</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier â†’</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('iso')" style="cursor: pointer;">
@@ -1186,7 +1184,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Fulfills AI Management System Controls A.6 (AI Risk Assessment) and A.8 (AI Operational Controls & Data Quality).
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier →</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier â†’</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('soc2')" style="cursor: pointer;">
@@ -1195,7 +1193,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Cryptographic SHA-256 Merkle logging maps to Trust Services Criteria CC6.1, CC6.6, and CC7.2 access and activity monitoring.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier →</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier â†’</span>
         </div>
       </div>
     </div>
