@@ -1462,14 +1462,38 @@ document.addEventListener('DOMContentLoaded', () => {
   measureHeroMetrics();
 
   let isScrollTicking = false;
+  const galaxyCanvas = document.getElementById('galaxyCanvas');
+
   function updateHeaderScrollState() {
-    if (!siteHeader) return;
-    // As soon as the user starts scrolling down (>20px), smoothly transition background to show items clearly
-    if (window.scrollY > 20) {
-      siteHeader.classList.add('scrolled');
-    } else {
-      siteHeader.classList.remove('scrolled');
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    
+    // The animation part covers the top-most hero section
+    const animBoundary = Math.max(cachedHeroBottom - 120, window.innerHeight * 0.7);
+    
+    // Smooth progressive value from 0.000 (at the top) to 1.000 (when crossing animation boundary)
+    const progress = Math.min(1, Math.max(0, scrollY / animBoundary));
+    
+    if (siteHeader) {
+      siteHeader.style.setProperty('--scroll-progress', progress.toFixed(3));
+      // Full change state reached once animation boundary is crossed
+      if (progress >= 0.95) {
+        siteHeader.classList.add('scrolled');
+      } else {
+        siteHeader.classList.remove('scrolled');
+      }
     }
+
+    // Smooth fade for galaxy canvas: fades continuously as user scrolls, fully hidden once past animation area
+    if (galaxyCanvas) {
+      const canvasFade = Math.max(0, 1 - (scrollY / (animBoundary * 0.85)));
+      galaxyCanvas.style.opacity = canvasFade.toFixed(3);
+      if (canvasFade <= 0.005) {
+        galaxyCanvas.style.visibility = 'hidden';
+      } else {
+        galaxyCanvas.style.visibility = 'visible';
+      }
+    }
+
     isScrollTicking = false;
   }
 
@@ -1489,12 +1513,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Galaxy starfield background covering Header + Hero section
   try {
-    const galaxyCanvas = document.getElementById('galaxyCanvas');
     if (galaxyCanvas) {
       createGalaxy(galaxyCanvas, {
-        density: 1.1,
-        glowIntensity: 0.55,
-        flareIntensity: 1.2,
+        density: 1.0,
+        glowIntensity: 0.35,
+        flareIntensity: 0.8,
         starSpeed: 0.5,
         mouseRepulsion: true,
         clickWarp: true,
@@ -1506,7 +1529,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         hueShift: 140,
         saturation: 0,
-        starSize: 1.35,
+        starSize: 1.15,
         twinkleIntensity: 0.45,
         speed: 1,
         rotationSpeed: 0.1,

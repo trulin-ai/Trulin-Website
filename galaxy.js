@@ -93,13 +93,18 @@ float Star(vec2 uv, float flare, vec2 radial, float invReach) {
 #else
   float d = length(uv);
 #endif
-  float m = uStarGlow / max(d, 0.0001);
-  float rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
-  m += rays * flare * uFlareGain;
-  uv *= MAT45;
-  rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
-  m += rays * 0.3 * flare * uFlareGain;
-  m *= smoothstep(1.0, 0.2, d * invReach);
+  // Sharp, clean star dot core (zero wide diffuse grey smudge)
+  float core = smoothstep(0.045, 0.0, d) * 2.4;
+  float glow = (uStarGlow / max(d * 2.2 + 0.015, 0.0001)) * smoothstep(0.16, 0.01, d * invReach);
+  float m = core + glow;
+
+  if (flare > 0.05) {
+    float rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1200.0));
+    m += rays * flare * uFlareGain * smoothstep(0.14, 0.0, d);
+    uv *= MAT45;
+    rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1200.0));
+    m += rays * 0.3 * flare * uFlareGain * smoothstep(0.14, 0.0, d);
+  }
 #ifdef WARP
   m *= mix(1.0, smoothstep(1.0, 0.55, length(uv) * invReach), min(uWarp * 4.0, 1.0));
 #endif
@@ -208,10 +213,15 @@ void main() {
     float coverage = pow(min(energy * 1.35, 1.0), 1.20) * 0.95 * uOpacity;
     outColor = uMode > 2.5 ? vec4(ink * coverage, coverage) : vec4(mix(uBackground, ink, coverage), 1.0);
   } else if (uMode > 0.5) {
-    float intensity = length(col);
-    vec3 tint = intensity > 0.0001 ? (col / intensity) : vec3(1.0);
-    float alpha = clamp(pow(intensity, 0.8) * uOpacity, 0.0, 1.0);
-    vec3 premulRgb = tint * alpha + max(vec3(0.0), col - vec3(1.0)) * 0.6;
+    // Pure sparkling white dots with zero dark/grey shadow artifacts
+    float val = max(col.r, max(col.g, col.b));
+    if (val < 0.015) {
+      outColor = vec4(0.0);
+      return;
+    }
+    vec3 tint = col / max(val, 0.0001);
+    float alpha = smoothstep(0.015, 0.22, val) * uOpacity;
+    vec3 premulRgb = tint * alpha + max(vec3(0.0), col - vec3(1.0)) * 0.5;
     outColor = vec4(premulRgb, alpha);
   } else {
     outColor = vec4(mix(uBackground, col, uOpacity), 1.0);
@@ -257,12 +267,12 @@ export const DEFAULT_GALAXY_PROPS = {
   focal: [0.5, 0.5],
   rotation: [1.0, 0.0],
   starSpeed: 0.5,
-  density: 1.1,
+  density: 1.0,
   hueShift: 140,
   disableAnimation: false,
   speed: 1.0,
   mouseInteraction: true,
-  glowIntensity: 0.55,
+  glowIntensity: 0.35,
   saturation: 0.0,
   mouseRepulsion: true,
   repulsionStrength: 2,
@@ -277,8 +287,8 @@ export const DEFAULT_GALAXY_PROPS = {
     '#FFFFFF',
     '#FFFFFF'
   ],
-  starSize: 1.35,
-  flareIntensity: 1.2,
+  starSize: 1.15,
+  flareIntensity: 0.8,
   layers: 4,
   direction: 'forward',
   clickWarp: true,
@@ -407,15 +417,12 @@ export function createGalaxy(target, options = {}) {
   // Cached canvas bounds to prevent layout reflows during pointermove
   let cachedRect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
   const updateCachedBounds = () => {
-    let heroBottom = window.innerHeight;
-    if (heroElement) {
-      heroBottom = Math.max(window.innerHeight, Math.round(heroElement.offsetTop + heroElement.offsetHeight));
-    }
+    // Only available in top-most view (100vh)
     cachedRect = {
       left: 0,
       top: 0,
       width: window.innerWidth,
-      height: heroBottom
+      height: window.innerHeight
     };
   };
 

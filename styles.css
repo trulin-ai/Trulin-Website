@@ -110,8 +110,8 @@ body::before {
   left: 0;
   right: 0;
   height: 100vh;
-  min-height: 720px;
-  max-height: 1020px;
+  min-height: 650px;
+  max-height: 100vh;
   background: 
     radial-gradient(ellipse 85% 55% at 50% -8%, rgba(90, 90, 90, 0.08) 0%, transparent 68%),
     radial-gradient(ellipse 65% 45% at 85% 15%, rgba(99, 102, 241, 0.06) 0%, transparent 60%),
@@ -120,8 +120,8 @@ body::before {
     linear-gradient(180deg, #646363 0%, #b1ab9f 50%, #faf3e9 100%);
   pointer-events: none;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 65%, transparent 100%);
 }
 
 /* ==========================================================================
@@ -134,16 +134,18 @@ body::before {
   left: 0;
   right: 0;
   width: 100%;
-  height: auto;
+  height: 100vh;
+  max-height: 100vh;
   z-index: 0;
   pointer-events: none;
   display: block;
   opacity: 1;
   contain: paint layout;
   will-change: transform, opacity;
-  transition: opacity 0.4s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+  transition: opacity 0.1s linear;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 65%, transparent 100%);
 }
 
 .galaxy-canvas.is-hidden {
@@ -202,20 +204,20 @@ img {
   transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Smooth GPU-accelerated background fade when scrolling */
+/* Smooth progressive background fade when scrolling */
 .site-header::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
-  opacity: 0;
+  opacity: var(--scroll-progress, 0);
   pointer-events: none;
   z-index: -1;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.08s linear;
 }
 
 .site-header.scrolled::before {
@@ -232,13 +234,15 @@ img {
 
 /* Brand Logo at Left */
 .brand-wrapper {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
   cursor: pointer;
   text-decoration: none;
-  transition: opacity var(--transition-fast);
+  height: 40px;
+  width: 140px;
 }
 
 .brand-wrapper:hover {
@@ -258,21 +262,33 @@ img {
   transform: scale(1.02);
 }
 
-/* Brand Logo Adaptive Contrast (White on dark top hero, dark when scrolled) */
+/* Progressive Brand Logo Crossfade */
 .brand-logo-white {
-  display: block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: calc(1 - var(--scroll-progress, 0));
+  pointer-events: none;
+  transition: opacity 0.08s linear;
 }
 
 .brand-logo-dark {
-  display: none;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: var(--scroll-progress, 0);
+  pointer-events: none;
+  transition: opacity 0.08s linear;
 }
 
 .site-header.scrolled .brand-logo-white {
-  display: none;
+  opacity: 0;
 }
 
 .site-header.scrolled .brand-logo-dark {
-  display: block;
+  opacity: 1;
 }
 
 /* Main Navigation (4 Items) */
@@ -294,7 +310,7 @@ img {
   position: relative;
 }
 
-/* Dropdown Toggle Button (Crisp White at Top) */
+/* Dropdown Toggle Button (Progressive Smooth Color Transition on Scroll) */
 .dropdown-toggle {
   display: inline-flex;
   align-items: center;
@@ -302,62 +318,62 @@ img {
   padding: 0.55rem 0.95rem;
   font-size: 0.935rem;
   font-weight: 600;
-  color: #FFFFFF !important;
+  color: color-mix(in srgb, var(--text-secondary) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
   white-space: nowrap;
   font-family: inherit;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, calc((1 - var(--scroll-progress, 0)) * 0.25));
 }
 
 .dropdown-toggle:hover,
 .nav-item:hover .dropdown-toggle,
 .nav-item.open .dropdown-toggle {
-  color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--trulin-orange) !important;
+  background: color-mix(in srgb, var(--trulin-orange-subtle) calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.16));
+  border-color: color-mix(in srgb, rgba(255, 153, 0, 0.18) calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.3));
 }
 
 .dropdown-chevron {
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color var(--transition-fast);
-  color: #FFFFFF !important;
-  opacity: 0.95;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  color: color-mix(in srgb, var(--text-muted) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
+  opacity: calc(0.92 + var(--scroll-progress, 0) * 0.08);
 }
 
 .dropdown-toggle:hover .dropdown-chevron,
 .nav-item:hover .dropdown-chevron,
 .nav-item.open .dropdown-chevron {
   transform: rotate(180deg);
-  color: #FFFFFF !important;
+  color: var(--trulin-orange) !important;
   opacity: 1;
 }
 
-/* Scrolled Header State: switch text to dark slate on light frosted header */
+/* Scrolled Header State: final full change state once animation boundary crossed */
 .site-header.scrolled .dropdown-toggle {
-  color: var(--text-secondary) !important;
+  color: var(--text-secondary);
   text-shadow: none;
 }
 
 .site-header.scrolled .dropdown-toggle:hover,
 .site-header.scrolled .nav-item:hover .dropdown-toggle,
 .site-header.scrolled .nav-item.open .dropdown-toggle {
-  color: var(--trulin-orange) !important;
+  color: var(--trulin-orange);
   background: var(--trulin-orange-subtle);
   border-color: rgba(255, 153, 0, 0.18);
 }
 
 .site-header.scrolled .dropdown-chevron {
-  color: var(--text-muted) !important;
+  color: var(--text-muted);
   opacity: 1;
 }
 
 .site-header.scrolled .dropdown-toggle:hover .dropdown-chevron,
 .site-header.scrolled .nav-item:hover .dropdown-chevron,
 .site-header.scrolled .nav-item.open .dropdown-chevron {
-  color: var(--trulin-orange) !important;
+  color: var(--trulin-orange);
 }
 
 /* Dropdown Menus */
@@ -503,40 +519,40 @@ img {
 }
 
 .nav-btn-secondary {
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  background: color-mix(in srgb, transparent calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.16));
+  color: color-mix(in srgb, var(--text-primary) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--card-border) calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.45));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, calc((1 - var(--scroll-progress, 0)) * 0.12));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, calc((1 - var(--scroll-progress, 0)) * 0.2));
 }
 
 .nav-btn-secondary svg {
-  stroke: #FFFFFF !important;
+  stroke: currentColor;
 }
 
 .nav-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: #FFFFFF;
-  color: #FFFFFF !important;
+  background: color-mix(in srgb, transparent calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.28));
+  border-color: color-mix(in srgb, rgba(0, 0, 0, 0.15) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
+  color: color-mix(in srgb, var(--trulin-orange) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
   transform: translateY(-1px);
 }
 
 .site-header.scrolled .nav-btn-secondary {
   background: transparent;
-  color: var(--text-primary) !important;
+  color: var(--text-primary);
   border: 1px solid var(--card-border);
   box-shadow: none;
   text-shadow: none;
 }
 
 .site-header.scrolled .nav-btn-secondary svg {
-  stroke: currentColor !important;
+  stroke: currentColor;
 }
 
 .site-header.scrolled .nav-btn-secondary:hover {
   background: transparent;
   border-color: rgba(0, 0, 0, 0.15);
-  color: var(--trulin-orange) !important;
+  color: var(--trulin-orange);
 }
 
 .nav-btn-primary {
@@ -561,7 +577,7 @@ img {
   width: 38px;
   height: 38px;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid color-mix(in srgb, var(--border-medium) calc(var(--scroll-progress, 0) * 100%), rgba(255, 255, 255, 0.35));
   border-radius: var(--radius-sm);
   cursor: pointer;
   padding: 0;
@@ -572,9 +588,9 @@ img {
   display: block;
   width: 20px;
   height: 2px;
-  background: #FFFFFF;
+  background: color-mix(in srgb, var(--text-primary) calc(var(--scroll-progress, 0) * 100%), #FFFFFF);
   border-radius: 2px;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .site-header.scrolled .mobile-toggle-btn {
