@@ -41,27 +41,8 @@ function strengthAt(distance, radius, falloff) {
 }
 
 export function initVariableProximity(options = {}) {
-  const {
-    selector = '.hero-title',
-    containerSelector = null,
-    label = null,
-    fromFontVariationSettings = "'wght' 400, 'opsz' 9",
-    toFontVariationSettings = "'wght' 1000, 'opsz' 40",
-    radius = 100,
-    falloff = 'linear',
-    smoothing = 0.2,
-    scale = 1,
-    lift = 0,
-    giggle = true,
-    giggleIntensity = 1.0
-  } = options;
-
-  const targetEl = document.querySelector(selector);
-  if (!targetEl) return null;
-
-  const containerEl = containerSelector
-    ? document.querySelector(containerSelector)
-    : targetEl;
+  return null;
+}
 
   // Reduced motion preference
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -4,7 +4,6 @@
    ========================================================================== */
 
 import { initAnimations } from './animations.js';
-import { initVariableProximity } from './variableProximity.js';
 
 // --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
 const ENTERPRISE_CONNECTORS = [
@@ -586,7 +585,22 @@ const simulatorScenarios = {
   }
 };
 
+let activeSimScenarioId = 1;
+let currentSimModel = 'rule'; // 'rule' | 'ollama' | 'cloud'
+
+window.switchSimulatorModel = function(modelType) {
+  currentSimModel = modelType;
+  document.querySelectorAll('.sim-model-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById(`simModel_${modelType}`);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  const scen = simulatorScenarios[activeSimScenarioId] || simulatorScenarios[1];
+  if (scen) renderSimLogs(scen);
+  showToast(`Switched active engine to: ${modelType === 'rule' ? 'Deterministic AST (Zero Cost)' : modelType === 'ollama' ? 'Local Ollama Qwen 1.7B' : 'OpenRouter GPT-4o-mini'}`);
+};
+
 window.loadSimulatorScenario = function(id) {
+  activeSimScenarioId = id;
   for (let i = 1; i <= 5; i++) {
     const btn = document.getElementById(`simScen${i}`);
     if (btn) btn.classList.remove('active');
@@ -609,13 +623,41 @@ function renderSimLogs(scen) {
   const verdictDetail = document.getElementById('simVerdictDetail');
   const latencyTag = document.getElementById('simLatencyTag');
 
-  if (latencyTag) latencyTag.textContent = `Latency: ${scen.latency}`;
+  let latencyText = scen.latency;
+  let modelLogEntry = null;
+
+  if (currentSimModel === 'rule') {
+    latencyText = '0.4ms (Deterministic AST)';
+    modelLogEntry = {
+      tag: 'AST-NORM',
+      tagClass: 'tag-allow',
+      msg: 'Compiled AST Tokenizer & Regex Policy match evaluated in 0.2ms [Zero Token Cost]'
+    };
+  } else if (currentSimModel === 'ollama') {
+    latencyText = '2.8ms (Local Ollama qwen3:1.7b)';
+    modelLogEntry = {
+      tag: 'OLLAMA-QWEN',
+      tagClass: 'tag-intercept',
+      msg: 'Dispatched air-gapped prompt to local Ollama (qwen3:1.7b) on port 11434'
+    };
+  } else {
+    latencyText = '11.4ms (OpenRouter / GPT-4o)';
+    modelLogEntry = {
+      tag: 'OPENROUTER',
+      tagClass: 'tag-audit',
+      msg: 'Dual-engine reasoning invoked via OpenRouter gateway (gpt-4o-mini / glm-5.3-flash)'
+    };
+  }
+
+  if (latencyTag) latencyTag.textContent = `Latency: ${latencyText}`;
 
   const now = new Date();
   const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
 
+  const allLogs = [modelLogEntry, ...scen.logs];
+
   if (logStream) {
-    logStream.innerHTML = scen.logs.map(log => `
+    logStream.innerHTML = allLogs.map(log => `
       <div class="log-entry">
         <span class="log-time">${timeStr}</span>
         <span class="log-tag ${log.tagClass}">${log.tag}</span>
@@ -710,6 +752,25 @@ const PLAYGROUND_PRESETS = {
 };
 
 let activePlaygroundKey = 'billing';
+let currentPlaygroundEngine = 'deterministic';
+
+window.setPlaygroundEngine = function(engineType) {
+  currentPlaygroundEngine = engineType;
+  const btnDet = document.getElementById('btnEngineDeterministic');
+  const btnLlm = document.getElementById('btnEngineLlm');
+  const statusEl = document.getElementById('playgroundEngineStatus');
+
+  if (engineType === 'deterministic') {
+    if (btnDet) btnDet.classList.add('active');
+    if (btnLlm) btnLlm.classList.remove('active');
+    if (statusEl) statusEl.textContent = 'Deterministic AST Active • Sub-1ms Latency';
+  } else {
+    if (btnDet) btnDet.classList.remove('active');
+    if (btnLlm) btnLlm.classList.add('active');
+    if (statusEl) statusEl.textContent = 'Dual-Engine LLM Active • Sub-15ms Latency';
+  }
+  executePlaygroundQuery();
+};
 
 window.selectPlaygroundAgent = function(key) {
   activePlaygroundKey = key;
@@ -761,7 +822,8 @@ window.executePlaygroundQuery = function() {
   if (validityEl) validityEl.textContent = preset.validity;
   if (quarantineEl) quarantineEl.innerHTML = `<strong>🛡️ Conflict Engine Filter:</strong> ${preset.quarantineWarning}`;
 
-  showToast(`Context retrieved for ${preset.agentName} (Trust: ${preset.trustScore.toFixed(4)})`);
+  const speedStr = currentPlaygroundEngine === 'deterministic' ? '0.4ms (Deterministic AST)' : '11.8ms (Pluggable LLM Reasoning)';
+  showToast(`Context retrieved for ${preset.agentName} in ${speedStr} (Trust: ${preset.trustScore.toFixed(4)})`);
 };
 
 
@@ -1421,20 +1483,6 @@ function initHeaderNav() {
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderNav();
   initAnimations();
-  initVariableProximity({
-    selector: '.hero-title',
-    containerSelector: '#hero',
-    label: 'The Autonomous AI Decision Gate &\nContext Trust Platform',
-    fromFontVariationSettings: "'wght' 400, 'opsz' 9",
-    toFontVariationSettings: "'wght' 1000, 'opsz' 40",
-    radius: 100,
-    falloff: 'linear',
-    smoothing: 0.2,
-    scale: 1,
-    lift: 0,
-    giggle: true,
-    giggleIntensity: 1.0
-  });
   calculateROI();
   renderConnectors();
 

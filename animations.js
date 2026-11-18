@@ -166,12 +166,11 @@ export function initHeroSequence() {
   const cfg = ANIMATION_CONFIG.hero;
 
   const badgeEl = document.querySelector('.hero-badge') || document.querySelector('.hero-content > div:first-child');
-  const titleEl = document.querySelector('.hero-title');
   const subtitleEl = document.querySelector('.hero-subtitle');
   const ctaButtons = document.querySelectorAll('.hero-cta-group > a');
   const panelEl = document.getElementById('heroWidget');
 
-  const allHeroTargets = [badgeEl, titleEl, subtitleEl, ...ctaButtons, panelEl].filter(Boolean);
+  const allHeroTargets = [badgeEl, subtitleEl, ...ctaButtons, panelEl].filter(Boolean);
   if (allHeroTargets.length === 0) return null;
 
   const getDist = (d) => isMobile ? Math.min(d, 20) : d;
@@ -179,7 +178,6 @@ export function initHeroSequence() {
 
   // Set initial hidden state via JS
   if (badgeEl) gsap.set(badgeEl, { y: getDist(cfg.badge.distance), opacity: 0, filter: `blur(${getBlur(cfg.badge.blur)}px)` });
-  if (titleEl) gsap.set(titleEl, { y: getDist(cfg.title.distance), opacity: 0, filter: `blur(${getBlur(cfg.title.blur)}px)` });
   if (subtitleEl) gsap.set(subtitleEl, { y: getDist(cfg.subtitle.distance), opacity: 0, filter: `blur(${getBlur(cfg.subtitle.blur)}px)` });
   if (ctaButtons.length) gsap.set(ctaButtons, { y: getDist(cfg.buttons.distance), opacity: 0, filter: `blur(${getBlur(cfg.buttons.blur)}px)` });
   if (panelEl) gsap.set(panelEl, { y: getDist(cfg.panel.distance), opacity: 0, filter: `blur(${getBlur(cfg.panel.blur)}px)` });
@@ -203,16 +201,6 @@ export function initHeroSequence() {
     }, 0);
   }
 
-  if (titleEl) {
-    heroTl.to(titleEl, {
-      y: 0,
-      opacity: 1,
-      filter: 'blur(0px)',
-      duration: cfg.title.duration,
-      ease: 'power3.out'
-    }, step);
-  }
-
   if (subtitleEl) {
     heroTl.to(subtitleEl, {
       y: 0,
@@ -220,7 +208,7 @@ export function initHeroSequence() {
       filter: 'blur(0px)',
       duration: cfg.subtitle.duration,
       ease: 'power3.out'
-    }, step * 2);
+    }, step);
   }
 
   if (ctaButtons.length) {

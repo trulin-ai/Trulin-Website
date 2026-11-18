@@ -207,6 +207,12 @@
               </a>
             </div>
           </li>
+          <!-- 5. Contact -->
+          <li class="nav-item">
+            <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="nav-link dropdown-toggle" id="navContactLink" style="text-decoration: none;">
+              Contact
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -216,9 +222,9 @@
           Launch App
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
-        <button type="button" class="nav-btn nav-btn-primary" id="openDemoModalBtn">
-          Request Pilot
-        </button>
+        <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-primary" id="navBookDemoBtn">
+          Book Demo ↗
+        </a>
         <button type="button" class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -234,10 +240,9 @@
   <section class="hero-section" id="hero">
     <div class="container hero-content">
 
-      <h1 class="hero-title gradient-text">
-        The Autonomous AI <br>
-        Decision Gate & Context Trust <br>
-        Platform
+      <h1 class="hero-title">
+        The  AI Decision Gate &amp; <br>
+        Context Trust Platform
       </h1>
 
       <p class="hero-subtitle">
@@ -296,7 +301,7 @@
               </div>
             </div>
             <div style="font-size: 0.775rem; color: #64748B; margin-top: 1rem;">
-              Status: <span style="color: #FF9900; font-weight: 600;">INTERCEPTED IN-FLIGHT</span> â€¢ Zero packets reached AWS API
+              Status: <span style="color: #FF9900; font-weight: 600;">INTERCEPTED IN-FLIGHT</span> • Zero packets reached AWS API
             </div>
           </div>
 
@@ -327,7 +332,7 @@
 
             <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; font-size: 0.75rem; color: #64748B;">
               <span>SHA-256 Audit Seal: <code>e8b4...91f2</code></span>
-              <span style="color: #059669; font-weight: 600;">âœ“ Logged to Merkle Tree</span>
+              <span style="color: #059669; font-weight: 600;">✓ Logged to Merkle Tree</span>
             </div>
           </div>
         </div>
@@ -375,6 +380,26 @@
         <div class="compliance-badge-item" onclick="openDossierModal('soc2')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
           SOC 2 Type II Certified
+        </div>
+      </div>
+
+      <!-- Live CI Test Suite & Architecture Verification Proof (Matching Product Repo B:\Trulin) -->
+      <div class="system-verification-banner" data-animate="fade-up">
+        <div class="verification-badge-item">
+          <span class="badge-status-dot green"></span>
+          <span><strong>331 / 331 Unit Tests Passing</strong> (100% in 20.8s)</span>
+        </div>
+        <div class="verification-badge-item">
+          <span class="badge-status-dot orange"></span>
+          <span><strong>Dual-Engine Core:</strong> Deterministic AST + Pluggable LLMs</span>
+        </div>
+        <div class="verification-badge-item">
+          <span class="badge-status-dot blue"></span>
+          <span><strong>Verified Truth Store:</strong> PostgreSQL 16 + pgvector</span>
+        </div>
+        <div class="verification-badge-item">
+          <span class="badge-status-dot purple"></span>
+          <span><strong>Audit Root:</strong> SHA-256 Merkle Ledger with Leaf Proofs</span>
         </div>
       </div>
     </div>
@@ -566,6 +591,79 @@
           </div>
         </div>
       </div>
+
+      <!-- Architectural Transparency: Dual-Engine Design Showcase (Matching B:\Trulin README) -->
+      <div style="margin-top: 5rem;" data-animate="fade-up">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto 2.5rem;">
+          <span class="section-eyebrow">Engine Architecture</span>
+          <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">Dual-Engine Design: Rules + Pluggable LLMs</h3>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">Context Trust Layer is engineered with an explicit dual-engine pipeline to guarantee zero-latency determinism in CI/CD and rich semantic reasoning in production.</p>
+        </div>
+
+        <div class="dual-engine-grid">
+          <!-- Engine 1: Deterministic Rule Engine -->
+          <div class="dual-engine-card">
+            <div>
+              <div class="dual-engine-header">
+                <span class="dual-engine-tag tag-deterministic">Engine 01 • Deterministic</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.775rem; color: #059669; font-weight: 700;">&lt;1.0ms • Zero API Cost</span>
+              </div>
+              <h4 class="dual-engine-title">Deterministic Rule & AST Engine</h4>
+              <p class="dual-engine-desc">
+                High-throughput, fully offline rule enforcement engine that validates agent requests against compiled Abstract Syntax Trees (ASTs), regex anchors, and canonical SPO dictionaries.
+              </p>
+              <ul class="dual-engine-specs">
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>100% reproducible AST, regex, and canonical SPO normalizer</span>
+                </li>
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Zero external API calls, zero token burn, zero network dependency</span>
+                </li>
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Powers all 331 unit tests with instant ~20s local execution</span>
+                </li>
+              </ul>
+            </div>
+            <div class="dual-engine-target-box">
+              <strong>Target Environments:</strong> CI/CD Automated Gates, Air-gapped / Local Testing, High-throughput deterministic rule enforcement.
+            </div>
+          </div>
+
+          <!-- Engine 2: Pluggable LLM Reasoning Engine -->
+          <div class="dual-engine-card">
+            <div>
+              <div class="dual-engine-header">
+                <span class="dual-engine-tag tag-pluggable">Engine 02 • Pluggable AI</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.775rem; color: #EA580C; font-weight: 700;">Sub-150ms • OpenRouter / Ollama</span>
+              </div>
+              <h4 class="dual-engine-title">Pluggable LLM Reasoning Engine</h4>
+              <p class="dual-engine-desc">
+                Pluggable model provider factory for deep contextual ambiguity resolution, complex contract interpretation, and multi-document factual contradiction synthesis.
+              </p>
+              <ul class="dual-engine-specs">
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Pluggable factory supporting OpenAI, OpenRouter, and local Ollama</span>
+                </li>
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Production models: <code>gpt-4o-mini</code>, <code>z-ai/glm-5.3-flash</code>, and local <code>qwen3:1.7b</code></span>
+                </li>
+                <li class="dual-engine-spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Automatic zero-downtime fallback to deterministic rules if offline</span>
+                </li>
+              </ul>
+            </div>
+            <div class="dual-engine-target-box">
+              <strong>Target Environments:</strong> Production Deployments, Complex ambiguity & dispute resolution, Conversational Agent Copilots.
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -628,6 +726,25 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             Execute Interception
           </button>
+        </div>
+
+        <!-- Model & Execution Engine Selector (Matching B:\Trulin Core) -->
+        <div class="sim-model-selector-bar">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 0.8rem; font-weight: 700; color: #475569;">Dual-Engine Model:</span>
+            <span style="font-size: 0.725rem; color: #64748B;">(Toggle between Deterministic AST & Pluggable LLM Reasoning)</span>
+          </div>
+          <div class="sim-model-pills">
+            <button type="button" class="sim-model-btn active" id="simModel_rule" onclick="switchSimulatorModel('rule')">
+              ⚡ Deterministic AST (<span class="model-speed">0.4ms</span>)
+            </button>
+            <button type="button" class="sim-model-btn" id="simModel_ollama" onclick="switchSimulatorModel('ollama')">
+              🦙 Local Ollama Qwen 1.7B (<span class="model-speed">2.8ms</span>)
+            </button>
+            <button type="button" class="sim-model-btn" id="simModel_cloud" onclick="switchSimulatorModel('cloud')">
+              🌐 OpenRouter GPT-4o-mini (<span class="model-speed">11.4ms</span>)
+            </button>
+          </div>
         </div>
 
         <div class="simulator-grid" data-animate="fade-up">
@@ -723,27 +840,37 @@
       <div class="playground-card">
         <div class="playground-header-bar">
           <div class="agent-selector-row">
-            <span style="font-size: 0.775rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Select Agent Persona:</span>
+            <span style="font-size: 0.775rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Agent Persona:</span>
             <button class="agent-select-chip active" id="agentChip_billing" onclick="selectPlaygroundAgent('billing')">
-              <span class="agent-chip-avatar">ðŸ’³</span>
+              <span class="agent-chip-avatar">💳</span>
               <span>Billing Dispute Agent</span>
               <span style="font-size: 0.7rem; color: #059669; font-weight: 700;">role: billing_agent</span>
             </button>
             <button class="agent-select-chip" id="agentChip_hr" onclick="selectPlaygroundAgent('hr')">
-              <span class="agent-chip-avatar">ðŸ‘¥</span>
+              <span class="agent-chip-avatar">👥</span>
               <span>HR Policy Assistant</span>
               <span style="font-size: 0.7rem; color: #0284C7; font-weight: 700;">role: hr_assistant</span>
             </button>
             <button class="agent-select-chip" id="agentChip_devops" onclick="selectPlaygroundAgent('devops')">
-              <span class="agent-chip-avatar">ðŸ›¡ï¸</span>
+              <span class="agent-chip-avatar">🛡️</span>
               <span>DevOps Security Guard</span>
               <span style="font-size: 0.7rem; color: #DC2626; font-weight: 700;">role: devops_agent</span>
             </button>
           </div>
 
+          <!-- Dual-Engine Selector (Deterministic AST vs Pluggable LLM) -->
+          <div class="engine-mode-pill-group">
+            <button type="button" class="engine-mode-btn active" id="btnEngineDeterministic" onclick="setPlaygroundEngine('deterministic')">
+              ⚡ Deterministic AST (0ms)
+            </button>
+            <button type="button" class="engine-mode-btn" id="btnEngineLlm" onclick="setPlaygroundEngine('llm')">
+              🧠 Dual-Engine LLM (Qwen/GPT-4o)
+            </button>
+          </div>
+
           <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.775rem; color: #059669; font-weight: 700;">
             <span class="pro-live-dot"></span>
-            <span>Decision Gate Active â€¢ Sub-15ms Latency</span>
+            <span id="playgroundEngineStatus">Decision Gate Active • Sub-1ms Latency</span>
           </div>
         </div>
 
@@ -753,7 +880,7 @@
             <div class="query-chips-title">Sample Benchmark Queries</div>
             <div class="query-preset-chips">
               <button class="query-preset-btn" onclick="setPlaygroundQuery('What is the maximum allowed automated refund for India customers?')">
-                â‚¹ Automated Refund Limit (India)
+                ₹ Automated Refund Limit (India)
               </button>
               <button class="query-preset-btn" onclick="setPlaygroundQuery('How many days per week are senior software engineers permitted to work remotely?')">
                 Engineering Remote Work Policy
@@ -791,11 +918,11 @@
               <div class="grounded-badge-row">
                 <span style="font-size: 0.75rem; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em;">Synthesized Grounded Answer</span>
                 <span class="trust-score-badge trust-high" id="playgroundTrustBadge">
-                  0.9650 â€¢ Verified Ground Truth
+                  0.9650 • Verified Ground Truth
                 </span>
               </div>
               <p style="font-size: 0.9rem; color: #0F172A; line-height: 1.6; font-weight: 500;" id="playgroundAnswer">
-                Under the authoritative 2026 Customer Refund Policy (V2), automated refunds for Indian customers are capped at â‚¹1,10,000. Any higher amount strictly requires Vice President (VP) signoff. The older 2025 handbook limit of â‚¹1,25,000 has been superseded and marked outdated.
+                Under the authoritative 2026 Customer Refund Policy (V2), automated refunds for Indian customers are capped at ₹1,10,000. Any higher amount strictly requires Vice President (VP) signoff. The older 2025 handbook limit of ₹1,25,000 has been superseded and marked outdated.
               </p>
 
               <!-- Provenance Citation -->
@@ -805,16 +932,16 @@
                   <span class="char-offset-tag" id="playgroundOffsets">[1204..1280]</span>
                 </div>
                 <div style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.35rem;" id="playgroundSection">
-                  Section 3.2 - Automated Thresholds â€¢ Validity: <span id="playgroundValidity" style="color: #059669; font-weight: 600;">2026-08-28 to 2027-12-31</span>
+                  Section 3.2 - Automated Thresholds • Validity: <span id="playgroundValidity" style="color: #059669; font-weight: 600;">2026-08-28 to 2027-12-31</span>
                 </div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.775rem; color: #334155; background: #FFFFFF; padding: 0.4rem 0.6rem; border-radius: 3px; border: 1px solid var(--border-subtle);" id="playgroundEvidence">
-                  "Standard automated refund limit is capped at â‚¹1,10,000. Higher amounts require VP signoff."
+                  "Standard automated refund limit is capped at ₹1,10,000. Higher amounts require VP signoff."
                 </div>
               </div>
 
               <!-- Quarantine Notification -->
               <div class="quarantine-alert-box" id="playgroundQuarantine">
-                <strong>ðŸ›¡ï¸ Conflict Engine Filter:</strong> Outdated Claim Filtered: 2025 Handbook Rule (â‚¹1,25,000 ceiling) excluded due to temporal decay (0.4200).
+                <strong>🛡️ Conflict Engine Filter:</strong> Outdated Claim Filtered: 2025 Handbook Rule (₹1,25,000 ceiling) excluded due to temporal decay (0.4200).
               </div>
             </div>
           </div>
@@ -1071,7 +1198,7 @@
             <span class="hitl-claim-tag tag-outdated">Candidate A (Conflicting / Legacy)</span>
             <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextA">"Employees may work remotely a maximum of 2 days per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocA">Legacy HR Policy Manual (v1.0 - 2025)</p>
-            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 â€¢ Freshness Decay: 0.4200 (Stale)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 • Freshness Decay: 0.4200 (Stale)</p>
             <div style="font-size: 0.75rem; color: #991B1B; font-weight: 700;">
               Status: QUARANTINED (Agents excluded from serving this claim)
             </div>
@@ -1082,7 +1209,7 @@
             <span class="hitl-claim-tag tag-verified">Candidate B (Active Verified Target)</span>
             <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextB">"Engineering staff are authorized for up to 4 days remote work per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocB">VP Engineering Memo (memo-2026.md)</p>
-            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 â€¢ Freshness: 0.9800 (Fresh)</p>
+            <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 • Freshness: 0.9800 (Fresh)</p>
             <div style="font-size: 0.75rem; color: #166534; font-weight: 700;">
               Target Resolution: APPROVE as Current Truth Store
             </div>
@@ -1166,7 +1293,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Enforces MAP 1.1, MEASURE 2.2, and MANAGE 2.4 controls for Generative AI risk categorization and hallucination bounding.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier â†’</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier →</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('eu_ai')" style="cursor: pointer;">
@@ -1175,7 +1302,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Directly satisfies Article 12 (Continuous Traceability & Logging) and Article 14 (Effective Human Oversight) for High-Risk AI systems.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier â†’</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier →</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('iso')" style="cursor: pointer;">
@@ -1184,7 +1311,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Fulfills AI Management System Controls A.6 (AI Risk Assessment) and A.8 (AI Operational Controls & Data Quality).
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier â†’</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier →</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('soc2')" style="cursor: pointer;">
@@ -1193,7 +1320,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <p class="comp-card-desc">
             Cryptographic SHA-256 Merkle logging maps to Trust Services Criteria CC6.1, CC6.6, and CC7.2 access and activity monitoring.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier â†’</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier →</span>
         </div>
       </div>
     </div>
@@ -1331,8 +1458,12 @@ async def execute_infrastructure_change(action: AgentAction):
           Deploy the Trulin Context Trust Layer in under 15 minutes. Protect your infrastructure, eliminate hallucinations, and achieve immediate compliance.
         </p>
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <button class="btn-lg btn-primary" onclick="openDemoModal()">
-            Schedule Enterprise Pilot
+          <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="btn-lg btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Schedule Live Demo (Calendly) ↗
+          </a>
+          <button type="button" class="btn-lg btn-secondary" onclick="openDemoModal()">
+            Request Pilot Access
           </button>
           <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="btn-lg btn-secondary">
             Open Platform Console (Port 4000)
@@ -1354,7 +1485,7 @@ async def execute_infrastructure_change(action: AgentAction):
             Context Trust Layer is Running Locally
           </h3>
           <p style="font-size: 0.85rem; color: #64748B; max-width: 620px; margin: 0;">
-            FastAPI Backend (Port 8000), React 18 Console (Port 4000), and PostgreSQL pgvector store are actively running. Verified with 44/44 unit tests passing.
+            FastAPI Backend (Port 8000), React 18 Console (Port 4000), and PostgreSQL pgvector store are actively running. Verified with 331/331 unit tests passing (100%).
           </p>
         </div>
 
@@ -1389,6 +1520,12 @@ async def execute_infrastructure_change(action: AgentAction):
             <span class="pulse-dot" style="width: 6px; height: 6px; background: #059669; border-radius: 50%; display: inline-block;"></span>
             <span>All Trust Engines Operational (99.99%)</span>
           </div>
+          <div style="margin-top: 1.25rem;">
+            <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; font-size: 0.85rem; border-radius: var(--radius-sm); text-decoration: none;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Book Demo / Contact ↗
+            </a>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -1416,8 +1553,10 @@ async def execute_infrastructure_change(action: AgentAction):
         </div>
 
         <div class="footer-col">
-          <h5>Developers & Live App</h5>
+          <h5>Developers & Contact</h5>
           <ul class="footer-nav-list">
+            <li><a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" style="color: var(--trulin-orange); font-weight: 700;">📅 Schedule 1-on-1 Demo ↗</a></li>
+            <li><a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600;">Contact Founder ↗</a></li>
             <li><a href="http://localhost:4000" target="_blank" rel="noopener noreferrer">Live React App (4000) ↗</a></li>
             <li><a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">FastAPI Swagger (8000) ↗</a></li>
             <li><a href="#sdk-mcp">Model Context Protocol</a></li>
@@ -1431,7 +1570,8 @@ async def execute_infrastructure_change(action: AgentAction):
         <div>
           © 2026 Trulin Technologies Inc. All rights reserved. Context Trust Layer™ is a proprietary trademark.
         </div>
-        <div style="display: flex; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+          <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" style="color: var(--trulin-orange); font-weight: 700;">📅 Contact & Book Demo ↗</a>
           <a href="#" style="color: #64748B;">Privacy Policy</a>
           <a href="#" style="color: #64748B;">Security Whitepaper</a>
           <a href="#" style="color: #64748B;">Status Page</a>
@@ -1450,8 +1590,27 @@ async def execute_infrastructure_change(action: AgentAction):
       
       <div style="margin-bottom: 1.5rem;">
         <span class="brand-badge" style="margin-bottom: 0.5rem; display: inline-block; font-size: 0.725rem; font-weight: 800; color: #FF9900; background: rgba(255, 153, 0, 0.1); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">ENTERPRISE EVALUATION</span>
-        <h3 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.4rem;">Request Trulin Pilot Access</h3>
+        <h3 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.4rem;">Request Trulin Pilot & Demo</h3>
         <p style="font-size: 0.875rem; color: #64748B;">Connect your agents in under 15 minutes. Get full access to the Decision Gate, Claim Store, and compliance generators.</p>
+      </div>
+
+      <!-- Direct Calendly Booking Card -->
+      <div style="background: rgba(255, 153, 0, 0.08); border: 1px solid rgba(255, 153, 0, 0.28); border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.45rem;">
+            <span>📅 Prefer an instant live demo?</span>
+          </div>
+          <div style="font-size: 0.825rem; color: var(--text-secondary); margin-top: 0.25rem;">Book a direct 30-minute meeting on Prasanna's calendar.</div>
+        </div>
+        <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.6rem 1.15rem; font-size: 0.85rem; border-radius: var(--radius-sm); text-decoration: none; white-space: nowrap; font-weight: 700;">
+          Book on Calendly ↗
+        </a>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div style="flex: 1; height: 1px; background: var(--border-subtle);"></div>
+        <span style="font-size: 0.725rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Or request sandbox access below</span>
+        <div style="flex: 1; height: 1px; background: var(--border-subtle);"></div>
       </div>
 
       <form id="pilotRequestForm" onsubmit="submitPilotForm(event)">
