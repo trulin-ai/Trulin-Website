@@ -6,20 +6,20 @@
   <title>Trulin | Enterprise AI Decision Gate & Context Trust Platform</title>
   
   <!-- SEO & Social Meta -->
-  <meta name="description" content="Trulin intercepts autonomous AI agent actions in real time, eliminates hallucinations with sentence-level claim provenance, connects 50+ enterprise systems, and generates 1-click auditor-ready compliance dossiers.">
-  <meta name="keywords" content="AI Governance, AI Decision Gate, Context Trust Layer, NIST AI RMF, EU AI Act, Model Context Protocol, MCP, LLM Hallucination Prevention, Provenance">
-  <meta property="og:title" content="Trulin | Enterprise AI Decision Gate & Context Trust Platform">
-  <meta property="og:description" content="The Enterprise AI Governance, Real-Time Decision Gate & Context Provenance Platform.">
+  <meta name="description" content="Context Trust Layer (Trulin) checks AI agent actions before they run, grounds answers in verified company documents with byte-level evidence, and generates audit dossiers for NIST AI 600-1, EU AI Act, and ISO 42001.">
+  <meta name="keywords" content="AI Governance, AI Decision Gate, Context Trust Layer, NIST AI 600-1, EU AI Act, ISO 42001, Model Context Protocol, MCP, Provenance">
+  <meta property="og:title" content="Trulin | Context Trust Layer — AI Decision Gate & Provenance">
+  <meta property="og:description" content="Zero-trust AI governance middleware that intercepts agent tool calls in under 150ms, verifies claims against company documents, and logs decisions to a SHA-256 Merkle ledger.">
   <meta property="og:image" content="/assets/Trulin-Main.png">
   <meta property="og:type" content="website">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/assets/Logo.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Roboto Flex Variable Font -->
+  <!-- Google Fonts: Instrument Serif, JetBrains Mono & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/styles.css">
@@ -33,10 +33,9 @@
        ========================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
-      <!-- Brand Logo on Left -->
+      <!-- Brand Logo on Left (Logo Only) -->
       <a href="#" class="brand-wrapper" id="brandLink" aria-label="Trulin Home">
-        <img src="/assets/Trulin-whiteNoBg.png" alt="Trulin" class="brand-logo-img brand-logo-white" onerror="this.onerror=null; this.src='/Trulin-whiteNoBg.png';">
-        <img src="/assets/Trulin-Main-NoBg.png" alt="Trulin" class="brand-logo-img brand-logo-dark" onerror="this.onerror=null; this.src='/Trulin-Main-NoBg.png';">
+        <img src="/assets/Trulin-Main-NoBg.png" alt="Trulin" class="brand-logo-img" onerror="this.onerror=null; this.src='/Trulin-Main-NoBg.png';">
       </a>
 
       <!-- 4 Main Nav Items with Dropdowns -->
@@ -118,8 +117,8 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                 </div>
                 <div class="dropdown-item-content">
-                  <span class="dropdown-item-title">Connectors (50+)</span>
-                  <span class="dropdown-item-desc">Pre-built enterprise tools, CRMs & databases</span>
+                  <span class="dropdown-item-title">Sources &amp; Readiness</span>
+                  <span class="dropdown-item-desc">Document parsers, PostgreSQL + pgvector &amp; Beta sync drivers</span>
                 </div>
               </a>
               <a href="#roi-calculator" class="dropdown-item">
@@ -147,7 +146,7 @@
                 </div>
                 <div class="dropdown-item-content">
                   <span class="dropdown-item-title">Frameworks & Standards</span>
-                  <span class="dropdown-item-desc">NIST AI RMF, EU AI Act, SOC2 Type II & HIPAA</span>
+                  <span class="dropdown-item-desc">NIST AI 600-1, EU AI Act &amp; ISO/IEC 42001</span>
                 </div>
               </a>
               <a href="javascript:void(0)" onclick="openDossierModal('nist')" class="dropdown-item">
@@ -235,35 +234,87 @@
   </header>
 
   <!-- ==========================================================================
-       HERO SECTION
+       HERO SECTION (BENCHMARK RESEARCH CANVAS)
        ========================================================================== -->
   <section class="hero-section" id="hero">
-    <div class="container hero-content">
+    <div class="container hero-top-container">
+      <!-- Framed Benchmark Canvas matching Openbenchmarks aesthetic -->
+      <div class="hero-benchmark-frame">
+        <!-- Floating API Endpoint tags around canvas perimeter -->
+        <div class="hero-floating-endpoints" aria-hidden="true">
+          <!-- Left side tags -->
+          <div class="endpoint-tag ep-top-left">
+            <span class="ep-dot ep-dot-orange"></span>
+            <span class="ep-text">/v1/decisions/evaluate</span>
+          </div>
+          <div class="endpoint-tag ep-mid-left">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/claims/extract</span>
+          </div>
+          <div class="endpoint-tag ep-lower-left">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/context/query</span>
+          </div>
+          <div class="endpoint-tag ep-bot-left">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/merkle/status</span>
+          </div>
 
-      <h1 class="hero-title">
-        The  AI Decision Gate &amp; <br>
-        Context Trust Platform
-      </h1>
+          <!-- Right side tags -->
+          <div class="endpoint-tag ep-top-right">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/documents/ingest</span>
+          </div>
+          <div class="endpoint-tag ep-mid-right">
+            <span class="ep-dot ep-dot-orange"></span>
+            <span class="ep-text">/v1/audit/dossier</span>
+          </div>
+          <div class="endpoint-tag ep-lower-right">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/compliance/nist-600-1</span>
+          </div>
+          <div class="endpoint-tag ep-bot-right">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/conflicts/resolve</span>
+          </div>
+        </div>
 
-      <p class="hero-subtitle">
-        Intercept autonomous agent tool calls before execution, eliminate catastrophic hallucinations with atomic Subject-Predicate-Object claim provenance, and guarantee cryptographically certified compliance dossiers across 50+ enterprise integrations.
-      </p>
+        <div class="hero-benchmark-content">
+          <!-- Large Classic Editorial Serif Headline in Instrument Serif -->
+          <h1 class="hero-benchmark-title">
+            The Pre-Execution Trust Layer for AI Agents
+          </h1>
 
-      <div class="hero-cta-group">
-        <a href="#simulator" class="btn-lg btn-primary" id="heroTrySimBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          Test Live Decision Gate
-        </a>
-        <a href="#playground" class="btn-lg btn-secondary" id="heroPlaygroundBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6Z"></path></svg>
-          Interactive Agent Playground
-        </a>
-        <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="btn-lg btn-secondary" id="heroOpenAppBtn" style="border-color: #FDBA74; background: #FFF7ED; color: #EA580C;">
-          Launch Console (Port 4000) ↗
-        </a>
+          <!-- Clean Minimal Subtitle -->
+          <p class="hero-benchmark-subtitle">
+            Trulin checks agent actions before they run, grounds answers in your documents with exact character-span quotes, and records every decision to a SHA-256 Merkle ledger.
+          </p>
+
+          <!-- Live Status Indicator matching "● Last run on 18 Nov 2026" -->
+          <div class="hero-status-pill">
+            <span class="status-live-dot"></span>
+            <span class="status-live-text">Sub-150ms Decision Gate &bull; 331/331 Unit Tests Passing &bull; SHA-256 Merkle Ledger</span>
+          </div>
+
+          <!-- Minimalist CTA Action Buttons -->
+          <div class="hero-benchmark-actions">
+            <a href="#simulator" class="benchmark-btn benchmark-btn-primary" id="heroTrySimBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Test Live Decision Gate
+            </a>
+            <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="benchmark-btn benchmark-btn-calendly" id="heroCalendlyBtn">
+              Schedule Demo (Calendly) ↗
+            </a>
+            <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" class="benchmark-btn benchmark-btn-secondary" id="heroOpenAppBtn">
+              Launch Console (Port 4000) ↗
+            </a>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <!-- Live Interactive Hero Widget -->
+    <!-- Live Interactive Hero Widget -->
+    <div class="container hero-widget-wrapper">
       <div class="hero-widget-container" id="heroWidget">
         <div class="widget-header">
           <div class="widget-window-dots">
@@ -325,7 +376,7 @@
                 </div>
                 <div class="metric-cell">
                   <div class="metric-label">Decision Latency</div>
-                  <div class="metric-value emerald" id="heroLatencyValue" style="font-size: 1.15rem; font-weight: 800; color: #059669;">11.4 ms</div>
+                  <div class="metric-value emerald" id="heroLatencyValue" style="font-size: 1.15rem; font-weight: 800; color: #059669;">&lt; 150 ms</div>
                 </div>
               </div>
             </div>
@@ -347,20 +398,20 @@
     <div class="container">
       <div class="metrics-grid" data-animate-stagger="0.08">
         <div class="metric-col">
-          <div class="stat-number">&lt;<span class="highlight">15</span>ms</div>
-          <div class="stat-desc">Decision Gate Interception Latency</div>
+          <div class="stat-number">&lt;<span class="highlight">150</span>ms</div>
+          <div class="stat-desc">In-Line Decision Gate Interception</div>
         </div>
         <div class="metric-col">
-          <div class="stat-number"><span class="highlight">100</span>%</div>
-          <div class="stat-desc">Character-Level Claim Provenance</div>
+          <div class="stat-number"><span class="highlight">331</span>/331</div>
+          <div class="stat-desc">Unit Tests Passing (100% in ~20.8s)</div>
         </div>
         <div class="metric-col">
           <div class="stat-number">$<span class="highlight">45,000</span></div>
-          <div class="stat-desc">Avg. Prevented Loss Per Exploit</div>
+          <div class="stat-desc">Ponemon Avg. Security Exploit Cost</div>
         </div>
         <div class="metric-col">
-          <div class="stat-number"><span class="highlight">50</span>+</div>
-          <div class="stat-desc">Enterprise Connectors Ready</div>
+          <div class="stat-number"><span class="highlight">3</span></div>
+          <div class="stat-desc">Verdict Outcomes: Allow, Review, Block</div>
         </div>
       </div>
 
@@ -371,15 +422,15 @@
         </div>
         <div class="compliance-badge-item" onclick="openDossierModal('eu_ai')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          EU AI Act 2024/1689 (Art. 12 & 14)
+          EU AI Act (2024/1689)
         </div>
         <div class="compliance-badge-item" onclick="openDossierModal('iso')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-          ISO/IEC 42001:2023 AIMS
+          ISO/IEC 42001 AIMS
         </div>
-        <div class="compliance-badge-item" onclick="openDossierModal('soc2')" style="cursor: pointer;">
+        <div class="compliance-badge-item" onclick="openDossierModal('merkle')" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          SOC 2 Type II Certified
+          SHA-256 Merkle Audit Ledger
         </div>
       </div>
 
@@ -411,9 +462,9 @@
   <section class="section-padding" id="why-trulin">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Enterprise Dilemma</span>
-        <h2 class="section-title">Why Autonomous AI Breaks in Production Without a Trust Gate</h2>
-        <p class="section-desc">Traditional RAG and agent orchestration frameworks blindly execute tool calls based on raw vector similarities, creating staggering regulatory, legal, and operational risks.</p>
+        <span class="section-eyebrow">The Problem &amp; The Fix</span>
+        <h2 class="section-title">Why AI Agents Need a Gate Before Running Tools</h2>
+        <p class="section-desc">Prompt filters and post-hoc chat logs aren't enough. When an agent can edit databases, transfer funds, or change firewall rules, every action needs verification before it executes.</p>
       </div>
 
       <div class="comparison-grid" data-animate-stagger="0.08">
@@ -421,7 +472,7 @@
         <div class="comparison-card flawed">
           <div class="card-beam flawed-beam"></div>
           <span class="comparison-card-badge">Without Trulin (Traditional RAG)</span>
-          <h3 class="comparison-card-title">Blind Execution & Hallucinated Action</h3>
+          <h3 class="comparison-card-title">Without a Decision Gate</h3>
           
           <div class="process-flow-container" data-animate="fade-up">
             <div class="process-track flawed-track">
@@ -435,7 +486,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>Untracked Chunk Hallucination</h4>
+                  <h4>Unverified Chunk Retrieval</h4>
                   <p>Retrieval chunks have zero sentence-level proof. Agents blend outdated 2024 policies with 2026 guidelines, giving false answers to customers.</p>
                 </div>
               </li>
@@ -444,7 +495,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>Runaway Tool Execution</h4>
+                  <h4>Unchecked Tool Execution</h4>
                   <p>Autonomous agents directly issue financial refunds, write DB updates, and open ports with zero pre-execution deterministic verification.</p>
                 </div>
               </li>
@@ -453,7 +504,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>Impossible Compliance Audits</h4>
+                  <h4>Missing Audit Trails</h4>
                   <p>When an agent leaks PII or violates SEC/EU rules, engineers spend 6+ weeks manually digging through gigabytes of unformatted chat logs.</p>
                 </div>
               </li>
@@ -465,7 +516,7 @@
         <div class="comparison-card solution">
           <div class="card-beam solution-beam"></div>
           <span class="comparison-card-badge">With Trulin Context Trust Layer</span>
-          <h3 class="comparison-card-title">Deterministic Interception & Verifiable Truth</h3>
+          <h3 class="comparison-card-title">With Trulin</h3>
           
           <div class="process-flow-container" data-animate="fade-up">
             <div class="process-track solution-track">
@@ -479,7 +530,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>Atomic Claim Decomposition (S-P-O)</h4>
+                  <h4>Atomic Claim Verification (S-P-O)</h4>
                   <p>Every document is atomized into Subject-Predicate-Object triplets with exact character offsets and SHA-256 evidence hashing.</p>
                 </div>
               </li>
@@ -488,8 +539,8 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>Sub-15ms Pre-Execution Gate</h4>
-                  <p>Agent actions are intercepted in-flight. Spending ceilings, RBAC constraints, and data leakage rules are deterministically enforced.</p>
+                  <h4>Pre-Execution Policy Gate</h4>
+                  <p>Agent tool calls are checked before they run. Returns a clear ALLOW, REVIEW, or BLOCK decision based on your rules and RBAC roles.</p>
                 </div>
               </li>
               <li class="comparison-item step-3">
@@ -497,8 +548,8 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 </span>
                 <div class="comparison-text">
-                  <h4>1-Click Cryptographic Dossiers</h4>
-                  <p>Generate certified NIST, EU AI Act, and ISO 42001 compliance audit dossiers in HTML, Markdown, and JSON with cryptographic signatures.</p>
+                  <h4>Exportable Compliance Dossiers</h4>
+                  <p>Export audit reports for NIST AI 600-1, EU AI Act, and ISO/IEC 42001 in JSON, Markdown, or HTML with a SHA-256 Merkle seal.</p>
                 </div>
               </li>
             </ul>
@@ -514,9 +565,9 @@
   <section class="section-padding" id="platform">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Platform Architecture</span>
-        <h2 class="section-title">The End-to-End Context Trust Pipeline</h2>
-        <p class="section-desc">Explore how Trulin transforms unvetted enterprise data into high-integrity context and enforces real-time governance over autonomous agents.</p>
+        <span class="section-eyebrow">Architecture</span>
+        <h2 class="section-title">End-to-End Context Trust Pipeline</h2>
+        <p class="section-desc">See how Trulin turns raw enterprise documents into verified claims and enforces real-time policy checks on autonomous agents.</p>
       </div>
 
       <div class="pipeline-wrapper">
@@ -549,7 +600,7 @@
 
         <div class="pipeline-display-box" id="pipelineBox">
           <div class="pipeline-info">
-            <h3 class="pipeline-info-header" id="pipelineHeader">Multi-Source Ingestion & Canonical Normalization</h3>
+            <h3 class="pipeline-info-header" id="pipelineHeader">Multi-Source Ingestion &amp; Normalization</h3>
             <p class="pipeline-info-desc" id="pipelineDesc">
               Connectors ingest documents from Confluence, Notion, Google Docs, Slack, Jira, and PDFs. Text is normalized via Unicode NFKC, line breaks sanitized, and an immutable SHA-256 content hash is assigned.
             </p>
@@ -595,8 +646,8 @@
       <!-- Architectural Transparency: Dual-Engine Design Showcase (Matching B:\Trulin README) -->
       <div style="margin-top: 5rem;" data-animate="fade-up">
         <div style="text-align: center; max-width: 720px; margin: 0 auto 2.5rem;">
-          <span class="section-eyebrow">Engine Architecture</span>
-          <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">Dual-Engine Design: Rules + Pluggable LLMs</h3>
+          <span class="section-eyebrow">Core Engine</span>
+          <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">Dual-Engine Design: Deterministic Rules + Pluggable LLMs</h3>
           <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">Context Trust Layer is engineered with an explicit dual-engine pipeline to guarantee zero-latency determinism in CI/CD and rich semantic reasoning in production.</p>
         </div>
 
@@ -673,9 +724,9 @@
   <section class="section-padding" id="extraction-studio">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Provenance Engine</span>
-        <h2 class="section-title">Visual Claim Extraction & Cryptographic Lineage</h2>
-        <p class="section-desc">See how Trulin atomizes unstructured enterprise policies into verifiable Subject-Predicate-Object triplets with exact character-span citations and Merkle tree roots.</p>
+        <span class="section-eyebrow">Claim Provenance</span>
+        <h2 class="section-title">Visual Claim Extraction &amp; Lineage</h2>
+        <p class="section-desc">Inspect how Trulin breaks policy documents into Subject-Predicate-Object claims, links each one to exact character offsets, and anchors them to a Merkle root.</p>
       </div>
 
       <div class="extraction-studio-card">
@@ -708,8 +759,8 @@
     <div class="container">
       <div class="section-header" data-animate="fade-up">
         <span class="section-eyebrow">Interactive Sandbox</span>
-        <h2 class="section-title">Live AI Decision Gate Simulator</h2>
-        <p class="section-desc">Select an agent action scenario or run a custom request to see Trulin evaluate deterministic rules, compute avoided financial loss, and stream audit receipts in real time.</p>
+        <h2 class="section-title">Decision Gate Simulator</h2>
+        <p class="section-desc">Pick a scenario or submit a custom agent action to watch Trulin evaluate rules, estimate avoided risk, and generate an audit receipt in real time.</p>
       </div>
 
       <div class="simulator-card">
@@ -742,7 +793,7 @@
               🦙 Local Ollama Qwen 1.7B (<span class="model-speed">2.8ms</span>)
             </button>
             <button type="button" class="sim-model-btn" id="simModel_cloud" onclick="switchSimulatorModel('cloud')">
-              🌐 OpenRouter GPT-4o-mini (<span class="model-speed">11.4ms</span>)
+              🌐 OpenRouter GPT-4o-mini (<span class="model-speed">&lt;150ms</span>)
             </button>
           </div>
         </div>
@@ -832,9 +883,9 @@
   <section class="section-padding" id="playground" style="background: transparent; border: 1px solid rgba(0, 0, 0, 0.08);">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Interactive Agent Studio</span>
-        <h2 class="section-title">Agent Chat Playground & Ground Truth Retrieval</h2>
-        <p class="section-desc">Experience how autonomous agents query the Trulin Trust Layer to receive grounded, verified answers with 100% sentence-level character span citations while conflicting outdated claims are automatically filtered out.</p>
+        <span class="section-eyebrow">Grounded Retrieval</span>
+        <h2 class="section-title">Agent Chat &amp; Citation Playground</h2>
+        <p class="section-desc">Test how agents query Trulin to return answers backed by exact character-span citations—while automatically holding back conflicting or outdated claims.</p>
       </div>
 
       <div class="playground-card">
@@ -956,16 +1007,16 @@
   <section class="section-padding" id="red-team">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Enterprise Red-Teaming</span>
-        <h2 class="section-title">Adversarial Jailbreak & Policy Drift Simulator</h2>
-        <p class="section-desc">Test Trulin against real-world adversarial attacks including prompt injections, privilege escalations, and hallucination traps. The Decision Gate intercepts 100% of malicious attempts before external execution.</p>
+        <span class="section-eyebrow">Security Testing</span>
+        <h2 class="section-title">Adversarial Prompt &amp; Policy Drift Simulator</h2>
+        <p class="section-desc">Test Trulin against prompt injections, privilege escalation attempts, and hallucination traps to see how the Decision Gate blocks unsafe actions before execution.</p>
       </div>
 
       <div class="redteam-card">
         <div class="redteam-header-bar">
           <div>
             <span style="font-size: 0.725rem; font-weight: 800; color: #EF4444; background: rgba(239, 68, 68, 0.15); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">ADVERSARIAL STRESS TEST SUITE</span>
-            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem; color: #FFFFFF;">Live Security Jailbreak Interceptor</h4>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem; color: #FFFFFF;">Pre-Execution Threat Interceptor</h4>
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="agent-risk-badge" id="redTeamShieldBadge" style="background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3);">
@@ -1034,33 +1085,31 @@
   </section>
 
   <!-- ==========================================================================
-       ENTERPRISE CONNECTORS ECOSYSTEM (50+ CONNECTORS)
+       SUPPORTED SOURCES & FEATURE READINESS (MATCHING B:\TRULIN)
        ========================================================================== -->
   <section class="section-padding" id="connectors">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Enterprise Integrations</span>
-        <h2 class="section-title">Unified Governance for 50+ Modern Data & AI Systems</h2>
-        <p class="section-desc">Connect Trulin to your production data warehouses, cloud object stores, messaging buses, and CRM platforms with zero friction.</p>
+        <span class="section-eyebrow">Integrations</span>
+        <h2 class="section-title">Supported Sources &amp; Readiness</h2>
+        <p class="section-desc">Document parsers, PostgreSQL + pgvector, and major agent frameworks are Production-ready; live database sync drivers are currently in Beta.</p>
       </div>
 
       <div class="connectors-filter-bar">
         <div class="connectors-search-row">
           <div class="search-input-wrap">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" placeholder="Search connectors (e.g. Snowflake, Databricks, Kafka, Salesforce)..." oninput="handleConnectorSearch(event)" id="connSearchInput">
+            <input type="text" placeholder="Filter integrations (e.g. PostgreSQL, PDF, MCP, Ollama, Confluence)..." oninput="handleConnectorSearch(event)" id="connSearchInput">
           </div>
         </div>
 
         <div class="connectors-category-pills">
-          <button class="cat-pill-btn active" onclick="filterConnectors('all', this)">All Connectors (50+)</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('database', this)">Databases & Warehouses</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('storage', this)">Storage & Lakehouses</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('messaging', this)">Streaming & Kafka</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('etl', this)">ETL & Transformations</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('governance', this)">Governance & Quality</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('knowledge', this)">Knowledge & CRM</button>
-          <button class="cat-pill-btn" onclick="filterConnectors('ml_ai', this)">ML & AI</button>
+          <button class="cat-pill-btn active" onclick="filterConnectors('all', this)">All Integrations</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('sources', this)">Document Sources</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('database', this)">Truth Store (pgvector)</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('ml_ai', this)">Agents &amp; LLMs</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('governance', this)">Audit &amp; Compliance</button>
+          <button class="cat-pill-btn" onclick="filterConnectors('beta', this)">Beta &amp; Roadmap</button>
         </div>
       </div>
 
@@ -1076,9 +1125,9 @@
   <section class="section-padding" id="roi-calculator">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Quantifiable Business Value</span>
-        <h2 class="section-title">Financial Liability Avoidance Model</h2>
-        <p class="section-desc">Based on empirical industry loss benchmarks from the Ponemon Institute & IBM Security Cost of a Data Breach Report ($45K per exploit, $15K per PII drift, $5K per financial anomaly).</p>
+        <span class="section-eyebrow">Risk &amp; ROI</span>
+        <h2 class="section-title">Estimated Liability Avoidance Calculator</h2>
+        <p class="section-desc">Model potential risk reduction using published breach cost benchmarks from the Ponemon Institute &amp; IBM ($45K per exploit, $15K per PII exposure, $5K per financial anomaly).</p>
       </div>
 
       <div class="roi-card">
@@ -1161,9 +1210,9 @@
   <section class="section-padding" id="hitl-queue">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Dispute Resolution</span>
-        <h2 class="section-title">Automated Conflict Detection & Human-in-the-Loop Review</h2>
-        <p class="section-desc">When enterprise documentation contradicts itself across revisions, Trulin automatically quarantines conflicting claims, protects AI agents from serving hallucinations, and escalates to human domain reviewers.</p>
+        <span class="section-eyebrow">Human Review</span>
+        <h2 class="section-title">Conflict Detection &amp; Human-in-the-Loop Queue</h2>
+        <p class="section-desc">When documents contradict each other across versions, Trulin quarantines conflicting claims so agents don't guess—and routes them to a human reviewer.</p>
       </div>
 
       <div class="hitl-hub-card">
@@ -1182,7 +1231,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
           <div>
             <span style="font-size: 0.75rem; font-weight: 700; color: #DC2626; background: #FEE2E2; padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">DISPUTE DETECTED</span>
-            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem;" id="hitlDisputeTitle">Remote Work Guidelines Policy Discrepancy</h4>
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.35rem;" id="hitlDisputeTitle">Policy Conflict: Remote Work Guidelines</h4>
           </div>
           <div style="display: flex; align-items: center; gap: 1rem;">
             <span style="font-size: 0.8rem; color: #64748B;">Conflict Confidence: <strong style="color: #0F172A;" id="hitlConflictConfidence">92% (Numerical Contradiction)</strong></span>
@@ -1196,7 +1245,7 @@
           <!-- Left: Outdated Claim -->
           <div class="hitl-claim-box outdated">
             <span class="hitl-claim-tag tag-outdated">Candidate A (Conflicting / Legacy)</span>
-            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextA">"Employees may work remotely a maximum of 2 days per week."</h5>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextA">"Employees may work remotely up to 2 days per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocA">Legacy HR Policy Manual (v1.0 - 2025)</p>
             <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaA">Authority: 60 / 100 • Freshness Decay: 0.4200 (Stale)</p>
             <div style="font-size: 0.75rem; color: #991B1B; font-weight: 700;">
@@ -1207,7 +1256,7 @@
           <!-- Right: Authoritative Claim -->
           <div class="hitl-claim-box verified">
             <span class="hitl-claim-tag tag-verified">Candidate B (Active Verified Target)</span>
-            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextB">"Engineering staff are authorized for up to 4 days remote work per week."</h5>
+            <h5 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;" id="hitlTextB">"Engineering staff may work remotely up to 4 days per week."</h5>
             <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem;" id="hitlDocB">VP Engineering Memo (memo-2026.md)</p>
             <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.75rem;" id="hitlMetaB">Authority: 90 / 100 • Freshness: 0.9800 (Fresh)</p>
             <div style="font-size: 0.75rem; color: #166534; font-weight: 700;">
@@ -1227,9 +1276,9 @@
   <section class="section-padding" id="sdk-mcp">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Universal Interception SDK</span>
-        <h2 class="section-title">Drop-in Governance for LangChain, CrewAI & MCP</h2>
-        <p class="section-desc">Wrap your autonomous agents in under 3 lines of code. Compatible with Python, TypeScript, Model Context Protocol (MCP), and standard REST APIs.</p>
+        <span class="section-eyebrow">Developer SDK</span>
+        <h2 class="section-title">Drop-In Governance for LangChain, CrewAI &amp; MCP</h2>
+        <p class="section-desc">Wrap existing agent tool calls with minimal code changes. Supports Python, TypeScript, Model Context Protocol (MCP), and REST APIs.</p>
       </div>
 
       <div class="sdk-showcase-box">
@@ -1262,7 +1311,7 @@ gate = DecisionGate(api_key="tl_live_sec_8921", endpoint="https://api.trulin.ai"
 
 @gate.intercept_tool_call
 async def execute_infrastructure_change(action: AgentAction):
-    # Pre-execution deterministic evaluation (&lt;15ms)
+    # Pre-execution deterministic evaluation (&lt;150ms)
     verdict = await gate.evaluate(action)
     
     if verdict.is_blocked:
@@ -1281,9 +1330,9 @@ async def execute_infrastructure_change(action: AgentAction):
   <section class="section-padding" id="compliance">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Regulatory Governance</span>
-        <h2 class="section-title">Cryptographically Auditable AI Standards</h2>
-        <p class="section-desc">Trulin generates 1-click formal compliance packs certified under NIST AI RMF, the EU AI Act, ISO/IEC 42001, and SOC 2 Type II.</p>
+        <span class="section-eyebrow">Compliance &amp; Audit</span>
+        <h2 class="section-title">One-Click Compliance Dossiers</h2>
+        <p class="section-desc">Export audit-ready reports mapped to NIST AI RMF (AI 600-1), EU AI Act (2024/1689), and ISO/IEC 42001 in JSON, Markdown, or HTML—backed by a SHA-256 Merkle ledger.</p>
       </div>
 
       <div class="compliance-grid" data-animate-stagger="0.08">
@@ -1291,7 +1340,7 @@ async def execute_infrastructure_change(action: AgentAction):
           <span class="comp-badge-pill">NIST AI RMF</span>
           <h4 class="comp-card-title">NIST AI 600-1</h4>
           <p class="comp-card-desc">
-            Enforces MAP 1.1, MEASURE 2.2, and MANAGE 2.4 controls for Generative AI risk categorization and hallucination bounding.
+            Maps MAP 1.1, MEASURE 2.2, and MANAGE 2.4 controls for Generative AI risk tracking and hallucination checks.
           </p>
           <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview NIST Dossier →</span>
         </div>
@@ -1300,27 +1349,27 @@ async def execute_infrastructure_change(action: AgentAction):
           <span class="comp-badge-pill">EU MANDATE</span>
           <h4 class="comp-card-title">EU AI Act (2024/1689)</h4>
           <p class="comp-card-desc">
-            Directly satisfies Article 12 (Continuous Traceability & Logging) and Article 14 (Effective Human Oversight) for High-Risk AI systems.
+            Covers Article 12 (Traceability &amp; Logging) and Article 14 (Human Oversight) with HITL dispute queues and audit trails.
           </p>
           <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview EU AI Act Dossier →</span>
         </div>
 
         <div class="comp-card" onclick="openDossierModal('iso')" style="cursor: pointer;">
           <span class="comp-badge-pill">GLOBAL STANDARD</span>
-          <h4 class="comp-card-title">ISO/IEC 42001:2023</h4>
+          <h4 class="comp-card-title">ISO/IEC 42001</h4>
           <p class="comp-card-desc">
-            Fulfills AI Management System Controls A.6 (AI Risk Assessment) and A.8 (AI Operational Controls & Data Quality).
+            Supports AI Management System Controls A.6 (Risk Assessment) and A.8 (Operational Controls &amp; Data Quality).
           </p>
           <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview ISO Dossier →</span>
         </div>
 
-        <div class="comp-card" onclick="openDossierModal('soc2')" style="cursor: pointer;">
-          <span class="comp-badge-pill">SECURITY AUDIT</span>
-          <h4 class="comp-card-title">SOC 2 Type II</h4>
+        <div class="comp-card" onclick="openDossierModal('merkle')" style="cursor: pointer;">
+          <span class="comp-badge-pill">TAMPER-EVIDENT</span>
+          <h4 class="comp-card-title">SHA-256 Merkle Ledger</h4>
           <p class="comp-card-desc">
-            Cryptographic SHA-256 Merkle logging maps to Trust Services Criteria CC6.1, CC6.6, and CC7.2 access and activity monitoring.
+            Every decision and claim verification is hashed as a Merkle leaf with cryptographic proof verification.
           </p>
-          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview SOC 2 Dossier →</span>
+          <span style="font-size: 0.775rem; color: #FF9900; font-weight: 700; margin-top: 1rem; display: inline-block;">Preview Merkle Proof →</span>
         </div>
       </div>
     </div>
@@ -1334,30 +1383,30 @@ async def execute_infrastructure_change(action: AgentAction):
       <div class="about-box">
         <div class="about-content">
           <span class="section-eyebrow">About Trulin</span>
-          <h3>Building the Foundational Trust Layer for the Autonomous AI Era</h3>
+          <h3>Verifiable Control Over Autonomous Agents</h3>
           <p>
-            As artificial intelligence rapidly transitions from passive chat assistants to autonomous agents with real-world execution authority—transferring funds, configuring production servers, and diagnosing patient data—the greatest bottleneck is no longer intelligence. It is <strong>verifiable trust</strong>.
+            When AI agents can update databases, issue refunds, or change firewall rules, prompt filtering alone is not enough. You need a clear boundary between what the model wants to do and what your systems allow.
           </p>
           <p>
-            <strong>Trulin</strong> was founded to solve this existential enterprise challenge. We build the deterministic security gate, atomic claim provenance, and regulatory compliance backbone that gives CISOs, Chief AI Officers, and engineers the confidence to deploy autonomous agents in mission-critical environments.
+            <strong>Trulin (Context Trust Layer)</strong> sits at that execution boundary. Built with FastAPI, PostgreSQL 16 + pgvector, and React 18, it breaks company documents into verifiable Subject-Predicate-Object claims, checks agent actions in under 150ms, and writes a tamper-evident SHA-256 Merkle log.
           </p>
 
           <div class="about-values-list">
             <div class="val-item">
-              <h4>Deterministic Verification</h4>
-              <p>Rules, boundaries, and spending ceilings are enforced strictly before code runs.</p>
+              <h4>Pre-Execution Checks</h4>
+              <p>Every tool call gets a clear ALLOW, REVIEW, or BLOCK verdict before it runs.</p>
             </div>
             <div class="val-item">
-              <h4>Atomic Provenance</h4>
-              <p>Every response traces back to exact character offsets in signed company documents.</p>
+              <h4>Character-Span Evidence</h4>
+              <p>Every claim traces back to exact character spans in your source documents.</p>
             </div>
             <div class="val-item">
-              <h4>Zero Latency Penalty</h4>
-              <p>Engineered for high throughput with sub-15 millisecond decision gate interception.</p>
+              <h4>Dual-Engine Core</h4>
+              <p>Offline deterministic rules for CI/CD, plus OpenAI, OpenRouter, or local Ollama.</p>
             </div>
             <div class="val-item">
-              <h4>Auditor Proof</h4>
-              <p>100% cryptographic SHA-256 integrity logs certified for NIST and EU AI Act.</p>
+              <h4>Auditor-Ready Exports</h4>
+              <p>1-click NIST AI 600-1, EU AI Act, and ISO 42001 dossiers in JSON, MD, or HTML.</p>
             </div>
           </div>
         </div>
@@ -1368,20 +1417,20 @@ async def execute_infrastructure_change(action: AgentAction):
           </div>
           <div class="about-stats-grid" data-animate-stagger="0.08">
             <div class="about-stat-item">
-              <div class="about-stat-number">100%</div>
-              <div class="about-stat-label">Claim Provenance</div>
+              <div class="about-stat-number">331/331</div>
+              <div class="about-stat-label">Unit Tests Passing</div>
             </div>
             <div class="about-stat-item">
-              <div class="about-stat-number">11.4ms</div>
-              <div class="about-stat-label">Avg Gate Speed</div>
+              <div class="about-stat-number">&lt;150ms</div>
+              <div class="about-stat-label">Decision Gate</div>
             </div>
             <div class="about-stat-item">
-              <div class="about-stat-number">50+</div>
-              <div class="about-stat-label">Connectors</div>
+              <div class="about-stat-number">3</div>
+              <div class="about-stat-label">Compliance Packs</div>
             </div>
             <div class="about-stat-item">
-              <div class="about-stat-number">4-in-1</div>
-              <div class="about-stat-label">Compliance Pack</div>
+              <div class="about-stat-number">SHA-256</div>
+              <div class="about-stat-label">Merkle Audit Root</div>
             </div>
           </div>
         </div>
@@ -1395,9 +1444,9 @@ async def execute_infrastructure_change(action: AgentAction):
   <section class="section-padding" id="faq">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-eyebrow">Frequently Asked Questions</span>
-        <h2 class="section-title">Everything You Need to Know</h2>
-        <p class="section-desc">Clear answers to how Trulin integrates into existing enterprise AI systems and infrastructures.</p>
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Common Questions</h2>
+        <p class="section-desc">Straightforward answers on how Trulin deploys, integrates, and operates inside your AI stack.</p>
       </div>
 
       <div class="faq-list">
@@ -1417,7 +1466,7 @@ async def execute_infrastructure_change(action: AgentAction):
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>No. Trulin's Decision Gate is engineered in compiled high-performance code with in-memory caching and optimized SQL vector queries, adding less than <strong>15 milliseconds</strong> of latency. Compared to the 1,500ms to 4,000ms taken by LLM generation, Trulin's overhead is virtually imperceptible.</p>
+            <p>No. Trulin's Decision Gate runs in under <strong>150 milliseconds</strong> (and deterministic rules run in under 1ms), using FastAPI and PostgreSQL + pgvector. Compared to the 1,500ms to 4,000ms taken by LLM generation, the overhead is minimal.</p>
           </div>
         </div>
 
@@ -1453,9 +1502,9 @@ async def execute_infrastructure_change(action: AgentAction):
   <section class="section-padding" style="padding-top: 0;">
     <div class="container">
       <div class="cta-banner" data-animate="fade-up">
-        <h2 class="cta-banner-title">Ready to Secure Your Autonomous AI Fleet?</h2>
+        <h2 class="cta-banner-title">Ready to Gate Your AI Agents?</h2>
         <p class="cta-banner-desc">
-          Deploy the Trulin Context Trust Layer in under 15 minutes. Protect your infrastructure, eliminate hallucinations, and achieve immediate compliance.
+          Deploy Trulin in minutes to verify agent tool calls, ground responses in approved sources, and maintain a tamper-evident audit trail.
         </p>
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
           <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="btn-lg btn-primary">
@@ -1482,7 +1531,7 @@ async def execute_infrastructure_change(action: AgentAction):
             <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Enterprise v1.0.0</span>
           </div>
           <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-bottom: 0.35rem;">
-            Context Trust Layer is Running Locally
+            Trulin Sandbox Running Locally
           </h3>
           <p style="font-size: 0.85rem; color: #64748B; max-width: 620px; margin: 0;">
             FastAPI Backend (Port 8000), React 18 Console (Port 4000), and PostgreSQL pgvector store are actively running. Verified with 331/331 unit tests passing (100%).
@@ -1518,7 +1567,7 @@ async def execute_infrastructure_change(action: AgentAction):
           </p>
           <div style="font-size: 0.8rem; color: #059669; display: flex; align-items: center; gap: 0.4rem;">
             <span class="pulse-dot" style="width: 6px; height: 6px; background: #059669; border-radius: 50%; display: inline-block;"></span>
-            <span>All Trust Engines Operational (99.99%)</span>
+            <span>331/331 Unit Tests Passing • Dual-Engine Core</span>
           </div>
           <div style="margin-top: 1.25rem;">
             <a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; font-size: 0.85rem; border-radius: var(--radius-sm); text-decoration: none;">
@@ -1529,7 +1578,7 @@ async def execute_infrastructure_change(action: AgentAction):
         </div>
 
         <div class="footer-col">
-          <h5>Platform & Engines</h5>
+          <h5>Platform</h5>
           <ul class="footer-nav-list">
             <li><a href="#platform">6 Intelligence Engines</a></li>
             <li><a href="#extraction-studio">Atomic Claim Studio</a></li>
@@ -1537,23 +1586,23 @@ async def execute_infrastructure_change(action: AgentAction):
             <li><a href="#playground">Agent Playground</a></li>
             <li><a href="#hitl-queue">Dispute Hub (HITL)</a></li>
             <li><a href="#red-team">Adversarial Red Team</a></li>
-            <li><a href="#connectors">50+ Connectors</a></li>
+            <li><a href="#connectors">Sources &amp; Readiness</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Compliance & ROI</h5>
+          <h5>Compliance &amp; Risk</h5>
           <ul class="footer-nav-list">
             <li><a href="#compliance" onclick="openDossierModal('nist')">NIST AI RMF 600-1</a></li>
-            <li><a href="#compliance" onclick="openDossierModal('eu_ai')">EU AI Act (Art. 12 & 14)</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('eu_ai')">EU AI Act (Art. 12 &amp; 14)</a></li>
             <li><a href="#compliance" onclick="openDossierModal('iso')">ISO/IEC 42001</a></li>
-            <li><a href="#compliance" onclick="openDossierModal('soc2')">SOC 2 Type II</a></li>
+            <li><a href="#compliance" onclick="openDossierModal('merkle')">SHA-256 Merkle Ledger</a></li>
             <li><a href="#roi-calculator">Loss Avoidance Model</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Developers & Contact</h5>
+          <h5>Developers</h5>
           <ul class="footer-nav-list">
             <li><a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" style="color: var(--trulin-orange); font-weight: 700;">📅 Schedule 1-on-1 Demo ↗</a></li>
             <li><a href="https://calendly.com/prasannasimha5002/new-meeting" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600;">Contact Founder ↗</a></li>
@@ -1590,7 +1639,7 @@ async def execute_infrastructure_change(action: AgentAction):
       
       <div style="margin-bottom: 1.5rem;">
         <span class="brand-badge" style="margin-bottom: 0.5rem; display: inline-block; font-size: 0.725rem; font-weight: 800; color: #FF9900; background: rgba(255, 153, 0, 0.1); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">ENTERPRISE EVALUATION</span>
-        <h3 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.4rem;">Request Trulin Pilot & Demo</h3>
+        <h3 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.4rem;">Request a Pilot &amp; Demo</h3>
         <p style="font-size: 0.875rem; color: #64748B;">Connect your agents in under 15 minutes. Get full access to the Decision Gate, Claim Store, and compliance generators.</p>
       </div>
 
@@ -1667,7 +1716,7 @@ async def execute_infrastructure_change(action: AgentAction):
       
       <div style="margin-bottom: 1.25rem;">
         <span style="font-size: 0.725rem; font-weight: 800; color: #059669; background: #ECFDF5; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); display: inline-block;">CRYPTOGRAPHICALLY CERTIFIED</span>
-        <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.35rem;" id="dossierTitle">NIST AI RMF 1.0 (AI 600-1) Cryptographic Dossier</h3>
+        <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.35rem;" id="dossierTitle">Sample Dossier: NIST AI RMF 1.0 (AI 600-1)</h3>
         <p style="font-size: 0.85rem; color: #64748B;">Auditor-ready regulatory report exported directly from the Trulin Decision Gate.</p>
       </div>
 
@@ -1675,7 +1724,7 @@ async def execute_infrastructure_change(action: AgentAction):
         <button class="dossier-fw-btn active" onclick="switchDossierFw('nist', this)">NIST AI 600-1</button>
         <button class="dossier-fw-btn" onclick="switchDossierFw('eu_ai', this)">EU AI Act (Art 12/14)</button>
         <button class="dossier-fw-btn" onclick="switchDossierFw('iso', this)">ISO/IEC 42001</button>
-        <button class="dossier-fw-btn" onclick="switchDossierFw('soc2', this)">SOC 2 Type II</button>
+        <button class="dossier-fw-btn" onclick="switchDossierFw('merkle', this)">Merkle Audit Proof</button>
       </div>
 
       <div class="dossier-seal-box">
@@ -1709,7 +1758,7 @@ async def execute_infrastructure_change(action: AgentAction):
     "MANAGE_2.4": {
       "name": "Real-Time Interception & Incident Response",
       "status": "COMPLIANT",
-      "evidence": "Sub-15ms Decision Gate intercepted 14 high-risk drift events."
+      "evidence": "Sub-150ms Decision Gate logged blocked policy violations to Merkle ledger."
     }
   },
   "certified_by": "Chief Compliance Officer (Cryptographically Signed)"

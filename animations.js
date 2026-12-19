@@ -165,12 +165,13 @@ export function initHeroSequence() {
   const isMobile = window.innerWidth < 768;
   const cfg = ANIMATION_CONFIG.hero;
 
-  const badgeEl = document.querySelector('.hero-badge') || document.querySelector('.hero-content > div:first-child');
-  const subtitleEl = document.querySelector('.hero-subtitle');
-  const ctaButtons = document.querySelectorAll('.hero-cta-group > a');
+  const badgeEl = document.querySelector('.hero-badge-pill') || document.querySelector('.hero-badge') || document.querySelector('.hero-content > div:first-child');
+  const subtitleEl = document.querySelector('.hero-benchmark-subtitle') || document.querySelector('.hero-subtitle');
+  const statusEl = document.querySelector('.hero-status-pill');
+  const ctaButtons = document.querySelectorAll('.hero-benchmark-actions > a, .hero-cta-group > a');
   const panelEl = document.getElementById('heroWidget');
 
-  const allHeroTargets = [badgeEl, subtitleEl, ...ctaButtons, panelEl].filter(Boolean);
+  const allHeroTargets = [badgeEl, subtitleEl, statusEl, ...ctaButtons, panelEl].filter(Boolean);
   if (allHeroTargets.length === 0) return null;
 
   const getDist = (d) => isMobile ? Math.min(d, 20) : d;

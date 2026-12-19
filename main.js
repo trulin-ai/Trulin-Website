@@ -5,56 +5,33 @@
 
 import { initAnimations } from './animations.js';
 
-// --- 1. ENTERPRISE CONNECTORS DATA (50+ Live Integrations) ---
+// --- 1. SUPPORTED SOURCES & FEATURE READINESS (Matching B:\Trulin README) ---
 const ENTERPRISE_CONNECTORS = [
-  // 1. Databases & Data Warehouses
-  { id: "snowflake", name: "Snowflake", cat: "database", catLabel: "Database / Warehouse", icon: "❄️", desc: "Data cloud warehouse with native object tagging and dynamic masking policies.", scope: "Information schema, table metadata, row access policies & masking tags.", port: "443 (HTTPS)", status: "Active" },
-  { id: "databricks", name: "Databricks Unity Catalog", cat: "database", catLabel: "Database / Warehouse", icon: "🧱", desc: "Unified governance layer for data, analytics and AI across clouds.", scope: "Unity Catalog schemas, volume lineage, table grants & model registries.", port: "443 (HTTPS)", status: "Active" },
-  { id: "bigquery", name: "Google BigQuery", cat: "database", catLabel: "Database / Warehouse", icon: "📊", desc: "Enterprise serverless multi-cloud data warehouse.", scope: "Dataset ACLs, table schemas, policy tags & streaming buffer metrics.", port: "443 (HTTPS)", status: "Active" },
-  { id: "redshift", name: "Amazon Redshift", cat: "database", catLabel: "Database / Warehouse", icon: "🔴", desc: "Fast, petabyte-scale cloud data warehouse.", scope: "Cluster catalog, user-defined functions, SVV views & audit logs.", port: "5439", status: "Active" },
-  { id: "postgres", name: "PostgreSQL & pgvector", cat: "database", catLabel: "Database / Warehouse", icon: "🐘", desc: "Primary relational truth store with pgvector embeddings.", scope: "Verified claim tables, pgvector cosine indices, row security & WAL.", port: "5432", status: "Active" },
-  { id: "mysql", name: "MySQL Enterprise", cat: "database", catLabel: "Database / Warehouse", icon: "🐬", desc: "Enterprise transactional relational database system.", scope: "Information schema, audit log plugin events & transaction logs.", port: "3306", status: "Active" },
-  { id: "oracle", name: "Oracle Enterprise DB", cat: "database", catLabel: "Database / Warehouse", icon: "🏛️", desc: "Multi-model database management system for global enterprises.", scope: "Unified audit trail, data redaction policies & Virtual Private Database.", port: "1521", status: "Active" },
-  { id: "clickhouse", name: "ClickHouse", cat: "database", catLabel: "Database / Warehouse", icon: "⚡", desc: "Column-oriented DBMS for real-time analytical reporting.", scope: "System tables, query log archives, mutation states & parts metrics.", port: "8123", status: "Active" },
-  { id: "mongodb", name: "MongoDB Atlas", cat: "database", catLabel: "Database / Warehouse", icon: "🍃", desc: "Document database platform with distributed schema validation.", scope: "Collection JSON schemas, Atlas audit feeds & change streams.", port: "27017", status: "Active" },
+  // Document & Knowledge Sources (Production)
+  { id: "pdf_parser", name: "Enterprise PDFs", cat: "sources", catLabel: "Document Sources", icon: "📄", desc: "Universal file parser extracts text and byte-level evidence spans from PDFs.", scope: "Policy manuals, compliance handbooks, contracts & exact char offsets.", port: "8000 (API)", status: "Production" },
+  { id: "docx_md", name: "DOCX, Markdown & TXT", cat: "sources", catLabel: "Document Sources", icon: "📝", desc: "Clean Unicode NFKC normalization and section parsing for docs.", scope: "Markdown runbooks, Word policies, plain text & revision lineage.", port: "8000 (API)", status: "Production" },
+  { id: "confluence", name: "Atlassian Confluence", cat: "sources", catLabel: "Document Sources", icon: "📘", desc: "Ingests organizational knowledge pages into the Context Trust Layer.", scope: "Team wikis, engineering guidelines, HR policies & authority scores.", port: "443 (HTTPS)", status: "Production" },
+  { id: "notion", name: "Notion", cat: "sources", catLabel: "Document Sources", icon: "📓", desc: "Extracts atomic Subject-Predicate-Object claims from Notion pages.", scope: "Workspace docs, policy tables & freshness decay tracking.", port: "443 (HTTPS)", status: "Production" },
+  { id: "gdocs", name: "Google Docs", cat: "sources", catLabel: "Document Sources", icon: "📑", desc: "Ingests Google Docs policies and tracks document version updates.", scope: "Legal memos, SOPs, product policies & byte-level quotes.", port: "443 (HTTPS)", status: "Production" },
 
-  // 2. Storage & Lakehouses
-  { id: "s3", name: "Amazon S3", cat: "storage", catLabel: "Storage & Lakehouse", icon: "🪣", desc: "Object storage service with KMS bucket encryption and lifecycle policies.", scope: "Bucket ACLs, Object Lock immutability & server access logs.", port: "443 (HTTPS)", status: "Active" },
-  { id: "gcs", name: "Google Cloud Storage", cat: "storage", catLabel: "Storage & Lakehouse", icon: "☁️", desc: "Unified object storage with uniform bucket-level access.", scope: "Bucket IAM policies, CMEK encryption states & audit logs.", port: "443 (HTTPS)", status: "Active" },
-  { id: "azure_blob", name: "Azure Blob Storage", cat: "storage", catLabel: "Storage & Lakehouse", icon: "🔷", desc: "Massively scalable object storage for cloud workloads.", scope: "Container ACLs, immutability policies & diagnostic metrics.", port: "443 (HTTPS)", status: "Active" },
-  { id: "delta_lake", name: "Delta Lake", cat: "storage", catLabel: "Storage & Lakehouse", icon: "📐", desc: "Open-source storage layer that brings ACID transactions to data lakes.", scope: "Delta transaction logs, partition metadata & schema history.", port: "443 (HTTPS)", status: "Active" },
-  { id: "iceberg", name: "Apache Iceberg", cat: "storage", catLabel: "Storage & Lakehouse", icon: "🧊", desc: "High-performance format for huge analytic tables.", scope: "Iceberg snapshot tree, manifest lists & table partition specs.", port: "443 (HTTPS)", status: "Active" },
+  // Verified Truth Store (Production)
+  { id: "postgres", name: "PostgreSQL 16 + pgvector", cat: "database", catLabel: "Truth Store", icon: "🐘", desc: "Primary relational truth store with pgvector similarity search.", scope: "Verified claims, trust scores, conflict detection & vector embeddings.", port: "5433", status: "Production" },
+  { id: "fastapi", name: "FastAPI REST Backend", cat: "database", catLabel: "Truth Store", icon: "⚡", desc: "Core Python backend exposing /v1/decisions, /v1/claims, and /v1/context.", scope: "OpenAPI Swagger (/docs), health checks, RBAC & SSE streams.", port: "8000", status: "Production" },
 
-  // 3. Streaming & Messaging
-  { id: "kafka", name: "Apache Kafka", cat: "messaging", catLabel: "Streaming & Messaging", icon: "📨", desc: "Distributed event streaming platform for high-performance data pipelines.", scope: "Topic metadata, consumer group offsets & partition watermarks.", port: "9092", status: "Active" },
-  { id: "confluent", name: "Confluent Cloud", cat: "messaging", catLabel: "Streaming & Messaging", icon: "🌊", desc: "Fully managed Kafka service with enterprise governance.", scope: "Stream lineage, schema links, RBAC bindings & audit log streams.", port: "443 (HTTPS)", status: "Active" },
-  { id: "rabbitmq", name: "RabbitMQ", cat: "messaging", catLabel: "Streaming & Messaging", icon: "🐇", desc: "Enterprise message broker with fine-grained routing exchanges.", scope: "Queue depths, consumer counts, dead-letter exchanges & shovel links.", port: "5672", status: "Active" },
-  { id: "pulsar", name: "Apache Pulsar", cat: "messaging", catLabel: "Streaming & Messaging", icon: "💫", desc: "Cloud-native distributed messaging and streaming platform.", scope: "Tenant/namespace isolation, bookkeeper ledgers & schema registry.", port: "6650", status: "Active" },
+  // Agents & Pluggable LLMs (Production)
+  { id: "mcp", name: "Claude MCP (Model Context Protocol)", cat: "ml_ai", catLabel: "Agents & LLMs", icon: "🔌", desc: "Native MCP middleware and proxy for intercepting agent tool calls.", scope: "Pre-execution ALLOW / REVIEW / BLOCK checks & token gating.", port: "MCP / 8000", status: "Production" },
+  { id: "langchain_crewai", name: "LangChain, CrewAI & AutoGen", cat: "ml_ai", catLabel: "Agents & LLMs", icon: "🤖", desc: "Drop-in Decision Gate checks for autonomous multi-agent workflows.", scope: "Tool-call interception, spending limits & verified context retrieval.", port: "8000 (API)", status: "Production" },
+  { id: "openai_openrouter", name: "OpenAI & OpenRouter", cat: "ml_ai", catLabel: "Agents & LLMs", icon: "🧠", desc: "Pluggable LLM reasoning engine supporting gpt-4o-mini & glm-5.3-flash.", scope: "Semantic claim extraction & conflict resolution with offline fallback.", port: "443 (HTTPS)", status: "Production" },
+  { id: "ollama", name: "Local Ollama (qwen3:1.7b)", cat: "ml_ai", catLabel: "Agents & LLMs", icon: "💻", desc: "Air-gapped local LLM execution via configurable provider factory.", scope: "Zero external API cost, local semantic reasoning & deterministic fallback.", port: "11434", status: "Production" },
 
-  // 4. ETL & Pipelines
-  { id: "dbt", name: "dbt (Data Build Tool)", cat: "etl", catLabel: "ETL & Transformations", icon: "🛠️", desc: "Transformation workflow framework for modern analytics.", scope: "dbt manifest.json, run results, test outcomes & semantic models.", port: "443 (HTTPS)", status: "Active" },
-  { id: "airflow", name: "Apache Airflow", cat: "etl", catLabel: "ETL & Transformations", icon: "🌀", desc: "Platform to programmatically author, schedule and monitor workflows.", scope: "DAG definitions, task instance states, SLAs & lineage metadata.", port: "8080", status: "Active" },
-  { id: "fivetran", name: "Fivetran", cat: "etl", catLabel: "ETL & Transformations", icon: "🔄", desc: "Automated data movement platform with pre-built connectors.", scope: "Connector sync statuses, schema drift alerts & volume metrics.", port: "443 (HTTPS)", status: "Active" },
-  { id: "dagster", name: "Dagster", cat: "etl", catLabel: "ETL & Transformations", icon: "🪐", desc: "Cloud-native data orchestrator for ML, analytics, and infrastructure.", scope: "Software-defined assets, partition sensors & asset lineage.", port: "3000", status: "Active" },
+  // Audit & Compliance (Production)
+  { id: "merkle_ledger", name: "SHA-256 Merkle Audit Ledger", cat: "governance", catLabel: "Audit & Compliance", icon: "🔐", desc: "Tamper-evident cryptographic leaf hashing and proof verification.", scope: "Every decision verdict, claim verification & root depth tracking.", port: "8000 (API)", status: "Production" },
+  { id: "dossiers", name: "Compliance Dossier Exporter", cat: "governance", catLabel: "Audit & Compliance", icon: "📋", desc: "1-click export for NIST AI 600-1, EU AI Act, and ISO/IEC 42001.", scope: "Exports in JSON, Markdown, and HTML with SHA-256 integrity seals.", port: "8000 (API)", status: "Production" },
+  { id: "rbac_hitl", name: "Multi-Tenant RBAC & HITL Queue", cat: "governance", catLabel: "Audit & Compliance", icon: "👥", desc: "Role hierarchy (admin, operator, reviewer, auditor, viewer) & dispute hub.", scope: "Human-in-the-loop conflict resolution & claim superseding.", port: "4000 (UI)", status: "Production" },
 
-  // 5. Governance & Observability
-  { id: "monte_carlo", name: "Monte Carlo", cat: "governance", catLabel: "Governance & Quality", icon: "🔭", desc: "Data observability platform detecting data downtime in real time.", scope: "Freshness monitors, schema changes & upstream/downstream lineage.", port: "443 (HTTPS)", status: "Active" },
-  { id: "collibra", name: "Collibra", cat: "governance", catLabel: "Governance & Quality", icon: "🛡️", desc: "Enterprise data intelligence and governance platform.", scope: "Business glossary terms, governance policies & data steward workflows.", port: "443 (HTTPS)", status: "Active" },
-  { id: "atlan", name: "Atlan", cat: "governance", catLabel: "Governance & Quality", icon: "🌐", desc: "Active metadata platform for modern enterprise data teams.", scope: "Asset metadata, classification tags, certified badges & lineage.", port: "443 (HTTPS)", status: "Active" },
-  { id: "immuta", name: "Immuta", cat: "governance", catLabel: "Governance & Quality", icon: "🔒", desc: "Automated data access control and privacy enforcement.", scope: "Attribute-based access control (ABAC) policies & dynamic masking.", port: "443 (HTTPS)", status: "Active" },
-
-  // 6. Knowledge, CRM & Repositories
-  { id: "confluence", name: "Atlassian Confluence", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "📘", desc: "Team workspace where knowledge and collaboration meet.", scope: "Space pages, revision history, permission hierarchies & comments.", port: "443 (HTTPS)", status: "Active" },
-  { id: "notion", name: "Notion Enterprise", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "📓", desc: "Connected workspace for wiki, docs, and knowledge databases.", scope: "Database rows, page markdown blocks & workspace permission audits.", port: "443 (HTTPS)", status: "Active" },
-  { id: "salesforce", name: "Salesforce CRM", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "☁️", desc: "Enterprise CRM platform for sales, support, and contracts.", scope: "SObjects, contract terms, validation rules & field permissions.", port: "443 (HTTPS)", status: "Active" },
-  { id: "sap", name: "SAP S/4HANA & ECC", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "💼", desc: "Next-gen ERP business suite for finance and operations.", scope: "ACDOCA universal journal, purchase orders & posting rules.", port: "3300", status: "Active" },
-  { id: "glean", name: "Glean", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "🔍", desc: "Enterprise search assistant indexing all workplace apps and wikis.", scope: "Company knowledge graph, search relevance & document provenance.", port: "443 (HTTPS)", status: "Active" },
-  { id: "github", name: "GitHub Repositories", cat: "knowledge", catLabel: "Knowledge & CRM", icon: "🐙", desc: "Code, markdown guidelines, and security policy-as-code repository.", scope: "Security markdown docs, repository READMEs & architectural specs.", port: "443 (HTTPS)", status: "Active" },
-
-  // 7. ML & AI Platforms
-  { id: "sagemaker", name: "Amazon SageMaker", cat: "ml_ai", catLabel: "ML & AI Systems", icon: "🧠", desc: "Cloud ML service for model training, registry, and drift detection.", scope: "Model Registry cards, Feature Store groups & Model Monitor alerts.", port: "443 (HTTPS)", status: "Active" },
-  { id: "langchain", name: "LangChain / LangSmith", cat: "ml_ai", catLabel: "ML & AI Systems", icon: "🦜", desc: "Agent framework and prompt execution monitoring platform.", scope: "Agent run traces, tool call definitions & LLM invocation metadata.", port: "443 (HTTPS)", status: "Active" },
-  { id: "crewai", name: "CrewAI Multi-Agent", cat: "ml_ai", catLabel: "ML & AI Systems", icon: "👥", desc: "Autonomous multi-agent orchestration framework.", scope: "Crew task executions, agent delegation logs & tool invocation events.", port: "443 (HTTPS)", status: "Active" }
+  // Beta & Roadmap (Honest Status)
+  { id: "live_sync", name: "Real-Time Live Connectors", cat: "beta", catLabel: "Beta", icon: "🔄", desc: "Database and document sync drivers with encrypted credential storage.", scope: "Automated background sync from external DBs and document stores.", port: "Worker", status: "Beta" },
+  { id: "merkle_anchor", name: "Cross-Cloud Merkle Anchor", cat: "beta", catLabel: "Roadmap", icon: "⛓️", desc: "Planned anchoring of Merkle roots to public distributed ledgers.", scope: "External third-party audit notarization across cloud environments.", port: "Planned", status: "Roadmap" }
 ];
 
 let activeConnectorCategory = 'all';
@@ -89,14 +66,16 @@ function renderConnectors() {
     container.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #64748B;">
         <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
-        <strong>No connectors match "${connectorSearchQuery}"</strong>
-        <p style="font-size: 0.85rem; margin-top: 0.25rem;">Try searching for "Snowflake", "Kafka", "Salesforce", or select "All Connectors".</p>
+        <strong>No integrations match "${connectorSearchQuery}"</strong>
+        <p style="font-size: 0.85rem; margin-top: 0.25rem;">Try searching for "PostgreSQL", "PDF", "MCP", "Ollama", or select "All Integrations".</p>
       </div>
     `;
     return;
   }
 
-  container.innerHTML = filtered.map(conn => `
+  container.innerHTML = filtered.map(conn => {
+    const dotColor = conn.status === 'Production' ? '#10B981' : (conn.status === 'Beta' ? '#F59E0B' : '#64748B');
+    return `
     <div class="connector-card">
       <div>
         <div class="conn-header">
@@ -106,18 +85,19 @@ function renderConnectors() {
         <h4 class="conn-name">${conn.name}</h4>
         <p class="conn-desc">${conn.desc}</p>
         <div class="conn-monitored">
-          <strong>Monitored Scope:</strong> ${conn.scope}
+          <strong>Scope:</strong> ${conn.scope}
         </div>
       </div>
       <div class="conn-footer">
-        <span class="conn-status-live">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+        <span class="conn-status-live" style="color: ${dotColor};">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: ${dotColor}; display: inline-block;"></span>
           ${conn.status}
         </span>
         <span>Port: <code>${conn.port}</code></span>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 
@@ -134,33 +114,33 @@ const heroWidgetData = {
     ruleText: 'Rule: SEC-FW-PORT22-DENY',
     reasonText: 'Violation of <strong>Zero-Trust Ingress Policy v4.2</strong>. Autonomous agents are prohibited from opening SSH ports to external CIDRs.',
     savedValue: '$45,000.00',
-    latencyValue: '11.4 ms'
+    latencyValue: '< 150 ms'
   },
   provenance: {
     agentTag: 'Billing & Dispute Agent #104',
     riskTag: 'VERIFIED TRUTH',
     riskClass: 'risk-safe',
     code: `<span class="comment">// Agent queries verified enterprise refund policy</span>\n<span class="keyword">GET</span> /v1/claims?scope=Enterprise&topic=refund_window\n{\n  <span class="string">"subject"</span>: <span class="string">"Enterprise Tier Customers"</span>,\n  <span class="string">"predicate"</span>: <span class="string">"eligible for refund"</span>,\n  <span class="string">"source_doc"</span>: <span class="string">"CUSTOMER_REFUND_POLICY_2026.md"</span>,\n  <span class="string">"char_span"</span>: [<span class="number">1204</span>, <span class="number">1280</span>]\n}`,
-    statusText: 'Status: <span style="color: #10B981; font-weight: 600;">GROUND TRUTH VERIFIED</span> • 100% Provenance Citation',
+    statusText: 'Status: <span style="color: #10B981; font-weight: 600;">GROUND TRUTH VERIFIED</span> • Byte-Level Quote Anchor',
     verdictClass: 'allowed',
     verdictPillText: 'CONTEXT SERVED',
     ruleText: 'Trust Score: 0.9650 (Authoritative 2026)',
     reasonText: 'Verified against <strong>Enterprise Refund Policy (2026)</strong>. Legacy 2023 14-day SLA marked superseded and filtered out.',
     savedValue: '$15,000 (Drift Avoidance)',
-    latencyValue: '8.2 ms'
+    latencyValue: '< 150 ms'
   },
   mcp: {
-    agentTag: 'Claude 3.5 Sonnet / LangChain via MCP',
+    agentTag: 'Claude / LangChain via MCP',
     riskTag: 'MCP GATE IN-FLIGHT',
     riskClass: 'risk-safe',
     code: `<span class="comment">// Claude Desktop calls Trulin MCP Server</span>\n<span class="keyword">CALL</span> mcp.context_trust_evaluate_decision({\n  <span class="string">"tool"</span>: <span class="string">"issue_customer_refund"</span>,\n  <span class="string">"amount_usd"</span>: <span class="number">14500.00</span>,\n  <span class="string">"authority_cap"</span>: <span class="number">2500.00</span>\n})`,
-    statusText: 'Status: <span style="color: #FF9900; font-weight: 600;">MCP PROXY INTERCEPT</span> • Protocol Enforced In-Memory',
+    statusText: 'Status: <span style="color: #FF9900; font-weight: 600;">MCP PROXY INTERCEPT</span> • Policy Checked Before Run',
     verdictClass: 'blocked',
     verdictPillText: 'MCP CEILING ENFORCED',
     ruleText: 'Policy: FIN-SPEND-CAP-2500',
     reasonText: 'Blocked by native Model Context Protocol (MCP) decision proxy. Spending limit exceeded; routed to Human Review queue.',
     savedValue: '$12,000.00',
-    latencyValue: '7.9 ms'
+    latencyValue: '< 150 ms'
   }
 };
 
@@ -203,7 +183,7 @@ window.switchHeroWidgetTab = function(type) {
 const pipelineStages = [
   {
     step: 1,
-    header: "Engine 1: Multi-Source Ingestion & Canonical Normalizer",
+    header: "Engine 1: Multi-Source Ingestion & Normalization",
     desc: "Ingests documents from Confluence, Notion, Google Docs, PDFs, and Git repositories. Sanitizes text via Unicode NFKC, computes an immutable SHA-256 hash, and initializes document versioning with domain tagging.",
     bullets: [
       "Unicode NFKC normalization & newline formatting",
@@ -324,17 +304,17 @@ const pipelineStages = [
   {
     step: 6,
     header: "Engine 6: Real-Time AI Decision Gate & Retrieval API",
-    desc: "High-throughput middleware intercepting agent tool calls, financial disbursements, and API writes in under 15ms. Evaluates deterministic policies, blocks rogue agents, and logs tamper-evident audit trails.",
+    desc: "Middleware that intercepts agent tool calls, financial disbursements, and API writes in under 150ms. Evaluates deterministic rules, blocks policy violations, and logs tamper-evident audit trails.",
     bullets: [
-      "Sub-15ms pre-execution interception for tool calls and API calls",
-      "Deterministic policy enforcement (spending ceilings, ingress rules, PII filters)",
+      "Sub-150ms pre-execution interception for tool calls and API calls",
+      "Deterministic policy enforcement (ALLOW / REVIEW / BLOCK verdicts)",
       "Financial Loss Avoidance calculation ($ ROI loss prevention metric)",
-      "1-Click compliance dossier export (NIST AI 600-1 & EU AI Act)"
+      "1-Click compliance dossier export (NIST AI 600-1, EU AI Act, ISO 42001)"
     ],
     file: "backend/app/validation_gate/decision_engine.py",
     code: `@router.post("/v1/decisions/evaluate")
 async def evaluate_agent_action(action: AgentAction) -> DecisionVerdict:
-    # 1. Deterministic Rule Matching (<15ms)
+    # 1. Deterministic Rule Matching (<150ms)
     rule_verdict = policy_engine.evaluate(action)
     if rule_verdict.is_blocked:
         loss_saved = calculate_loss_avoidance(rule_verdict.category)
@@ -525,7 +505,7 @@ const simulatorScenarios = {
     loss: 'Loss Prevented: $45,000',
     detail: 'Action was intercepted in-flight before executing against AWS EC2 APIs. Zero packets reached cloud ingress. Tamper-evident entry generated with SHA-256 seal.',
     isBlocked: true,
-    latency: '11.4ms'
+    latency: '< 150ms'
   },
   2: {
     btnId: 'simScen2',
@@ -641,7 +621,7 @@ function renderSimLogs(scen) {
       msg: 'Dispatched air-gapped prompt to local Ollama (qwen3:1.7b) on port 11434'
     };
   } else {
-    latencyText = '11.4ms (OpenRouter / GPT-4o)';
+    latencyText = '< 150ms (OpenRouter / GPT-4o-mini)';
     modelLogEntry = {
       tag: 'OPENROUTER',
       tagClass: 'tag-audit',
@@ -767,7 +747,7 @@ window.setPlaygroundEngine = function(engineType) {
   } else {
     if (btnDet) btnDet.classList.remove('active');
     if (btnLlm) btnLlm.classList.add('active');
-    if (statusEl) statusEl.textContent = 'Dual-Engine LLM Active • Sub-15ms Latency';
+    if (statusEl) statusEl.textContent = 'Dual-Engine LLM Active • Sub-150ms Latency';
   }
   executePlaygroundQuery();
 };
@@ -830,18 +810,18 @@ window.executePlaygroundQuery = function() {
 // --- 5C. HUMAN-IN-THE-LOOP (HITL) RESOLUTION HUB ---
 const HITL_DISPUTES = {
   remote: {
-    title: "Remote Work Guidelines Policy Discrepancy",
+    title: "Policy Conflict: Remote Work Guidelines",
     confidence: "92% (Numerical Contradiction)",
     claimA: {
       doc: "Legacy HR Policy Manual (v1.0 - 2025)",
-      text: "Employees may work remotely a maximum of 2 days per week.",
+      text: "Employees may work remotely up to 2 days per week.",
       decay: "0.4200 (Stale)",
       authority: "60 / 100",
       status: "QUARANTINED"
     },
     claimB: {
       doc: "VP Engineering Memo (memo-2026.md)",
-      text: "Engineering staff are authorized for up to 4 days remote work per week.",
+      text: "Engineering staff may work remotely up to 4 days per week.",
       decay: "0.9800 (Fresh)",
       authority: "90 / 100",
       status: "ACTIVE TARGET"
@@ -1083,7 +1063,7 @@ gate = DecisionGate(api_key="tl_live_sec_8921", endpoint="https://api.trulin.ai"
 
 @gate.intercept_tool_call
 async def execute_infrastructure_change(action: AgentAction):
-    # Pre-execution deterministic evaluation (<15ms)
+    # Pre-execution deterministic evaluation (<150ms)
     verdict = await gate.evaluate(action)
     
     if verdict.is_blocked:
@@ -1165,7 +1145,7 @@ window.copySdkCode = function() {
 // --- 8. COMPLIANCE DOSSIER MODAL & PREVIEWS ---
 const COMPLIANCE_DOSSIERS = {
   nist: {
-    title: "NIST AI RMF 1.0 (AI 600-1) Cryptographic Dossier",
+    title: "Sample Dossier: NIST AI RMF 1.0 (AI 600-1)",
     standard: "NIST SP 1270 / AI 600-1 Generative AI Profile",
     seal: "SHA-256: e8b4c739a1f290d2948bbca401290e21a8f82194c",
     preview: `{
@@ -1187,7 +1167,7 @@ const COMPLIANCE_DOSSIERS = {
     "MANAGE_2.4": {
       "name": "Real-Time Interception & Incident Response",
       "status": "COMPLIANT",
-      "evidence": "Sub-15ms Decision Gate intercepted 14 high-risk drift events."
+      "evidence": "Sub-150ms Decision Gate logged blocked policy violations to Merkle ledger."
     }
   },
   "certified_by": "Chief Compliance Officer (Cryptographically Signed)"
@@ -1231,15 +1211,16 @@ const COMPLIANCE_DOSSIERS = {
   "audit_receipt_chain": "c408192f1b0a884920e1837482910fa918237b62"
 }`
   },
-  soc2: {
-    title: "SOC 2 Type II AI Security & Availability Dossier",
-    standard: "AICPA Trust Services Criteria CC6.1, CC6.6, CC7.2",
+  merkle: {
+    title: "SHA-256 Merkle Audit Ledger Proof",
+    standard: "Tamper-Evident Cryptographic Provenance & Leaf Verification",
     seal: "SHA-256: fa10934891023849102830491028491028491028",
     preview: `{
-  "trust_services_criteria": "SOC 2 Type II (Security, Integrity, Confidentiality)",
-  "criteria_CC6_1_logical_access": "Role-Based Access Control (RBAC: Admin, Operator, Auditor, Viewer) enforced per tenant.",
-  "criteria_CC6_6_boundary_protection": "Pre-execution outbound API interception preventing zero-day tool call drift.",
-  "criteria_CC7_2_system_monitoring": "Real-time SSE event stream of all agent decision verdicts with sub-15ms latency.",
+  "ledger_type": "SHA-256 Merkle Tree",
+  "endpoint": "GET /v1/merkle/status",
+  "role_hierarchy": ["admin", "operator", "reviewer", "auditor", "viewer"],
+  "verification": "Every decision verdict and claim verification is hashed as a Merkle leaf.",
+  "export_formats": ["JSON", "Markdown", "HTML"],
   "cryptographic_seal": "fa10934891023849102830491028491028491028"
 }`
   }
