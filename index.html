@@ -243,49 +243,213 @@
       <div class="hero-benchmark-frame">
         <!-- Floating API Endpoint tags around canvas perimeter -->
         <div class="hero-floating-endpoints" aria-hidden="true">
-          <!-- Top row: Ingestion & Extraction -->
+          <!-- Staggered top & left-top -->
           <div class="endpoint-tag ep-top-left">
             <span class="ep-dot"></span>
             <span class="ep-text">/v1/documents/upload-and-extract</span>
+          </div>
+          <div class="endpoint-tag ep-top-center">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/conflicts/auto-resolve</span>
           </div>
           <div class="endpoint-tag ep-top-right">
             <span class="ep-dot"></span>
             <span class="ep-text">/v1/claims/extract/{document_version_id}</span>
           </div>
 
-          <!-- Middle row: Conflict Resolution & Context Query -->
-          <div class="endpoint-tag ep-mid-left">
-            <span class="ep-dot"></span>
-            <span class="ep-text">/v1/conflicts/auto-resolve</span>
-          </div>
-          <div class="endpoint-tag ep-mid-right">
-            <span class="ep-dot"></span>
-            <span class="ep-text">/v1/context/query</span>
-          </div>
-
-          <!-- Lower row (beside CTA): Decision Gate & MCP Interception -->
-          <div class="endpoint-tag ep-lower-left">
+          <!-- Staggered bottom-left & right near graphic -->
+          <div class="endpoint-tag ep-bot-left">
             <span class="ep-dot"></span>
             <span class="ep-text">/v1/decisions/evaluate</span>
           </div>
-          <div class="endpoint-tag ep-lower-right">
+          <div class="endpoint-tag ep-bot-center">
+            <span class="ep-dot"></span>
+            <span class="ep-text">/v1/context/query</span>
+          </div>
+          <div class="endpoint-tag ep-bot-right">
             <span class="ep-dot"></span>
             <span class="ep-text">/v1/mcp/intercept-tool</span>
           </div>
         </div>
 
-        <div class="hero-benchmark-content">
-          <!-- Large Classic Editorial Serif Headline in Instrument Serif -->
-          <h1 class="hero-benchmark-title">
-            The Pre-Execution Trust Layer for AI Agents
-          </h1>
+        <div class="hero-benchmark-content hero-split-grid">
+          <div class="hero-split-left">
+            <!-- Large Classic Editorial Serif Headline in Instrument Serif -->
+            <h1 class="hero-benchmark-title">
+              The Pre-Execution Trust Layer for AI Agents
+            </h1>
 
-          <!-- Minimalist CTA Action Buttons -->
-          <div class="hero-benchmark-actions">
-            <a href="#simulator" class="benchmark-btn benchmark-btn-primary" id="heroTrySimBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              Test Live Decision Gate
-            </a>
+            <!-- Minimalist CTA Action Buttons -->
+            <div class="hero-benchmark-actions">
+              <a href="#simulator" class="benchmark-btn benchmark-btn-primary" id="heroTrySimBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Test Live Decision Gate
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual: Studio 3D Animated Trust Layer Shield (warm platinum & amber, transparent over dot grid) -->
+          <div class="hero-split-right" aria-hidden="true">
+            <svg class="hero-trust-svg" viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Subtle warm-gold rim glow (only at the edges, no heavy peach blob) -->
+                <radialGradient id="upperEdgeGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                  <stop offset="35%" stop-color="#FDBA74" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#FF9900" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Soft vertical floor reflection under plates -->
+                <linearGradient id="floorReflect1" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#D6D1C9" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#FAF9F6" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="floorReflect2" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#C4BEB4" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#FAF9F6" stop-opacity="0"/>
+                </linearGradient>
+                <!-- Clean frosted glass & brushed platinum-stone plate gradients (matching reference) -->
+                <linearGradient id="plateGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7F5F2" stop-opacity="0.62"/>
+                  <stop offset="100%" stop-color="#D8D3CB" stop-opacity="0.44"/>
+                </linearGradient>
+                <linearGradient id="plateGradMid3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F9F8F6" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#CFCAC1" stop-opacity="0.54"/>
+                </linearGradient>
+                <linearGradient id="plateGradMid2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FAF9F7" stop-opacity="0.86"/>
+                  <stop offset="50%" stop-color="#D8D3CB" stop-opacity="0.74"/>
+                  <stop offset="100%" stop-color="#B0A99F" stop-opacity="0.66"/>
+                </linearGradient>
+                <linearGradient id="plateGradFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+                  <stop offset="55%" stop-color="#F6F4F0" stop-opacity="0.62"/>
+                  <stop offset="100%" stop-color="#EAE5DE" stop-opacity="0.52"/>
+                </linearGradient>
+                <linearGradient id="plateEdgeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A8A29E" stop-opacity="0.7"/>
+                  <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="78%" stop-color="#FDBA74" stop-opacity="0.92"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                </linearGradient>
+                <!-- Subtle warm-bronze 3D extruded shield rim -->
+                <linearGradient id="shieldExtrude" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E7E0D8"/>
+                  <stop offset="55%" stop-color="#D6B89C"/>
+                  <stop offset="100%" stop-color="#B47B48"/>
+                </linearGradient>
+                <linearGradient id="shieldBodyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="100%" stop-color="#ECE7E0" stop-opacity="0.95"/>
+                </linearGradient>
+                <!-- 3D spheres -->
+                <radialGradient id="orangeOrb" cx="34%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="42%" stop-color="#FF9900"/>
+                  <stop offset="100%" stop-color="#9A3412"/>
+                </radialGradient>
+                <radialGradient id="pearlOrb" cx="34%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="52%" stop-color="#E7E5E4"/>
+                  <stop offset="100%" stop-color="#78716C"/>
+                </radialGradient>
+                <radialGradient id="amberFlare" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="28%" stop-color="#FDBA74" stop-opacity="0.72"/>
+                  <stop offset="65%" stop-color="#FF9900" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#FF9900" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softPlateShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1C1917" flood-opacity="0.08"/>
+                </filter>
+                <filter id="orbGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Tilted elliptical orbital paths -->
+                <path id="orbitPath1" d="M 18 182 A 242 70 -14 1 1 502 182 A 242 70 -14 1 1 18 182 Z"/>
+                <path id="orbitPath2" d="M 30 228 A 232 68 15 1 0 494 228 A 232 68 15 1 0 30 228 Z"/>
+              </defs>
+
+              <!-- Subtle floor reflection beneath plates -->
+              <path d="M 136 302 L 268 332 L 268 388 L 136 358 Z" fill="url(#floorReflect1)"/>
+              <path d="M 188 282 L 316 310 L 316 366 L 188 338 Z" fill="url(#floorReflect2)"/>
+
+              <!-- Back orbital ring arcs -->
+              <path d="M 18 182 A 242 70 -14 1 1 502 182" stroke="rgba(168, 162, 158, 0.42)" stroke-width="0.95" fill="none"/>
+              <path d="M 30 228 A 232 68 15 1 1 494 228" stroke="rgba(217, 119, 6, 0.28)" stroke-width="0.95" fill="none"/>
+
+              <!-- Layer 4 (Furthest back) -->
+              <g class="trust-layer trust-layer-4" filter="url(#softPlateShadow)">
+                <path d="M 308 56 L 424 80 Q 434 82 434 92 L 434 226 Q 434 236 424 234 L 308 210 Q 298 208 298 198 L 298 64 Q 298 54 308 56 Z"
+                      fill="url(#plateGradBack)" stroke="rgba(168, 162, 158, 0.52)" stroke-width="1.15"/>
+              </g>
+
+              <!-- Layer 3 -->
+              <g class="trust-layer trust-layer-3" filter="url(#softPlateShadow)">
+                <path d="M 260 68 L 380 94 Q 390 96 390 106 L 390 246 Q 390 256 380 254 L 260 228 Q 250 226 250 216 L 250 76 Q 250 66 260 68 Z"
+                      fill="url(#plateGradMid3)" stroke="rgba(168, 162, 158, 0.62)" stroke-width="1.25"/>
+              </g>
+
+              <!-- Layer 2 (Warm brushed platinum-taupe metallic contrast) -->
+              <g class="trust-layer trust-layer-2" filter="url(#softPlateShadow)">
+                <path d="M 206 82 L 330 109 Q 340 111 340 121 L 340 268 Q 340 278 330 276 L 206 249 Q 196 247 196 237 L 196 90 Q 196 80 206 82 Z"
+                      fill="url(#plateGradMid2)" stroke="rgba(120, 113, 108, 0.58)" stroke-width="1.35"/>
+              </g>
+
+              <!-- Backlit amber glow between Layer 2 and Layer 1 -->
+              <circle cx="254" cy="128" r="42" fill="url(#upperEdgeGlow)"/>
+
+              <!-- Layer 1 (Front Decision Gate Plate + 3D Shield + Checkmark) -->
+              <g class="trust-layer trust-layer-1" filter="url(#softPlateShadow)">
+                <path d="M 148 98 L 278 128 Q 288 130 288 140 L 288 296 Q 288 306 278 304 L 148 274 Q 138 272 138 262 L 138 106 Q 138 96 148 98 Z"
+                      fill="url(#plateGradFront)" stroke="url(#plateEdgeGlow)" stroke-width="1.65"/>
+
+                <!-- Warm starburst flare at lower-right edge of front plate -->
+                <circle cx="284" cy="276" r="26" fill="url(#amberFlare)"/>
+
+                <!-- 3D Shield emblem centered on front plate -->
+                <g transform="translate(168, 146)">
+                  <!-- Subtle 3D warm-bronze side rim -->
+                  <path d="M 51 5 L 89 19 C 91 20 93 23 93 26 L 93 55 C 93 83 73 105 51 115 C 29 105 9 83 9 55 L 9 26 C 9 23 11 20 13 19 L 51 5 Z"
+                        fill="url(#shieldExtrude)" opacity="0.88"/>
+                  <!-- Front shield face -->
+                  <path d="M 46 4 L 84 18 C 86 19 88 22 88 25 L 88 54 C 88 82 68 104 46 114 C 24 104 4 82 4 54 L 4 25 C 4 22 6 19 8 18 L 46 4 Z"
+                        fill="url(#shieldBodyGrad)" stroke="rgba(255, 255, 255, 0.96)" stroke-width="1.5"/>
+                  <!-- Bold dark navy checkmark -->
+                  <path d="M 30 58 L 42 71 L 64 43" stroke="#0F172A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+              </g>
+
+              <!-- Front orbital ring arcs -->
+              <path d="M 502 182 A 242 70 -14 1 1 18 182" stroke="rgba(168, 162, 158, 0.48)" stroke-width="1" fill="none"/>
+              <path d="M 494 228 A 232 68 15 1 1 30 228" stroke="rgba(217, 119, 6, 0.52)" stroke-width="1.1" fill="none"/>
+
+              <!-- Orbiting spheres -->
+              <circle r="7" fill="url(#orangeOrb)" filter="url(#orbGlow)">
+                <animateMotion dur="11s" repeatCount="indefinite" begin="0s">
+                  <mpath href="#orbitPath1"/>
+                </animateMotion>
+              </circle>
+              <circle r="6" fill="url(#pearlOrb)">
+                <animateMotion dur="11s" repeatCount="indefinite" begin="-5.5s">
+                  <mpath href="#orbitPath1"/>
+                </animateMotion>
+              </circle>
+              <circle r="6.5" fill="url(#orangeOrb)" filter="url(#orbGlow)">
+                <animateMotion dur="14s" repeatCount="indefinite" begin="-3s">
+                  <mpath href="#orbitPath2"/>
+                </animateMotion>
+              </circle>
+              <circle r="4.5" fill="url(#pearlOrb)">
+                <animateMotion dur="14s" repeatCount="indefinite" begin="-10s">
+                  <mpath href="#orbitPath2"/>
+                </animateMotion>
+              </circle>
+            </svg>
           </div>
         </div>
       </div>
