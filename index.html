@@ -293,108 +293,142 @@
   </section>
 
   <!-- ==========================================================================
-       PROBLEM VS SOLUTION (WHY TRULIN)
+       PROBLEM VS SOLUTION (WHY TRULIN — INTERVENTION MATRIX)
        ========================================================================== -->
   <section class="section-padding problem-solution-section" id="why-trulin">
     <div class="container">
-      <div class="problem-solution-summary" data-animate-stagger="0.08">
-        <div class="ps-block ps-block-problem">
-          <div class="card-beam flawed-beam"></div>
-          <h2 class="ps-heading ps-heading-problem">Problem</h2>
-          <p class="ps-definition">AI agents execute critical actions using unverified context, conflicting policies, and zero pre-execution checks.</p>
-        </div>
-        <hr class="ps-divider">
-        <div class="ps-block ps-block-solution">
-          <div class="card-beam solution-beam"></div>
-          <h2 class="ps-heading ps-heading-solution">Solution</h2>
-          <p class="ps-definition">Trulin verifies every claim, gates every agent tool call before execution, and seals every decision in a cryptographic audit trail.</p>
-        </div>
-      </div>
+      <h2 class="matrix-section-title" data-animate="fade-up">From unverified context to trusted decisions</h2>
 
-      <div class="comparison-grid" data-animate-stagger="0.08">
-        <!-- Without Trulin -->
-        <div class="comparison-card flawed">
-          <div class="card-beam flawed-beam"></div>
-          <span class="comparison-card-badge">UNVERIFIED RAG</span>
-          
-          <div class="process-flow-container" data-animate="fade-up">
-            <div class="process-track flawed-track">
-              <div class="stream-line"></div>
-              <div class="traversing-pulse flawed-pulse"></div>
+      <div class="intervention-matrix" data-animate-stagger="0.08">
+        <!-- Vertical animated spine connecting 01 -> 02 -> 03 -->
+        <div class="matrix-vertical-spine" aria-hidden="true">
+          <div class="matrix-spine-pulse"></div>
+        </div>
+
+        <!-- ROW 0: Header Summary Cards -->
+        <div class="matrix-row matrix-row-header">
+          <div class="matrix-card problem-card problem-header-card">
+            <div class="card-beam flawed-beam"></div>
+            <div class="matrix-header-top">
+              <span class="matrix-role-badge badge-problem">Problem</span>
+              <h3 class="matrix-header-title">Unverified RAG</h3>
             </div>
+            <p class="matrix-desc">AI agents execute critical actions using unverified context, conflicting policies, and zero pre-execution checks.</p>
+          </div>
 
-            <ul class="comparison-list">
-              <li class="comparison-item step-1">
-                <span class="comparison-icon icon-flawed">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>Unverified Policy Chunks</h4>
-                  <p>Standard RAG retrieves raw text chunks without checking if facts are accurate, current, or conflicting—causing AI agents to silently blend outdated rules with new policies.</p>
-                </div>
-              </li>
-              <li class="comparison-item step-2">
-                <span class="comparison-icon icon-flawed">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>Unchecked Tool Execution</h4>
-                  <p>Agents call external tools, modify databases, and trigger workflows directly with no deterministic pre-execution policy check or human escalation path.</p>
-                </div>
-              </li>
-              <li class="comparison-item step-3">
-                <span class="comparison-icon icon-flawed">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>Blind Audit Trails</h4>
-                  <p>When an agent makes a bad decision or violates compliance rules, teams are left with unformatted chat logs and no cryptographic proof of why the decision happened.</p>
-                </div>
-              </li>
-            </ul>
+          <div class="matrix-center-label">
+            <span>Intervention</span>
+          </div>
+
+          <div class="matrix-card solution-card solution-header-card">
+            <div class="card-beam solution-beam"></div>
+            <div class="matrix-header-top">
+              <span class="matrix-role-badge badge-solution">Solution</span>
+              <h3 class="matrix-header-title">Trulin Trust Gate</h3>
+            </div>
+            <p class="matrix-desc">Trulin verifies every claim, gates every agent tool call before execution, and seals every decision in a cryptographic audit trail.</p>
           </div>
         </div>
 
-        <!-- With Trulin -->
-        <div class="comparison-card solution">
-          <div class="card-beam solution-beam"></div>
-          <span class="comparison-card-badge">TRULIN TRUST GATE</span>
-          
-          <div class="process-flow-container" data-animate="fade-up">
-            <div class="process-track solution-track">
-              <div class="stream-line"></div>
-              <div class="traversing-pulse solution-pulse"></div>
-            </div>
+        <!-- ROW 1: 01 VERIFY -->
+        <div class="matrix-row">
+          <div class="matrix-card problem-card">
+            <div class="card-beam flawed-beam"></div>
+            <h4 class="matrix-item-title">Unverified Policy Chunks</h4>
+            <p class="matrix-desc">Standard RAG retrieves raw text chunks without checking if facts are accurate, current, or conflicting—causing AI agents to silently blend outdated rules with new policies.</p>
+          </div>
 
-            <ul class="comparison-list">
-              <li class="comparison-item step-1">
-                <span class="comparison-icon icon-solution">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>10-Gate Claim Verification</h4>
-                  <p>Every document is decomposed into verified atomic claims, scored for trust, and checked for pairwise policy contradictions and drift—so agents only act on clean, consistent facts.</p>
-                </div>
-              </li>
-              <li class="comparison-item step-2">
-                <span class="comparison-icon icon-solution">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>Pre-Execution Decision Gate</h4>
-                  <p>Every intended decision and MCP tool call is intercepted before execution, returning a deterministic ALLOW, REQUIRE_REVIEW, or BLOCK verdict with automatic Human-in-the-Loop escalation.</p>
-                </div>
-              </li>
-              <li class="comparison-item step-3">
-                <span class="comparison-icon icon-solution">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </span>
-                <div class="comparison-text">
-                  <h4>Merkle-Sealed Compliance</h4>
-                  <p>Every decision is anchored in a tamper-evident Merkle audit ledger with full claim-to-action lineage and one-click NIST AI 600-1 and EU AI Act compliance dossiers.</p>
-                </div>
-              </li>
-            </ul>
+          <div class="matrix-node">
+            <div class="node-bridge">
+              <div class="node-line-left">
+                <span class="node-dot-red"></span>
+                <span class="node-dash-track"></span>
+              </div>
+              <div class="node-hex-wrap">
+                <div class="node-hex">01</div>
+              </div>
+              <div class="node-line-right">
+                <span class="node-arrow-track"></span>
+                <svg class="node-arrow-head" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1.5L7.5 5L1 8.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <span class="node-tag node-tag-verify">VERIFY</span>
+          </div>
+
+          <div class="matrix-card solution-card">
+            <div class="card-beam solution-beam"></div>
+            <h4 class="matrix-item-title">10-Gate Claim Verification</h4>
+            <p class="matrix-desc">Every document is decomposed into verified atomic claims, scored for trust, and checked for pairwise policy contradictions and drift—so agents only act on clean, consistent facts.</p>
+          </div>
+        </div>
+
+        <!-- ROW 2: 02 GATE -->
+        <div class="matrix-row">
+          <div class="matrix-card problem-card">
+            <div class="card-beam flawed-beam"></div>
+            <h4 class="matrix-item-title">Unchecked Tool Execution</h4>
+            <p class="matrix-desc">Agents call external tools, modify databases, and trigger workflows directly with no deterministic pre-execution policy check or human escalation path.</p>
+          </div>
+
+          <div class="matrix-node">
+            <div class="node-bridge">
+              <div class="node-line-left">
+                <span class="node-dot-red"></span>
+                <span class="node-dash-track"></span>
+              </div>
+              <div class="node-hex-wrap">
+                <div class="node-hex">02</div>
+              </div>
+              <div class="node-line-right">
+                <span class="node-arrow-track"></span>
+                <svg class="node-arrow-head" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1.5L7.5 5L1 8.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <span class="node-tag node-tag-gate">GATE</span>
+          </div>
+
+          <div class="matrix-card solution-card">
+            <div class="card-beam solution-beam"></div>
+            <h4 class="matrix-item-title">Pre-Execution Decision Gate</h4>
+            <p class="matrix-desc">Every intended decision and MCP tool call is intercepted before execution. The gate returns a deterministic verdict, with automatic human-in-the-loop escalation for review.</p>
+            <div class="verdicts-row">
+              <span class="verdicts-label">VERDICTS</span>
+              <span class="verdict-chip verdict-allow">ALLOW</span>
+              <span class="verdict-chip verdict-review">REQUIRE_REVIEW</span>
+              <span class="verdict-chip verdict-block">BLOCK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: 03 SEAL -->
+        <div class="matrix-row">
+          <div class="matrix-card problem-card">
+            <div class="card-beam flawed-beam"></div>
+            <h4 class="matrix-item-title">Blind Audit Trails</h4>
+            <p class="matrix-desc">When an agent makes a bad decision or violates compliance rules, teams are left with unformatted chat logs and no cryptographic proof of why the decision happened.</p>
+          </div>
+
+          <div class="matrix-node">
+            <div class="node-bridge">
+              <div class="node-line-left">
+                <span class="node-dot-red"></span>
+                <span class="node-dash-track"></span>
+              </div>
+              <div class="node-hex-wrap">
+                <div class="node-hex">03</div>
+              </div>
+              <div class="node-line-right">
+                <span class="node-arrow-track"></span>
+                <svg class="node-arrow-head" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1.5L7.5 5L1 8.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <span class="node-tag node-tag-seal">SEAL</span>
+          </div>
+
+          <div class="matrix-card solution-card">
+            <div class="card-beam solution-beam"></div>
+            <h4 class="matrix-item-title">Merkle-Sealed Compliance</h4>
+            <p class="matrix-desc">Every decision is anchored in a tamper-evident Merkle audit ledger with full claim-to-action lineage and one-click NIST AI 600-1 and EU AI Act compliance dossiers.</p>
           </div>
         </div>
       </div>
